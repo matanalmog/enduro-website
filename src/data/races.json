@@ -40,17 +40,6 @@
       "discountOrganizer": null
     },
     {
-      "name": "מרוץ חופים נתניה",
-      "region": "השרון",
-      "date": "2026-12-04",
-      "link": "https://runthebeach.shvoong.co.il/",
-      "source": "runpanel.co.il",
-      "distanceLabel": "2, 5, 10 ק\"מ",
-      "isNew": false,
-      "discountCode": "ENDURO",
-      "discountOrganizer": "Shvoong (לא כולל מקצי משפחות)"
-    },
-    {
       "name": "מרוץ באר יעקב",
       "region": "מרכז",
       "date": "2026-12-04",
@@ -123,6 +112,17 @@
       "link": "https://ofaqim.shvoong.co.il/?page_id=3114",
       "source": "runpanel.co.il",
       "distanceLabel": "1.2, 5, 10, 21 ק\"מ",
+      "isNew": false,
+      "discountCode": "ENDURO",
+      "discountOrganizer": "Shvoong (לא כולל מקצי משפחות)"
+    },
+    {
+      "name": "מרוץ חופים נתניה",
+      "region": "השרון",
+      "date": "2027-01-08",
+      "link": "https://runthebeach.shvoong.co.il/",
+      "source": "runpanel.co.il",
+      "distanceLabel": "2, 5, 10 ק\"מ",
       "isNew": false,
       "discountCode": "ENDURO",
       "discountOrganizer": "Shvoong (לא כולל מקצי משפחות)"

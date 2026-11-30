@@ -621,6 +621,13 @@ async function main() {
   israelMerged = israelMerged.filter(
     (e) => e.source !== "runpanel.co.il" || !israelMerged.some((o) => ORGANIZER_SOURCES.has(o.source) && sameRaceNearby(o, e))
   );
+  // מרוצים שנדחו ומקור הסריקה עוד מציג בתאריך הישן. מאומת מול אתר המארגן; להסיר כשהמקור מתעדכן.
+  // חופים נתניה: נדחה מ-4.12.2026 ל-8.1.2027 בגלל תחזית גשם (runthebeach.shvoong.co.il, נבדק 30.11.2026).
+  const POSTPONED = [{ pattern: /חופים נתניה/, from: "2026-12-04", to: "2027-01-08" }];
+  for (const e of israelMerged) {
+    const p = POSTPONED.find((r) => r.pattern.test(e.name) && e.date === r.from);
+    if (p) e.date = p.to;
+  }
   fillMissingDistances(israelMerged);
   israelMerged = israelMerged
     .filter((e) => e.date >= today && !/מרוץ הילדים/.test(e.name))

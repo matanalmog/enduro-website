@@ -36,7 +36,8 @@ function formatHebrewDate(iso: string) {
 const FEATURED_MAX = 4;
 const featuredDiscountCodes = [
   { race: "מרתון תל אביב", code: "503842", note: "קבוצת ENDURO", date: "2027-02-26" },
-  { race: "מרתון ים המלח", code: "ENDURO10", note: "לבחור קבוצת ENDURO", date: "2027-02-05" },
+  // ים המלח הוסר 30.11.2026: כל המקצים אזלו (in.njuko.com). טבריה במקומו לבקשת תומר ("מה שצריך לתקן").
+  { race: "מרתון טבריה", code: "TIBERIASGROUP", note: "קוד קבוצתי", date: "2027-01-08" },
   { race: "מרתון ירושלים", code: "f3a48", note: "10% הנחה, לא כולל מקצה משפחות", date: "2027-03-19" },
   { race: "DMR דימונה", code: "dmr27_enduro", note: "קבוצתי", date: "2027-02-19" },
 ].filter((item) => item.date >= todayIso);
