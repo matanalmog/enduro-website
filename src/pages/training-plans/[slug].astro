@@ -6,6 +6,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import FaqItem from "../../components/FaqItem.astro";
 import SectionPhoto from "../../components/SectionPhoto.astro";
 import { trainingPlans, type TrainingPlan } from "../../data/training-plans";
+import RelatedArticles from "../../components/RelatedArticles.astro";
+import { articlesForPlan } from "../../data/related-articles";
 
 export function getStaticPaths() {
   return trainingPlans.map((plan) => ({
@@ -183,6 +185,12 @@ const schema = plan.faq.length
           </FaqItem>
         ))}
       </div>
+    </section>
+  )}
+
+  {articlesForPlan[plan.slug] && (
+    <section class="container section related-section">
+      <RelatedArticles refs={articlesForPlan[plan.slug]} heading="מאמרים שיעזרו לכם בהכנה" />
     </section>
   )}
 
@@ -568,6 +576,10 @@ const schema = plan.faq.length
     .three-col {
       grid-template-columns: 1fr;
     }
+  }
+
+  .related-section :global(.related) {
+    margin-top: 0;
   }
 </style>
 

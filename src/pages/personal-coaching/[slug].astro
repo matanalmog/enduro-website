@@ -6,6 +6,8 @@ import FaqItem from "../../components/FaqItem.astro";
 import TestimonialCard from "../../components/TestimonialCard.astro";
 import SectionPhoto from "../../components/SectionPhoto.astro";
 import { personalCoachingPages, type CityCoachingPage } from "../../data/personal-coaching";
+import RelatedArticles from "../../components/RelatedArticles.astro";
+import { articlesForPersonalCoaching } from "../../data/related-articles";
 
 export function getStaticPaths() {
   return personalCoachingPages.map((page) => ({
@@ -122,6 +124,12 @@ const schema = page.faq.length
       ))}
     </div>
   </section>
+
+  {articlesForPersonalCoaching[page.slug] && (
+    <section class="container section related-section">
+      <RelatedArticles refs={articlesForPersonalCoaching[page.slug]} heading="מהבלוג" />
+    </section>
+  )}
 
   <section class="container section cta-band">
     <h2>בואו נתחיל עוד היום!</h2>
@@ -327,5 +335,9 @@ const schema = page.faq.length
     .two-col {
       grid-template-columns: 1fr;
     }
+  }
+
+  .related-section :global(.related) {
+    margin-top: 0;
   }
 </style>

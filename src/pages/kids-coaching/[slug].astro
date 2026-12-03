@@ -6,6 +6,8 @@ import FaqItem from "../../components/FaqItem.astro";
 import TestimonialCard from "../../components/TestimonialCard.astro";
 import SectionPhoto from "../../components/SectionPhoto.astro";
 import { kidsCoachingPages, type CityCoachingPage } from "../../data/kids-coaching";
+import RelatedArticles from "../../components/RelatedArticles.astro";
+import { articlesForKidsPages } from "../../data/related-articles";
 
 export function getStaticPaths() {
   return kidsCoachingPages.map((page) => ({
@@ -120,10 +122,15 @@ const schema = page.faq.length
   <section class="container section">
     <h2>עוד עמודי מאמן כושר ילדים</h2>
     <div class="cities-grid">
+      <a href="/kids-coaching/" class="city-card">אימון ילדים ונוער, כל השירותים</a>
       {otherPages.map((p) => (
         <a href={`/kids-coaching/${p.slug}/`} class="city-card">{p.title}</a>
       ))}
     </div>
+  </section>
+
+  <section class="container section related-section">
+    <RelatedArticles refs={articlesForKidsPages} heading="מהבלוג" />
   </section>
 
   <section class="container section cta-band">
@@ -333,5 +340,9 @@ const schema = page.faq.length
 
   .cta-band .btn-outline {
     color: var(--color-white);
+  }
+
+  .related-section :global(.related) {
+    margin-top: 0;
   }
 </style>

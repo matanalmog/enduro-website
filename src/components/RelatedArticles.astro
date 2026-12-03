@@ -1,0 +1,148 @@
+---
+// בלוק "מאמרים קשורים" (ביקורת קידום והמרות, 3.12.2026).
+// שני מצבים:
+// 1. refs: רשימה קבועה ("blog/<slug>" / "tel-aviv-marathon/<slug>"), לעמודי שירות. ראו src/data/related-articles.ts.
+// 2. currentRef + keywords: בחירה אוטומטית של 3 מאמרים לסוף מאמר בלוג, לפי מילות מפתח משותפות,
+//    אותו נושא קריאה לפעולה, ואחר כך הכי חדשים. כך אף מאמר בלוג לא נשאר נגיש רק מעמוד הבלוג.
+// מאמרים שלא פורסמו (טיוטה או תאריך עתידי) לא מוצגים.
+import { getCollection } from "astro:content";
+import { ctaTopicFor } from "../data/article-cta";
+import { relatedOverrides } from "../data/related-articles";
+
+interface Props {
+  heading?: string;
+  refs?: string[];
+  currentRef?: string;
+  keywords?: string[];
+  limit?: number;
+  muted?: boolean;
+}
+
+const { heading = "מאמרים שיעזרו לכם", refs, currentRef, keywords = [], limit = 3, muted = false } = Astro.props;
+
+const now = new Date();
+const blog = await getCollection("blog", ({ data }) => !data.draft && data.publishDate <= now);
+const tlv = await getCollection("telAvivMarathon", ({ data }) => !data.draft && data.publishDate <= now);
+
+type Item = { ref: string; title: string; description: string; href: string; date: Date; keywords: string[]; topic: string };
+const all: Item[] = [
+  ...blog.map((p) => ({
+    ref: `blog/${p.id}`,
+    title: p.data.title,
+    description: p.data.description,
+    href: `/blog/${p.id}/`,
+    date: p.data.publishDate,
+    keywords: [p.data.focusKeyword ?? "", ...(p.data.keywords ?? [])].filter(Boolean),
+    topic: ctaTopicFor("blog", p.id),
+  })),
+  ...tlv.map((p) => ({
+    ref: `tel-aviv-marathon/${p.id}`,
+    title: p.data.title,
+    description: p.data.description,
+    href: `/tel-aviv-marathon/${p.id}/`,
+    date: p.data.publishDate,
+    keywords: [p.data.focusKeyword ?? "", ...(p.data.keywords ?? [])].filter(Boolean),
+    topic: ctaTopicFor("tlv", p.id),
+  })),
+];
+const byRef = new Map(all.map((i) => [i.ref, i]));
+
+let items: Item[] = [];
+if (refs) {
+  items = refs.map((r) => byRef.get(r)).filter((i): i is Item => Boolean(i));
+} else if (currentRef) {
+  const current = byRef.get(currentRef);
+  // מילים כלליות שמופיעות כמעט בכל מאמר ולא אומרות כלום על הנושא
+  const stop = new Set(["ריצה", "בריצה", "ריצות", "רצים", "לרצים", "אימון", "אימונים", "באימון", "מרתון", "תל", "אביב", "2027", "איך", "למה"]);
+  const split = (list: string[]) => list.flatMap((k) => k.split(/\s+/)).filter((w) => w.length > 2 && !stop.has(w));
+  const fullKeywords = new Set([...keywords, ...(current?.keywords ?? [])]);
+  const words = new Set(split([...fullKeywords]));
+  // מאמרים לקהל אחר (ילדים, גיל שלישי) לא מוצעים לקוראים של מאמרי ריצה
+  const otherAudience = new Set(["kids", "seniors"]);
+  items = all
+    .filter((i) => i.ref !== currentRef)
+    .filter((i) => !otherAudience.has(i.topic) || i.topic === current?.topic)
+    .map((i) => {
+      const exact = i.keywords.filter((k) => fullKeywords.has(k)).length * 3;
+      const shared = split(i.keywords).filter((w) => words.has(w)).length;
+      const sameTopic = current && i.topic === current.topic && current.topic !== "general" ? 3 : 0;
+      return { item: i, score: exact + shared + sameTopic };
+    })
+    .sort((a, b) => b.score - a.score || b.item.date.getTime() - a.item.date.getTime())
+    .map((s) => s.item);
+}
+if (currentRef && relatedOverrides[currentRef]) {
+  const manual = relatedOverrides[currentRef].map((r) => byRef.get(r)).filter((i): i is Item => Boolean(i));
+  items = [...manual, ...items.filter((i) => !manual.includes(i))];
+}
+items = items.slice(0, limit);
+---
+
+{items.length > 0 && (
+  <section class:list={["related", { "related-muted": muted }]} aria-labelledby="related-heading">
+    <h2 id="related-heading">{heading}</h2>
+    <ul class="related-list">
+      {items.map((i) => (
+        <li>
+          <a href={i.href} class="related-card">
+            <span class="related-title">{i.title}</span>
+            <span class="related-desc">{i.description}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  .related {
+    margin-top: var(--space-5);
+  }
+
+  .related h2 {
+    margin-bottom: var(--space-2);
+  }
+
+  .related-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: var(--space-2);
+  }
+
+  .related-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    height: 100%;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-gray-100);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.15s ease;
+  }
+
+  .related-card:hover,
+  .related-card:focus-visible {
+    border-color: var(--color-brand);
+  }
+
+  .related-title {
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .related-desc {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

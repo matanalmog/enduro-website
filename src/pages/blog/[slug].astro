@@ -2,6 +2,7 @@
 // תבנית פוסט בודד בבלוג.
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ArticleCta from "../../components/ArticleCta.astro";
+import RelatedArticles from "../../components/RelatedArticles.astro";
 import { articleWhatsappText } from "../../data/article-cta";
 import { getCollection, render, type CollectionEntry } from "astro:content";
 
@@ -57,6 +58,7 @@ const schema = [
       <Content />
     </div>
     <ArticleCta collection="blog" slug={post.id} title={post.data.title} />
+    <RelatedArticles currentRef={`blog/${post.id}`} keywords={post.data.keywords} heading="עוד מאמרים שכדאי לקרוא" />
   </article>
 </BaseLayout>
 

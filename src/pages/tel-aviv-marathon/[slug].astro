@@ -3,6 +3,7 @@
 // עם תוספת ניווט קודם/הבא בסדרה (לפי weekNumber) ו-BreadcrumbList בסכימה.
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ArticleCta from "../../components/ArticleCta.astro";
+import RelatedArticles from "../../components/RelatedArticles.astro";
 import { articleWhatsappText } from "../../data/article-cta";
 import { getCollection, render, type CollectionEntry } from "astro:content";
 
@@ -90,6 +91,7 @@ const schema = [
     </nav>
 
     <ArticleCta collection="tlv" slug={post.id} title={post.data.title} />
+    <RelatedArticles currentRef={`tel-aviv-marathon/${post.id}`} keywords={post.data.keywords} heading="עוד מאמרים שכדאי לקרוא" />
   </article>
 </BaseLayout>
 
