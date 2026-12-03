@@ -1,19 +1,26 @@
 ---
 // מחשבון תדלוק למרתון ולחצי מרתון (ביקורת קידום והמרות, 3.12.2026). עמוד וכתובת משלו, כדי שגוגל ידרג אותו בנפרד.
-// הערכים אושרו על ידי תומר ב-3.12.2026: ג׳ל כל 20 דקות, ג׳ל של 20 גרם, הראשון אחרי חצי שעה,
-// חצי ליטר שתייה לשעה ו-750 מ"ל במזג אוויר חם. "לא לוקחים ג׳ל ב-25 הדקות האחרונות": הצעה, ממתין לתשובה של תומר.
+// הערכים אושרו על ידי תומר ב-3.12.2026: שלוש רמות של 60, 80 ו-100 גרם פחמימות בשעה, ג׳ל של 20 גרם כברירת מחדל,
+// הראשון אחרי חצי שעה, בלי ג׳ל ב-25 הדקות האחרונות, חצי ליטר שתייה לשעה ו-750 מ"ל ביום חם (מעל 22 מעלות).
+// הרמה של 100 גבוהה מהמקורות (כ-90), ולכן מופיעה לידה הערה למי שהיא מתאימה. אין תקרה ואין שום קשר למשקל.
 // הכול רץ בדפדפן, בלי שמירת נתונים ובלי שום שאלה על משקל.
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 const FUEL = {
   firstGelMin: 30,
-  gelEveryMin: 20,
   gelGrams: 20,
   noGelLastMin: 25,
   waterPerHour: 500,
   waterPerHourHot: 750,
   waterMaxPerHour: 800,
 };
+
+// רמות התדלוק: גרם פחמימות בשעה. המרווח בין ג׳לים נגזר מהגרמים בג׳ל (בג׳ל של 20 גרם: כל 20, 15 או 12 דקות).
+const levels = [
+  { gph: 60, label: "60 גרם בשעה", note: "נקודת התחלה, גם למי שעוד לא תרגל אכילה בריצה." },
+  { gph: 80, label: "80 גרם בשעה", note: "למי שכבר אכל ג׳לים בכמה ריצות ארוכות בלי בעיות בבטן." },
+  { gph: 100, label: "100 גרם בשעה", note: "למי שתרגל תדלוק בריצות ארוכות, עם ג׳לים שמשלבים גלוקוז ופרוקטוז." },
+];
 
 const ctaHref = "/?src=calculators-marathon-fueling#lead-form";
 
@@ -90,6 +97,16 @@ const schema = [
         </div>
       </div>
 
+      <div class="calc-row">
+        <span class="calc-label" id="fu-level-label">כמה פחמימות בשעה</span>
+        <div class="calc-mode-toggle" role="group" aria-labelledby="fu-level-label">
+          {levels.map((l, i) => (
+            <button type="button" class:list={["calc-mode-btn", { "is-active": i === 0 }]} data-gph={l.gph} data-note={l.note} aria-pressed={i === 0 ? "true" : "false"}>{l.label}</button>
+          ))}
+        </div>
+        <p class="calc-hint" id="fu-level-note">{levels[0].note}</p>
+      </div>
+
       <div class="calc-panel">
         <label for="fu-gel">גרם פחמימות בג׳ל</label>
         <input type="number" id="fu-gel" min="10" max="60" value={FUEL.gelGrams} inputmode="numeric" />
@@ -102,7 +119,7 @@ const schema = [
     <div class="fuel-result" aria-live="polite">
       <div class="fuel-figs">
         <div><span class="fig-n" id="fu-gels">0</span><span class="fig-l">ג׳לים</span></div>
-        <div><span class="fig-n" id="fu-gph">0</span><span class="fig-l">גרם פחמימות בשעה</span></div>
+        <div><span class="fig-n" id="fu-gap">0</span><span class="fig-l">דקות בין ג׳לים</span></div>
         <div><span class="fig-n" id="fu-water">0</span><span class="fig-l">מ"ל שתייה בשעה</span></div>
       </div>
       <p class="fuel-line" id="fu-line"></p>
@@ -112,14 +129,14 @@ const schema = [
           <tbody id="fu-body"></tbody>
         </table>
       </div>
-      <p class="calc-hint" id="fu-warn" hidden></p>
     </div>
   </section>
 
   <section class="container section section-muted how">
     <h2>איך זה מחושב</h2>
     <ul class="how-list">
-      <li><b>ג׳ל כל 20 דקות</b>, הראשון אחרי חצי שעה. עם ג׳ל של 20 גרם זה 60 גרם פחמימות בשעה.</li>
+      <li><b>שלוש רמות: 60, 80 או 100 גרם פחמימות בשעה.</b> עם ג׳ל של 20 גרם זה ג׳ל כל 20, כל 15 או כל 12 דקות. הג׳ל הראשון אחרי חצי שעה.</li>
+      <li><b>100 גרם בשעה</b> זה יותר ממה שמופיע במקורות (כ-90), ומתאים רק למי שתרגל תדלוק בריצות ארוכות, עם ג׳לים שמשלבים גלוקוז ופרוקטוז.</li>
       <li><b>שתייה: חצי ליטר לשעה</b>, ו-750 מ"ל ביום חם. בתוך הטווח שותים לפי צמא, ולא יותר מ-800 מ"ל בשעה.</li>
       <li><b>ב-25 הדקות האחרונות לא לוקחים ג׳ל.</b> הוא כבר לא יספיק לעזור עד קו הסיום.</li>
       <li>הקילומטר בטבלה מחושב לפי קצב אחיד. במרוץ עצמו לוקחים את הג׳ל בתחנת השתייה הקרובה, כדי לשתות איתו מים.</li>
@@ -142,6 +159,8 @@ const schema = [
       <li><a href="/tel-aviv-marathon/long-run-fueling/">תדלוק בריצות הארוכות: אימון הקיבה, ג׳לים ושתייה</a></li>
       <li><a href="/tel-aviv-marathon/">הכנה למרתון תל אביב 2027, כל הסדרה</a></li>
       <li><a href="/training-plans/marathon/">תוכנית אימונים אישית למרתון</a></li>
+      <li><a href="/training-plans/">כל תוכניות האימון</a></li>
+      <li><a href="/calculators/marathon-readiness/">בדיקת מוכנות למרתון</a></li>
       <li><a href="/races/">לוח המרוצים בארץ ובעולם</a></li>
       <li><a href="/calculators/">עוד מחשבוני ריצה: קצב, דופק ומנבא תוצאות</a></li>
     </ul>
@@ -163,7 +182,8 @@ const schema = [
     const tm = $<HTMLInputElement>("fu-time-m");
     const gelIn = $<HTMLInputElement>("fu-gel");
     const err = $<HTMLParagraphElement>("fu-error");
-    const warn = $<HTMLParagraphElement>("fu-warn");
+    const note = $<HTMLParagraphElement>("fu-level-note");
+    let gph = 60;
     let hot = false;
     let tracked = false;
 
@@ -193,13 +213,13 @@ const schema = [
       }
       const pace = total / km;
       const perHour = hot ? F.waterPerHourHot : F.waterPerHour;
-      const perBlock = Math.round((perHour * F.gelEveryMin) / 600) * 10;
+      const every = Math.max(5, Math.round((60 * grams) / gph));
+      const perBlock = Math.round((perHour * every) / 600) * 10;
       const times: number[] = [];
-      for (let t = F.firstGelMin; t <= total - F.noGelLastMin; t += F.gelEveryMin) times.push(t);
-      const gph = Math.round((grams * 60) / F.gelEveryMin);
+      for (let t = F.firstGelMin; t <= total - F.noGelLastMin; t += every) times.push(t);
 
       $("fu-gels").textContent = String(times.length);
-      $("fu-gph").textContent = String(gph);
+      $("fu-gap").textContent = String(every);
       $("fu-water").textContent = String(perHour);
       $("fu-line").textContent = times.length
         ? `סך הכול ${times.length * grams} גרם פחמימות וכ-${(round50((perHour * total) / 60) / 1000).toLocaleString("he-IL")} ליטר שתייה לאורך המרוץ.`
@@ -210,8 +230,6 @@ const schema = [
           return `<tr><td>${i + 1}</td><td>${hm(t)}</td><td>${k.toLocaleString("he-IL")}</td><td>כ-${perBlock} מ"ל</td></tr>`;
         })
         .join("");
-      warn.hidden = gph <= 90;
-      warn.textContent = gph > 90 ? "יותר מ-90 גרם בשעה רק אם תרגלתם את זה בריצות הארוכות, ובג׳לים עם שילוב סוכרים." : "";
 
     }
 
@@ -225,6 +243,17 @@ const schema = [
       if (typeof gtag === "function") gtag("event", "calculator_use", { calculator: "marathon-fueling" });
     }
 
+    root.querySelectorAll<HTMLButtonElement>("[data-gph]").forEach((b) =>
+      b.addEventListener("click", () => {
+        gph = Number(b.dataset.gph);
+        note.textContent = b.dataset.note ?? "";
+        root.querySelectorAll<HTMLButtonElement>("[data-gph]").forEach((o) => {
+          o.classList.toggle("is-active", o === b);
+          o.setAttribute("aria-pressed", String(o === b));
+        });
+        render();
+      })
+    );
     root.querySelectorAll<HTMLButtonElement>("[data-weather]").forEach((b) =>
       b.addEventListener("click", () => {
         hot = b.dataset.weather === "hot";
@@ -327,6 +356,7 @@ const schema = [
 
   .calc-mode-toggle {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.4rem;
   }
 
