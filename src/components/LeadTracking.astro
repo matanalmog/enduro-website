@@ -18,6 +18,7 @@
   const ATTR_KEY = "enduro_attr";
   const ORIGIN_KEY = "enduro_lead_origin";
   const SUBMIT_KEY = "enduro_lead_submitted";
+  const TOOL_KEY = "enduro_tool_summary";
   const LEAD_FORMS = ["lead-form", "free-plan", "group-interest"];
 
   type Attr = { landing: string; referrer: string; utm: string };
@@ -101,10 +102,19 @@
     setField(form, "landing_page", attr?.landing ?? "");
     setField(form, "referrer", attr?.referrer ?? "");
     setField(form, "utm", attr?.utm ?? "");
+    // סיכום מכלי באתר (בדיקת מוכנות למרתון), רק אם הרץ לחץ "לשלוח לתומר" בכלי
+    const toolSummary = readSession<string>(TOOL_KEY);
+    const toolInput = form.querySelector<HTMLInputElement>('input[name="tool_summary"]');
+    if (toolInput && typeof toolSummary === "string") toolInput.value = toolSummary.slice(0, 1000);
 
     // 4. בהגשה: שומרים לעמוד התודה (ההגשה עצמה לא משתנה)
     form.addEventListener("submit", () => {
       writeSession(SUBMIT_KEY, { form: formName, source: sourcePage });
+      try {
+        sessionStorage.removeItem(TOOL_KEY);
+      } catch {
+        // ignore
+      }
     });
   });
 
