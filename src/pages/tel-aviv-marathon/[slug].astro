@@ -34,6 +34,10 @@ function formatHebrewDate(date: Date) {
   return new Intl.DateTimeFormat("he-IL", { day: "numeric", month: "long", year: "numeric" }).format(date);
 }
 
+// כותרת הדפדפן בלי "בהכנה למרתון תל אביב 2027" (ביקורת קידום סעיף 5, אושר 3.12.2026):
+// הביטוי חוזר ברוב מאמרי הסדרה ודוחף את הכותרת מעבר ל-60 תווים. הכותרת בעמוד ובקובץ המאמר לא משתנה.
+const browserTitle = post.data.title.replace(/ בהכנה למרתון תל אביב 2027(?=[:?])/, "");
+
 const schema = [
   articleSchema(post.data, `/tel-aviv-marathon/${post.id}/`),
   {
@@ -48,7 +52,7 @@ const schema = [
 ---
 
 <BaseLayout
-  title={post.data.title}
+  title={browserTitle}
   description={post.data.description}
   keywords={post.data.keywords}
   canonicalPath={`/tel-aviv-marathon/${post.id}/`}

@@ -46,6 +46,11 @@ const {
 } = Astro.props;
 
 const siteName = "Enduro | sport4you.co.il";
+// סיומת הכותרת: "| תומר אלמוג" (אושר על ידי תומר ב-3.12.2026, ביקורת קידום סעיף 5).
+// השם של תומר הוא החיפוש עם הכי הרבה כניסות, והסיומת הקודמת (27 תווים) גרמה לגוגל לחתוך כותרות.
+// כותרת שכבר כוללת את השם לא מקבלת אותו שוב.
+const titleSuffix = "תומר אלמוג";
+const fullTitle = title.includes(titleSuffix) ? title : `${title} | ${titleSuffix}`;
 const siteUrl = "https://www.sport4you.co.il";
 const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
 const ogImageUrl = new URL(ogImage, siteUrl).toString();
@@ -82,7 +87,7 @@ const gaMeasurementId = "G-GFM3NPHDKY";
       })();
     </script>
 
-    <title>{title} | {siteName}</title>
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {keywords && keywords.length > 0 && <meta name="keywords" content={keywords.join(", ")} />}
     <link rel="canonical" href={canonicalUrl} />
