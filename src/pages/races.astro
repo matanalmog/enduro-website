@@ -17,6 +17,7 @@ import { mainBenefits, moreBenefits } from "../data/equipment-benefits";
 import { sortRaceGuides } from "../data/race-prep";
 import RelatedArticles from "../components/RelatedArticles.astro";
 import { articlesForRaces } from "../data/related-articles";
+import { sportsEventSchema } from "../data/structured-data";
 
 const todayIso = new Date().toISOString().slice(0, 10);
 // כותרת לגוגל (ביקורת קידום 3.12.2026): החיפושים בפועל הם "מרוצים", "לוח מרוצים", "מרוצים בישראל 2026"
@@ -68,7 +69,13 @@ const faqs = [
   },
 ];
 
+// כל מרוץ עתידי בארץ מסומן כאירוע. מרוצי חו"ל לא מסומנים: מאות רשומות, והקהל של העמוד בארץ.
+const raceEvents = israelRaces
+  .filter((r) => r.date >= todayIso)
+  .map((r) => sportsEventSchema({ name: r.name, startDate: r.date, url: r.link, region: r.region || undefined }));
+
 const schema = [
+  ...raceEvents,
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",

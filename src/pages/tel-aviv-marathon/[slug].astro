@@ -5,6 +5,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import ArticleCta from "../../components/ArticleCta.astro";
 import RelatedArticles from "../../components/RelatedArticles.astro";
 import { articleWhatsappText } from "../../data/article-cta";
+import { articleSchema } from "../../data/structured-data";
 import { getCollection, render, type CollectionEntry } from "astro:content";
 
 export async function getStaticPaths() {
@@ -34,15 +35,7 @@ function formatHebrewDate(date: Date) {
 }
 
 const schema = [
-  {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": post.data.title,
-    "description": post.data.description,
-    "datePublished": post.data.publishDate.toISOString(),
-    "author": { "@type": "Person", "name": "תומר אלמוג" },
-    ...(post.data.keywords?.length ? { "keywords": post.data.keywords.join(", ") } : {}),
-  },
+  articleSchema(post.data, `/tel-aviv-marathon/${post.id}/`),
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",

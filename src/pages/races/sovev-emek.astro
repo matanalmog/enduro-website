@@ -4,6 +4,18 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PrepHero from "../../components/PrepHero.astro";
 import { sovevEmek as race } from "../../data/race-prep";
+import { sportsEventSchema } from "../../data/structured-data";
+
+// הזינוק הראשון (100 ק"מ) ביום חמישי 19:00
+const schema = [
+  sportsEventSchema({
+    name: `${race.name} 2026`,
+    startDate: `${race.date}T19:00:00+02:00`,
+    url: race.link,
+    place: race.location,
+    region: "צפון",
+  }),
+];
 
 const levelClass: Record<string, string> = { "קל": "sv-easy", "בינוני": "sv-mid", "מאתגר": "sv-hard" };
 ---
@@ -12,6 +24,7 @@ const levelClass: Record<string, string> = { "קל": "sv-easy", "בינוני": 
   title="סובב עמק 2026: מדריך המסלול וההכנה | ENDURO"
   description="אולטרה מרתון סובב עמק 2026: מקצים, שעות זינוק וזמני חיתוך, ניתוח הקפת 25 ק״מ קטע אחרי קטע, תחנות הזנה בלילה וציוד חובה."
   canonicalPath="/races/sovev-emek/"
+  schema={schema}
 >
   <PrepHero
     eyebrow="מדריך מרוץ · ENDURO"

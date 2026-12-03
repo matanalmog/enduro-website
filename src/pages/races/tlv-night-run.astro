@@ -4,10 +4,21 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import PrepHero from "../../components/PrepHero.astro";
 import RaceChecklist from "../../components/RaceChecklist.astro";
 import { tlvNightRun as race, nightRunPrep } from "../../data/race-prep";
+import { sportsEventSchema } from "../../data/structured-data";
 
 const raceDateHe = new Intl.DateTimeFormat("he-IL", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(
   new Date(`${race.date}T12:00:00`)
 );
+const schema = [
+  sportsEventSchema({
+    name: `${race.name} 2026`,
+    startDate: race.startsAt,
+    url: race.link,
+    place: race.location,
+    region: "תל אביב והסביבה",
+    image: "/images/races/tlv-night-run-start-gate.jpg",
+  }),
+];
 ---
 
 <BaseLayout
@@ -15,6 +26,7 @@ const raceDateHe = new Intl.DateTimeFormat("he-IL", { weekday: "long", day: "num
   description="מרוץ הלילה תל אביב 28.10.2026: שעות זינוק, זמני חיתוך, פייסרים, הגעה ברכבת, מה אוכלים ביום של מרוץ לילה, ביגוד, והכנה עד קו הסיום."
   canonicalPath="/races/tlv-night-run/"
   ogImage="/images/races/tlv-night-run-start-gate.jpg"
+  schema={schema}
 >
   <PrepHero
     eyebrow="מדריך מרוץ · ENDURO"
