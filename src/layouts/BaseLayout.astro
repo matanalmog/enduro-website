@@ -6,6 +6,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import CookieConsent from "../components/CookieConsent.astro";
 import A11yWidget from "../components/A11yWidget.astro";
+import LeadTracking from "../components/LeadTracking.astro";
 import "../styles/global.css";
 
 export interface Props {
@@ -120,5 +121,6 @@ const gaMeasurementId = "G-GFM3NPHDKY";
     <Footer />
     <A11yWidget />
     <CookieConsent gaMeasurementId={gaMeasurementId} />
+    <LeadTracking />
   </body>
 </html>

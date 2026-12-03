@@ -1,0 +1,123 @@
+---
+// מעקב מקור לידים ואירועי אנליטיקס (ביקורת קידום והמרות, 3.12.2026).
+// הבעיה: באף אחד מ-16 הלידים מאז אוקטובר לא נרשם עמוד המקור, כי השדה source_page התמלא רק מ-?src=.
+//
+// מה הרכיב עושה, בכל עמוד באתר:
+// 1. שומר פעם אחת בכל ביקור (sessionStorage) את עמוד הנחיתה, האתר המפנה ופרמטרי utm.
+// 2. כשלוחצים על קישור לטופס (#lead-form, /free-plan/, #interest-form) שומר מאיזה עמוד יצאו.
+// 3. ממלא בכל טופס לידים את השדות המוסתרים: source_page, landing_page, referrer, utm.
+//    השדות עצמם כתובים ב-HTML של כל טופס (Netlify מזהה רק שדות שקיימים ב-HTML הסטטי).
+//    סדר העדיפות ל-source_page: ?src= בכתובת, אחריו העמוד שממנו לחצו לטופס, אחריו העמוד הנוכחי.
+// 4. בהגשה שומר את שם הטופס והמקור; עמוד התודה שולח לאנליטיקס אירוע generate_lead.
+// 5. לחיצה על קישור וואטסאפ שולחת לאנליטיקס אירוע whatsapp_click.
+// אירועי אנליטיקס נשלחים רק אם המבקר אישר עוגיות (window.gtag קיים, ראו CookieConsent.astro).
+// לא נשמר שום מידע אישי: רק כתובות עמודים, דומיין מפנה ופרמטרי קמפיין.
+---
+
+<script>
+  const ATTR_KEY = "enduro_attr";
+  const ORIGIN_KEY = "enduro_lead_origin";
+  const SUBMIT_KEY = "enduro_lead_submitted";
+  const LEAD_FORMS = ["lead-form", "free-plan", "group-interest"];
+
+  type Attr = { landing: string; referrer: string; utm: string };
+
+  function readSession<T>(key: string): T | null {
+    try {
+      const raw = sessionStorage.getItem(key);
+      return raw ? (JSON.parse(raw) as T) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function writeSession(key: string, value: unknown) {
+    try {
+      sessionStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // sessionStorage חסום (גלישה פרטית וכו'): ממשיכים בלי שמירה
+    }
+  }
+
+  function track(eventName: string, params: Record<string, string>) {
+    const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+    if (typeof gtag === "function") gtag("event", eventName, params);
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const here = window.location.pathname;
+
+  // 1. ייחוס ראשון בביקור
+  if (!readSession<Attr>(ATTR_KEY)) {
+    let referrer = "";
+    try {
+      if (document.referrer) {
+        const ref = new URL(document.referrer);
+        if (ref.hostname !== window.location.hostname) referrer = ref.hostname;
+      }
+    } catch {
+      // referrer לא תקין
+    }
+    const utm = ["utm_source", "utm_medium", "utm_campaign", "utm_content"]
+      .map((k) => (params.get(k) ? `${k.replace("utm_", "")}=${params.get(k)}` : ""))
+      .filter(Boolean)
+      .join("&");
+    writeSession(ATTR_KEY, { landing: here, referrer, utm } satisfies Attr);
+  }
+
+  // 2. מאיזה עמוד יצאו לטופס
+  document.addEventListener("click", (event) => {
+    const link = (event.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+    if (!link) return;
+    const href = link.getAttribute("href") ?? "";
+
+    if (/wa\.me\/|api\.whatsapp\.com|whatsapp:\/\//i.test(href)) {
+      track("whatsapp_click", {
+        page_path: here,
+        link_location: link.dataset.ctaLocation ?? "",
+      });
+    }
+
+    if (/#lead-form|#interest-form|\/free-plan\/?(\?|#|$)/.test(href)) {
+      writeSession(ORIGIN_KEY, here);
+    }
+  });
+
+  // 3. מילוי השדות המוסתרים
+  const attr = readSession<Attr>(ATTR_KEY);
+  const origin = readSession<string>(ORIGIN_KEY);
+  const src = params.get("src");
+  const sourcePage = src || (origin && origin !== here ? origin : here);
+
+  function setField(form: HTMLFormElement, name: string, value: string) {
+    const input = form.querySelector<HTMLInputElement>(`input[name="${name}"]`);
+    if (input && !input.value) input.value = value.slice(0, 200);
+  }
+
+  document.querySelectorAll<HTMLFormElement>("form[name]").forEach((form) => {
+    const formName = form.getAttribute("name") ?? "";
+    if (!LEAD_FORMS.includes(formName)) return;
+    setField(form, "source_page", sourcePage);
+    setField(form, "landing_page", attr?.landing ?? "");
+    setField(form, "referrer", attr?.referrer ?? "");
+    setField(form, "utm", attr?.utm ?? "");
+
+    // 4. בהגשה: שומרים לעמוד התודה (ההגשה עצמה לא משתנה)
+    form.addEventListener("submit", () => {
+      writeSession(SUBMIT_KEY, { form: formName, source: sourcePage });
+    });
+  });
+
+  // 4. עמוד התודה: אירוע ליד אחד לכל הגשה
+  if (here.startsWith("/free-plan/thank-you")) {
+    const submitted = readSession<{ form: string; source: string }>(SUBMIT_KEY);
+    if (submitted) {
+      track("generate_lead", { form_name: submitted.form, source_page: submitted.source });
+      try {
+        sessionStorage.removeItem(SUBMIT_KEY);
+      } catch {
+        // ignore
+      }
+    }
+  }
+</script>

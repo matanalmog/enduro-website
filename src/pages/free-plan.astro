@@ -32,6 +32,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
         <form name="free-plan" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/free-plan/thank-you/">
           <input type="hidden" name="form-name" value="free-plan" />
+          <input type="hidden" name="source_page" value="" />
+          <input type="hidden" name="landing_page" value="" />
+          <input type="hidden" name="referrer" value="" />
+          <input type="hidden" name="utm" value="" />
           <p class="hidden-field">
             <label>אל תמלאו שדה זה: <input name="bot-field" /></label>
           </p>
