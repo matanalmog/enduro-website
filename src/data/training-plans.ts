@@ -6,6 +6,8 @@ export interface TrainingPlan {
   title: string;
   focusKeyword: string;
   description: string;
+  /** כותרת לגוגל בלבד (תגית title). בלעדיה משתמשים ב-title, שהוא גם ה-H1. */
+  metaTitle?: string;
   distanceLabel: string;
   intro: string[];
   audience: string;
@@ -22,6 +24,9 @@ export const trainingPlans: TrainingPlan[] = [
   {
     slug: "beginners",
     title: "תוכנית אימונים אונליין ריצה למתחילים",
+    // ביקורת קידום 3.12.2026: הכתובת הישנה של תוכנית ה-10 ק"מ (1,880 הופעות) מפנה לכאן,
+    // והחיפוש "תוכנית ריצה 10 קמ" במיקום 5.5, אבל "10 ק"מ" לא הופיע בכותרת.
+    metaTitle: 'תוכנית ריצה למתחילים: מאפס ל-5 ול-10 ק"מ עם מאמן',
     focusKeyword: "תוכנית אימון ריצה למתחילים",
     description:
       "תוכנית אימון ריצה למתחילים אונליין, בליווי אישי צמוד, למי שלא רץ בכלל או רץ בעבר הרחוק ורוצה להתקדם בבטחה עם מאמן מוסמך.",

@@ -47,7 +47,7 @@ const schema = plan.faq.length
 ---
 
 <BaseLayout
-  title={plan.title}
+  title={plan.metaTitle ?? plan.title}
   description={plan.description}
   canonicalPath={`/training-plans/${plan.slug}/`}
   schema={schema}
