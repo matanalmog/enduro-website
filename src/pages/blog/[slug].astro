@@ -1,6 +1,8 @@
 ---
 // תבנית פוסט בודד בבלוג.
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleCta from "../../components/ArticleCta.astro";
+import { articleWhatsappText } from "../../data/article-cta";
 import { getCollection, render, type CollectionEntry } from "astro:content";
 
 export async function getStaticPaths() {
@@ -43,6 +45,7 @@ const schema = [
   ogType="article"
   ogImage={post.data.ogImage}
   schema={schema}
+  whatsappText={articleWhatsappText(post.data.title)}
 >
   <article class="container post">
     <p class="date">{formatHebrewDate(post.data.publishDate)}</p>
@@ -53,10 +56,7 @@ const schema = [
     <div class="prose">
       <Content />
     </div>
-    <div class="post-cta">
-      <p>רוצה תוכנית אישית לריצה שלך?</p>
-      <a href="/training-plans/" class="btn btn-primary">תוכניות אימון אונליין</a>
-    </div>
+    <ArticleCta collection="blog" slug={post.id} title={post.data.title} />
   </article>
 </BaseLayout>
 
@@ -132,16 +132,4 @@ const schema = [
     background: var(--color-gray-50);
   }
 
-  .post-cta {
-    margin-top: var(--space-5);
-    padding: var(--space-3);
-    background: var(--color-gray-50);
-    border-radius: var(--radius-md);
-    text-align: center;
-  }
-
-  .post-cta p {
-    margin-bottom: var(--space-2);
-    font-weight: 600;
-  }
 </style>

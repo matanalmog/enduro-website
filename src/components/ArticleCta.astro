@@ -1,0 +1,106 @@
+---
+// קריאות לפעולה במאמר (ביקורת קידום והמרות, 3.12.2026): תיבה באמצע המאמר ותיבה בסוף.
+// התיבה האמצעית נכתבת אחרי המאמר כשהיא מוסתרת, וסקריפט קטן מעביר אותה לפני הכותרת השלישית
+// (כלומר אחרי הפרק השני). במאמר עם פחות משלוש כותרות, או בלי JS, היא נשארת מוסתרת,
+// כך שאין כפילות עם התיבה בסוף. הנושאים והטקסטים ב-src/data/article-cta.ts.
+import {
+  ctaByTopic,
+  ctaTopicFor,
+  whatsappLink,
+  articleWhatsappText,
+} from "../data/article-cta";
+
+interface Props {
+  collection: "blog" | "tlv";
+  slug: string;
+  title: string;
+}
+
+const { collection, slug, title } = Astro.props;
+const topic = ctaTopicFor(collection, slug);
+const cta = ctaByTopic[topic];
+const src = `${collection}-${slug}`;
+const formHref = `/?src=${encodeURIComponent(src)}#lead-form`;
+const midHref = cta.midHref === "/#lead-form" ? formHref : cta.midHref;
+const waHref = whatsappLink(articleWhatsappText(title));
+const primary = cta.endPrimary ?? { label: "בדקו התאמה לתוכנית אישית", href: formHref };
+---
+
+<aside class="mid-cta" data-mid-cta hidden>
+  <p>{cta.midText}</p>
+  <a href={midHref} class="mid-cta-link">{cta.midLabel} ←</a>
+</aside>
+
+<div class="end-cta">
+  <p class="end-cta-heading">{cta.endHeading}</p>
+  <p class="end-cta-text">משאירים פרטים ותומר חוזר אליכם, או שולחים שאלה קצרה בוואטסאפ.</p>
+  <div class="end-cta-actions">
+    <a href={primary.href} class="btn btn-primary">{primary.label}</a>
+    <a
+      href={waHref}
+      class="btn btn-outline"
+      target="_blank"
+      rel="noopener noreferrer"
+      data-cta-location="article-end"
+    >
+      שאלה קצרה בוואטסאפ
+    </a>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-mid-cta]").forEach((box) => {
+    const prose = box.closest("article")?.querySelector(".prose");
+    const headings = prose ? prose.querySelectorAll(":scope > h2") : [];
+    const third = headings[2];
+    if (!third) return;
+    third.before(box);
+    box.hidden = false;
+  });
+</script>
+
+<style>
+  .mid-cta {
+    margin: var(--space-4) 0;
+    padding: var(--space-3);
+    border-inline-start: 4px solid var(--color-brand);
+    background: var(--color-gray-50);
+    border-radius: var(--radius-md);
+  }
+
+  .mid-cta p {
+    margin: 0 0 var(--space-1);
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  .mid-cta-link {
+    font-weight: 700;
+  }
+
+  .end-cta {
+    margin-top: var(--space-5);
+    padding: var(--space-3);
+    background: var(--color-gray-50);
+    border-radius: var(--radius-md);
+    text-align: center;
+  }
+
+  .end-cta-heading {
+    margin-bottom: var(--space-1);
+    font-weight: 700;
+    font-size: 1.15rem;
+  }
+
+  .end-cta-text {
+    margin-bottom: var(--space-2);
+    color: var(--color-text-muted);
+  }
+
+  .end-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    justify-content: center;
+  }
+</style>

@@ -7,6 +7,7 @@ import Footer from "../components/Footer.astro";
 import CookieConsent from "../components/CookieConsent.astro";
 import A11yWidget from "../components/A11yWidget.astro";
 import LeadTracking from "../components/LeadTracking.astro";
+import MobileActionBar from "../components/MobileActionBar.astro";
 import "../styles/global.css";
 
 export interface Props {
@@ -25,6 +26,10 @@ export interface Props {
   schema?: Record<string, unknown> | Record<string, unknown>[];
   /** מילות מפתח לכתבה (meta keywords) */
   keywords?: string[];
+  /** הודעה מוכנה לכפתור הוואטסאפ בסרגל הנייד (למשל שם המאמר) */
+  whatsappText?: string;
+  /** להסתיר את סרגל הפעולות בנייד. ברירת מחדל: מוסתר רק בעמודים חסומים לאינדקס */
+  hideMobileBar?: boolean;
 }
 
 const {
@@ -36,6 +41,8 @@ const {
   noindex = false,
   schema,
   keywords,
+  whatsappText,
+  hideMobileBar = noindex,
 } = Astro.props;
 
 const siteName = "Enduro | sport4you.co.il";
@@ -119,6 +126,7 @@ const gaMeasurementId = "G-GFM3NPHDKY";
       <slot />
     </main>
     <Footer />
+    {!hideMobileBar && <MobileActionBar whatsappText={whatsappText} />}
     <A11yWidget />
     <CookieConsent gaMeasurementId={gaMeasurementId} />
     <LeadTracking />

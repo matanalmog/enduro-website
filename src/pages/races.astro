@@ -216,6 +216,21 @@ const schema = [
     </section>
   )}
 
+  {/* ביקורת קידום והמרות 3.12.2026: לוח המרוצים הוא העמוד עם הכי הרבה תנועה מגוגל, ולא הייתה בו
+      קריאה לפעולה אחרי הטבלה. מקור הליד: races-calendar. */}
+  <section class="container section prep-band" aria-labelledby="prep-band-title">
+    <div class="prep-band-inner">
+      <div>
+        <h2 id="prep-band-title">נרשמתם למרוץ?</h2>
+        <p>תוכנית הכנה אישית עד יום המרוץ, עם מעקב שבועי והתאמות לפי מה שקורה בשבוע שלכם.</p>
+      </div>
+      <div class="prep-band-actions">
+        <a href="/?src=races-calendar#lead-form" class="btn btn-primary">בדקו התאמה לתוכנית</a>
+        <a href="/training-plans/" class="btn btn-outline">לכל תוכניות האימון</a>
+      </div>
+    </div>
+  </section>
+
   {internationalRaces.length > 0 && (
     <section class="container section" id="calendar-world">
       <h2>מרתונים וחצאי מרתון קרובים בעולם</h2>
@@ -867,5 +882,34 @@ const schema = [
 
   .cta-band .btn-outline {
     color: var(--color-white);
+  }
+
+  .prep-band {
+    padding-block: var(--space-4);
+  }
+
+  .prep-band-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: 2px solid var(--color-brand);
+    border-radius: var(--radius-lg);
+  }
+
+  .prep-band-inner h2 {
+    margin: 0 0 var(--space-1);
+  }
+
+  .prep-band-inner p {
+    margin: 0;
+  }
+
+  .prep-band-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
   }
 </style>
