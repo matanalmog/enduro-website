@@ -43,6 +43,7 @@ const calcNav = [
     {calcNav.map((item) => (
       <a href={item.href}>{item.label}</a>
     ))}
+    <a href="/calculators/marathon-fueling/" class="calc-nav-page">תדלוק למרתון &larr;</a>
   </nav>
 
   <!-- ===================== קצב וזמני ביניים ===================== -->
@@ -566,6 +567,12 @@ const calcNav = [
     padding: 0.5rem 1rem;
     white-space: nowrap;
     transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .calc-nav a.calc-nav-page {
+    background: var(--color-navy-950);
+    border-color: var(--color-navy-950);
+    color: var(--color-white);
   }
 
   .calc-nav a:hover,

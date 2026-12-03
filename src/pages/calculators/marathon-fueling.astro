@@ -1,0 +1,492 @@
+---
+// מחשבון תדלוק למרתון ולחצי מרתון (ביקורת קידום והמרות, 3.12.2026). עמוד וכתובת משלו, כדי שגוגל ידרג אותו בנפרד.
+// הערכים אושרו על ידי תומר ב-3.12.2026: ג׳ל כל 20 דקות, ג׳ל של 20 גרם, הראשון אחרי חצי שעה,
+// חצי ליטר שתייה לשעה ו-750 מ"ל במזג אוויר חם. "לא לוקחים ג׳ל ב-25 הדקות האחרונות": הצעה, ממתין לתשובה של תומר.
+// הכול רץ בדפדפן, בלי שמירת נתונים ובלי שום שאלה על משקל.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const FUEL = {
+  firstGelMin: 30,
+  gelEveryMin: 20,
+  gelGrams: 20,
+  noGelLastMin: 25,
+  waterPerHour: 500,
+  waterPerHourHot: 750,
+  waterMaxPerHour: 800,
+};
+
+const ctaHref = "/?src=calculators-marathon-fueling#lead-form";
+
+const sources = [
+  { href: "https://doi.org/10.1007/s40279-014-0148-z", label: "ג׳וקנדרופ, 2014: פחמימות במהלך מאמץ", note: "עד כ-60 גרם בשעה ממקור סוכר אחד, ויותר רק בשילוב סוכרים. ההמלצה לא תלויה במשקל הגוף." },
+  { href: "https://doi.org/10.1249/MSS.0000000000000852", label: "הקולג׳ האמריקאי לרפואת ספורט, 2016: תזונה וביצועים", note: "30 עד 60 גרם בשעה במאמץ של שעה עד שעתיים וחצי, ויותר במאמץ ארוך יותר." },
+  { href: "https://doi.org/10.1249/mss.0b013e31802ca597", label: "הקולג׳ האמריקאי לרפואת ספורט, 2007: שתייה במאמץ", note: "400 עד 800 מ\"ל בשעה, לפי החום והקצב." },
+  { href: "https://doi.org/10.1097/JSM.0000000000000221", label: "הסכמה בינלאומית, 2015: ירידת נתרן בדם במאמץ", note: "שותים לפי צמא, ולא יותר ממה שמזיעים." },
+];
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "מחשבון תדלוק למרתון",
+    "url": "https://www.sport4you.co.il/calculators/marathon-fueling/",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "he-IL",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "ILS" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "מחשבונים", "item": "https://www.sport4you.co.il/calculators/" },
+      { "@type": "ListItem", "position": 2, "name": "מחשבון תדלוק למרתון", "item": "https://www.sport4you.co.il/calculators/marathon-fueling/" },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="מחשבון תדלוק למרתון: כמה ג׳לים ומתי לקחת"
+  description="מחשבון תדלוק למרתון ולחצי מרתון: מתי לקחת ג׳ל, כמה ג׳לים, כמה פחמימות בשעה וכמה לשתות, לפי זמן היעד ומזג האוויר. טבלה לפי קילומטר, בחינם."
+  canonicalPath="/calculators/marathon-fueling/"
+  schema={schema}
+>
+  <section class="hero">
+    <div class="container hero-inner">
+      <p class="crumb"><a href="/calculators/">מחשבונים</a> / תדלוק למרתון</p>
+      <h1>מחשבון תדלוק למרתון</h1>
+      <p class="lead">
+        כמה ג׳לים לקחת, באיזה קילומטר וכמה לשתות. מזינים זמן יעד ומזג אוויר, ומקבלים תוכנית למרוץ
+        שאפשר לצלם ולקחת לריצה הארוכה הבאה.
+      </p>
+    </div>
+  </section>
+
+  <section class="container section fuel-layout">
+    <div class="calculator" id="fuel-calc" data-fuel={JSON.stringify(FUEL)}>
+      <div class="calc-row">
+        <label for="fu-distance">מרחק</label>
+        <select id="fu-distance">
+          <option value="42.195" selected>מרתון (42.2 ק"מ)</option>
+          <option value="21.0975">חצי מרתון (21.1 ק"מ)</option>
+        </select>
+      </div>
+
+      <div class="calc-panel">
+        <label id="fu-time-label">זמן יעד (שעות : דקות)</label>
+        <div class="calc-time-inputs" role="group" aria-labelledby="fu-time-label">
+          <input type="number" id="fu-time-h" min="0" max="7" value="4" inputmode="numeric" aria-label="שעות" />
+          <span aria-hidden="true">:</span>
+          <input type="number" id="fu-time-m" min="0" max="59" value="0" inputmode="numeric" aria-label="דקות" />
+        </div>
+      </div>
+
+      <div class="calc-row">
+        <span class="calc-label" id="fu-weather-label">מזג אוויר צפוי</span>
+        <div class="calc-mode-toggle" role="group" aria-labelledby="fu-weather-label">
+          <button type="button" class="calc-mode-btn is-active" data-weather="normal" aria-pressed="true">עד 22 מעלות</button>
+          <button type="button" class="calc-mode-btn" data-weather="hot" aria-pressed="false">חם, מעל 22</button>
+        </div>
+      </div>
+
+      <div class="calc-panel">
+        <label for="fu-gel">גרם פחמימות בג׳ל</label>
+        <input type="number" id="fu-gel" min="10" max="60" value={FUEL.gelGrams} inputmode="numeric" />
+        <p class="calc-hint">כתוב על האריזה. ברוב הג׳לים 20 עד 25 גרם.</p>
+      </div>
+
+      <p id="fu-error" class="calc-error" role="alert" hidden></p>
+    </div>
+
+    <div class="fuel-result" aria-live="polite">
+      <div class="fuel-figs">
+        <div><span class="fig-n" id="fu-gels">0</span><span class="fig-l">ג׳לים</span></div>
+        <div><span class="fig-n" id="fu-gph">0</span><span class="fig-l">גרם פחמימות בשעה</span></div>
+        <div><span class="fig-n" id="fu-water">0</span><span class="fig-l">מ"ל שתייה בשעה</span></div>
+      </div>
+      <p class="fuel-line" id="fu-line"></p>
+      <div class="table-wrap">
+        <table class="calc-splits">
+          <thead><tr><th>ג׳ל</th><th>דקה</th><th>בערך בק"מ</th><th>שתייה עד הג׳ל הבא</th></tr></thead>
+          <tbody id="fu-body"></tbody>
+        </table>
+      </div>
+      <p class="calc-hint" id="fu-warn" hidden></p>
+    </div>
+  </section>
+
+  <section class="container section section-muted how">
+    <h2>איך זה מחושב</h2>
+    <ul class="how-list">
+      <li><b>ג׳ל כל 20 דקות</b>, הראשון אחרי חצי שעה. עם ג׳ל של 20 גרם זה 60 גרם פחמימות בשעה.</li>
+      <li><b>שתייה: חצי ליטר לשעה</b>, ו-750 מ"ל ביום חם. בתוך הטווח שותים לפי צמא, ולא יותר מ-800 מ"ל בשעה.</li>
+      <li><b>ב-25 הדקות האחרונות לא לוקחים ג׳ל.</b> הוא כבר לא יספיק לעזור עד קו הסיום.</li>
+      <li>הקילומטר בטבלה מחושב לפי קצב אחיד. במרוץ עצמו לוקחים את הג׳ל בתחנת השתייה הקרובה, כדי לשתות איתו מים.</li>
+    </ul>
+    <p class="calc-disclaimer">
+      מתרגלים את התוכנית בשתי ריצות ארוכות לפחות לפני המרוץ, עם אותם ג׳לים. ביום המרוץ לא מנסים שום דבר חדש.
+      המחשבון הוא כלי עזר כללי ולא מחליף ייעוץ רפואי.
+    </p>
+    <h3>מקורות</h3>
+    <ul class="src-list">
+      {sources.map((s) => (
+        <li><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a><span>{s.note}</span></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="container section">
+    <h2>להמשך הקריאה</h2>
+    <ul class="next-links">
+      <li><a href="/tel-aviv-marathon/long-run-fueling/">תדלוק בריצות הארוכות: אימון הקיבה, ג׳לים ושתייה</a></li>
+      <li><a href="/tel-aviv-marathon/">הכנה למרתון תל אביב 2027, כל הסדרה</a></li>
+      <li><a href="/training-plans/marathon/">תוכנית אימונים אישית למרתון</a></li>
+      <li><a href="/races/">לוח המרוצים בארץ ובעולם</a></li>
+      <li><a href="/calculators/">עוד מחשבוני ריצה: קצב, דופק ומנבא תוצאות</a></li>
+    </ul>
+  </section>
+
+  <div class="container cta-band">
+    <p>רוצים תוכנית תדלוק ותוכנית אימונים שבנויות עליכם, עם בדיקה בריצות הארוכות?</p>
+    <a href={ctaHref} class="btn btn-primary">לבנות תוכנית תדלוק אישית עם תומר &larr;</a>
+  </div>
+</BaseLayout>
+
+<script>
+  const root = document.getElementById("fuel-calc");
+  if (root) {
+    const F = JSON.parse(root.dataset.fuel ?? "{}") as Record<string, number>;
+    const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    const dist = $<HTMLSelectElement>("fu-distance");
+    const th = $<HTMLInputElement>("fu-time-h");
+    const tm = $<HTMLInputElement>("fu-time-m");
+    const gelIn = $<HTMLInputElement>("fu-gel");
+    const err = $<HTMLParagraphElement>("fu-error");
+    const warn = $<HTMLParagraphElement>("fu-warn");
+    let hot = false;
+    let tracked = false;
+
+    const hm = (min: number) => `${Math.floor(min / 60)}:${String(Math.round(min % 60)).padStart(2, "0")}`;
+    const round50 = (n: number) => Math.round(n / 50) * 50;
+
+    function render() {
+      const km = Number(dist.value);
+      const total = (Number(th.value) || 0) * 60 + (Number(tm.value) || 0);
+      const grams = Number(gelIn.value) || F.gelGrams;
+      const [minT, maxT] = km > 30 ? [120, 420] : [60, 240];
+      err.hidden = true;
+      const result = document.querySelector<HTMLElement>(".fuel-result");
+      if (result) result.hidden = false;
+      const fail = (msg: string) => {
+        err.textContent = msg;
+        err.hidden = false;
+        if (result) result.hidden = true;
+      };
+      if (total < minT || total > maxT) {
+        fail(`הזינו זמן יעד בין ${hm(minT)} ל-${hm(maxT)}.`);
+        return;
+      }
+      if (grams < 10 || grams > 60) {
+        fail("הזינו בין 10 ל-60 גרם בג׳ל.");
+        return;
+      }
+      const pace = total / km;
+      const perHour = hot ? F.waterPerHourHot : F.waterPerHour;
+      const perBlock = Math.round((perHour * F.gelEveryMin) / 600) * 10;
+      const times: number[] = [];
+      for (let t = F.firstGelMin; t <= total - F.noGelLastMin; t += F.gelEveryMin) times.push(t);
+      const gph = Math.round((grams * 60) / F.gelEveryMin);
+
+      $("fu-gels").textContent = String(times.length);
+      $("fu-gph").textContent = String(gph);
+      $("fu-water").textContent = String(perHour);
+      $("fu-line").textContent = times.length
+        ? `סך הכול ${times.length * grams} גרם פחמימות וכ-${(round50((perHour * total) / 60) / 1000).toLocaleString("he-IL")} ליטר שתייה לאורך המרוץ.`
+        : "במרוץ קצר כל כך אין צורך בג׳ל. מספיק לשתות לפי צמא.";
+      $("fu-body").innerHTML = times
+        .map((t, i) => {
+          const k = Math.round((t / pace) * 2) / 2;
+          return `<tr><td>${i + 1}</td><td>${hm(t)}</td><td>${k.toLocaleString("he-IL")}</td><td>כ-${perBlock} מ"ל</td></tr>`;
+        })
+        .join("");
+      warn.hidden = gph <= 90;
+      warn.textContent = gph > 90 ? "יותר מ-90 גרם בשעה רק אם תרגלתם את זה בריצות הארוכות, ובג׳לים עם שילוב סוכרים." : "";
+
+    }
+
+    // אירוע אנליטיקס אחד בשימוש הראשון (רק אחרי הסכמה לעוגיות, כש-gtag קיים)
+    root.addEventListener("input", trackOnce);
+    root.addEventListener("click", trackOnce);
+    function trackOnce(e: Event) {
+      if (tracked || !(e.target as HTMLElement).closest("input, select, button")) return;
+      tracked = true;
+      const gtag = (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag;
+      if (typeof gtag === "function") gtag("event", "calculator_use", { calculator: "marathon-fueling" });
+    }
+
+    root.querySelectorAll<HTMLButtonElement>("[data-weather]").forEach((b) =>
+      b.addEventListener("click", () => {
+        hot = b.dataset.weather === "hot";
+        root.querySelectorAll<HTMLButtonElement>("[data-weather]").forEach((o) => {
+          o.classList.toggle("is-active", o === b);
+          o.setAttribute("aria-pressed", String(o === b));
+        });
+        render();
+      })
+    );
+    dist.addEventListener("change", () => {
+      if (Number(dist.value) < 30 && Number(th.value) >= 4) { th.value = "2"; tm.value = "0"; }
+      if (Number(dist.value) > 30 && Number(th.value) < 2) { th.value = "4"; tm.value = "0"; }
+      render();
+    });
+    [th, tm, gelIn].forEach((el) => el.addEventListener("input", render));
+    render();
+  }
+</script>
+
+<style>
+  .hero {
+    background: var(--color-navy-950);
+    color: var(--color-white);
+    padding-block: var(--space-5);
+  }
+
+  .hero-inner {
+    max-width: 720px;
+  }
+
+  .hero h1 {
+    color: var(--color-white);
+    margin-bottom: var(--space-2);
+  }
+
+  .crumb {
+    font-size: 0.85rem;
+    color: var(--color-gray-300);
+    margin-bottom: var(--space-1);
+  }
+
+  .crumb a {
+    color: var(--color-gray-300);
+  }
+
+  .lead {
+    color: var(--color-gray-300);
+    font-size: 1.05rem;
+    margin-bottom: 0;
+  }
+
+  .fuel-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .fuel-layout > * {
+    min-width: 0;
+  }
+
+  .calculator {
+    background: var(--color-white);
+    border: 1px solid var(--color-gray-100);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+  }
+
+  .calc-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: var(--space-3);
+  }
+
+  .calc-row label,
+  .calc-label,
+  .calc-panel label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .calc-panel label {
+    margin-bottom: 0.4rem;
+  }
+
+  .calc-row select,
+  .calc-panel input[type="number"] {
+    font: inherit;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--color-gray-300);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+    min-height: 44px;
+    width: 100%;
+  }
+
+  .calc-mode-toggle {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .calc-mode-btn {
+    flex: 1;
+    font: inherit;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.6rem 0.5rem;
+    border: 1px solid var(--color-gray-300);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+    color: var(--color-text);
+    cursor: pointer;
+    min-height: 44px;
+  }
+
+  .calc-mode-btn.is-active {
+    background: var(--color-navy-950);
+    border-color: var(--color-navy-950);
+    color: var(--color-white);
+  }
+
+  .calc-panel {
+    margin-bottom: var(--space-3);
+  }
+
+  .calc-hint {
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    margin-top: 0.4rem;
+  }
+
+  .calc-time-inputs {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .calc-time-inputs input {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+  }
+
+  .calc-time-inputs span {
+    font-weight: 700;
+    color: var(--color-text-muted);
+  }
+
+  .calc-error {
+    color: var(--color-orange-600, #a5411f);
+    background: var(--color-orange-100, #f7e2da);
+    border-radius: var(--radius-sm);
+    padding: 0.6rem 0.8rem;
+    font-size: 0.88rem;
+    margin: 0;
+  }
+
+  .fuel-figs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 2px solid var(--color-navy-950);
+    margin-bottom: var(--space-2);
+  }
+
+  .fuel-figs div {
+    padding: var(--space-2) var(--space-1) 0;
+  }
+
+  .fig-n {
+    display: block;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--color-brand);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fig-l {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+
+  .fuel-line {
+    font-weight: 700;
+    margin-bottom: var(--space-2);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  .calc-splits {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+
+  .calc-splits th,
+  .calc-splits td {
+    text-align: right;
+    padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid var(--color-gray-100);
+    white-space: nowrap;
+  }
+
+  .calc-splits th {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+  }
+
+  .how-list {
+    padding-inline-start: 1.2rem;
+    max-width: 70ch;
+  }
+
+  .how-list li {
+    margin-bottom: 0.5rem;
+  }
+
+  .calc-disclaimer {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    max-width: 70ch;
+  }
+
+  .src-list,
+  .next-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: var(--space-2);
+  }
+
+  .src-list span {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+
+  .next-links a {
+    font-weight: 700;
+  }
+
+  .cta-band {
+    text-align: center;
+    padding-block: var(--space-5);
+  }
+
+  .cta-band p {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-2);
+  }
+
+  @media (max-width: 760px) {
+    .fuel-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
