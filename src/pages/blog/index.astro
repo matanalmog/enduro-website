@@ -32,6 +32,10 @@ const latestPost = [...posts.map((post) => ({ post, href: `/blog/${post.id}/` })
   (a, b) => b.post.data.publishDate.valueOf() - a.post.data.publishDate.valueOf()
 )[0];
 
+// כל מאמרי סדרת מרתון תל אביב, מהחדש לישן (3.12.2026: עד עכשיו רק האחרון הופיע כאן, דרך "המאמר האחרון").
+// אותו סינון כמו בעמוד הסדרה: לא טיוטה, ותאריך הפרסום כבר עבר.
+const seriesPosts = [...marathonPosts].sort((a, b) => b.post.data.publishDate.valueOf() - a.post.data.publishDate.valueOf());
+
 // מדריכי המרוצים חיים ב-/races/ וב-/race-prep/, כאן רק מקשרים אליהם (המקור: raceGuides).
 const todayIso = new Date().toISOString().slice(0, 10);
 const raceGuides = sortRaceGuides(todayIso);
@@ -153,6 +157,23 @@ const socialCards = [
           <div class="post-body">
             <span class="date">{formatHebrewDate(post.data.publishDate)}</span>
             <h2>{post.data.title}</h2>
+            <p>{post.data.description}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section id="marathon-series" class="container section">
+    <h2>סדרת מרתון תל אביב 2027</h2>
+    <p class="section-lead">כל מאמרי הסדרה, מהחדש לישן. מאמר חדש כל שבוע עד קו הזינוק, וכולם מסודרים לפי שבועות <a href="/tel-aviv-marathon/">בעמוד הסדרה</a>.</p>
+    <div class="posts-grid">
+      {seriesPosts.map(({ post, href }) => (
+        <a href={href} class="post-card">
+          {post.data.ogImage && <img src={post.data.ogImage} alt={post.data.title} class="post-thumb" loading="lazy" />}
+          <div class="post-body">
+            <span class="date">{formatHebrewDate(post.data.publishDate)}</span>
+            <h3>{post.data.title}</h3>
             <p>{post.data.description}</p>
           </div>
         </a>
@@ -451,7 +472,8 @@ const socialCards = [
     font-size: 0.82rem;
   }
 
-  .post-card h2 {
+  .post-card h2,
+  .post-card h3 {
     font-size: 1.15rem;
     margin: 0;
   }
