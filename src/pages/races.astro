@@ -17,6 +17,10 @@ import { mainBenefits, moreBenefits } from "../data/equipment-benefits";
 import { sortRaceGuides } from "../data/race-prep";
 
 const todayIso = new Date().toISOString().slice(0, 10);
+// כותרת לגוגל (ביקורת קידום 3.12.2026): החיפושים בפועל הם "מרוצים", "לוח מרוצים", "מרוצים בישראל 2026"
+// ו"מרוצים 2027", ולכן המילה "מרוצים" והשנים בתחילת הכותרת. השנים מתעדכנות לבד בכל בנייה. ה-H1 לא משתנה.
+const thisYear = Number(todayIso.slice(0, 4));
+const metaTitle = `לוח מרוצים ${thisYear}-${thisYear + 1}: תחרויות ריצה בישראל ובעולם`;
 const guidesSorted = sortRaceGuides(todayIso);
 
 const israelRaces = racesData.israel ?? [];
@@ -76,8 +80,8 @@ const schema = [
 ---
 
 <BaseLayout
-  title="לוח תחרויות ריצה בארץ ובעולם"
-  description="לוח תחרויות ריצה בארץ ובעולם מעודכן, עם קישור לכל אתר הרשמה וקודי הנחה בלעדיים. מירוצי כביש ושטח לכל המרחקים, כולל אולטרה מרתון וסבב UTMB."
+  title={metaTitle}
+  description="כל המרוצים בישראל ובעולם במקום אחד: תאריכים, מרחקים, קישור להרשמה וקודי הנחה בלעדיים. מרוצי כביש ושטח, חצי מרתון, מרתון ואולטרה. מתעדכן כל שבוע."
   canonicalPath="/races/"
   schema={schema}
 >
