@@ -52,6 +52,7 @@ const schema = plan.faq.length
   title={plan.metaTitle ?? plan.title}
   description={plan.description}
   canonicalPath={`/training-plans/${plan.slug}/`}
+  ogImage={plan.image?.src}
   schema={schema}
 >
   <section class="hero">
