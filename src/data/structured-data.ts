@@ -49,22 +49,56 @@ interface EventInput {
   name: string;
   /** YYYY-MM-DD או תאריך ושעה מלאים */
   startDate: string;
+  /** אם אין, אותו יום כמו הזינוק (מרוץ של יום אחד) */
+  endDate?: string;
   url?: string;
   /** שם המקום. אם אין, האזור או "ישראל" */
   place?: string;
   region?: string;
   description?: string;
+  /** המרחקים, למשל 2, 5, 10 ק"מ. משמש לתיאור כשאין תיאור מפורש */
+  distances?: string;
+  /** שם המארגן. אם אין, שם האתר של המרוץ */
+  organizer?: string;
   image?: string;
+}
+
+// התרעת מנוע החיפוש 10.12.2026: חסרו תאריך סיום, מארגן ותיאור. מחיר ומשתתפים לא קיימים בנתונים,
+// ולכן לא ממציאים אותם (אלה המלצות בלבד, לא מונעות הצגה).
+function hostName(url?: string) {
+  if (!url) return undefined;
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return undefined;
+  }
+}
+
+function hebrewDate(iso: string) {
+  const [y, m, d] = iso.slice(0, 10).split("-");
+  return `${Number(d)}.${Number(m)}.${y}`;
 }
 
 export function sportsEventSchema(e: EventInput) {
   const placeName = e.place || e.region || "ישראל";
+  const endDate = e.endDate ?? e.startDate.slice(0, 10);
+  const description =
+    e.description ??
+    [`${e.name}: מרוץ ריצה ב${placeName === "ישראל" ? "ישראל" : `אזור ${placeName}`} ב־${hebrewDate(e.startDate)}.`, e.distances ? `מרחקים: ${e.distances}.` : ""]
+      .filter(Boolean)
+      .join(" ");
+  const organizerName = e.organizer || hostName(e.url);
   return {
     "@context": "https://schema.org",
     "@type": "SportsEvent",
     "name": e.name,
     "sport": "Running",
     "startDate": e.startDate,
+    "endDate": endDate,
+    "description": description,
+    ...(organizerName
+      ? { "organizer": { "@type": "Organization", "name": organizerName, ...(e.url ? { "url": e.url } : {}) } }
+      : {}),
     "eventStatus": "https://schema.org/EventScheduled",
     "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
     "location": {
@@ -77,7 +111,6 @@ export function sportsEventSchema(e: EventInput) {
       },
     },
     ...(e.url ? { "url": e.url } : {}),
-    ...(e.description ? { "description": e.description } : {}),
     ...(e.image ? { "image": [abs(e.image)] } : {}),
   };
 }

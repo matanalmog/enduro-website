@@ -72,7 +72,16 @@ const faqs = [
 // כל מרוץ עתידי בארץ מסומן כאירוע. מרוצי חו"ל לא מסומנים: מאות רשומות, והקהל של העמוד בארץ.
 const raceEvents = israelRaces
   .filter((r) => r.date >= todayIso)
-  .map((r) => sportsEventSchema({ name: r.name, startDate: r.date, url: r.link, region: r.region || undefined }));
+  .map((r) =>
+    sportsEventSchema({
+      name: r.name,
+      startDate: r.date,
+      url: r.link,
+      region: r.region || undefined,
+      // "מרחקים יפורסמו בהמשך" לא נכנס לתיאור. שדה המארגן בנתונים הוא הערה לקוד ההנחה, לא שם מארגן.
+      distances: r.distanceLabel && !r.distanceLabel.includes("יפורסמו") ? r.distanceLabel : undefined,
+    })
+  );
 
 const schema = [
   ...raceEvents,
@@ -92,6 +101,7 @@ const schema = [
   title={metaTitle}
   description="כל המרוצים בישראל ובעולם במקום אחד: תאריכים, מרחקים, קישור להרשמה וקודי הנחה בלעדיים. מרוצי כביש ושטח, חצי מרתון, מרתון ואולטרה. מתעדכן כל שבוע."
   canonicalPath="/races/"
+  ogImage="/images/action/tomer-portrait-sunglasses.jpg"
   schema={schema}
 >
   <section class="hero">
