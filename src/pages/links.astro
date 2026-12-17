@@ -61,6 +61,20 @@ function formatHebrewDate(date: Date) {
     )}
 
     <ul class="link-list">
+      <li>
+        <details class="free-plans">
+          <summary>
+            <span class="label">תוכניות ריצה ללא עלות</span>
+            <span class="note">בחרו מרחק ופתחו את התוכנית הבסיסית ⌄</span>
+          </summary>
+          <div class="free-plan-options">
+            <a href={`${withSrc("/training-plans/beginners/")}#free-plan`}>מתחילים עד 10 ק״מ</a>
+            <a href={`${withSrc("/training-plans/half-marathon/")}#free-plan`}>חצי מרתון</a>
+            <a href={`${withSrc("/training-plans/marathon/")}#free-plan`}>מרתון</a>
+          </div>
+          <p class="note">תוכניות כלליות לפי חודשים, ללא התאמה אישית.</p>
+        </details>
+      </li>
       {links.map((l) => (
         <li>
           <a href={withSrc(l.href)}>
@@ -196,4 +210,10 @@ function formatHebrewDate(date: Date) {
     background: #1f8f4e;
     color: var(--color-white);
   }
+
+  .free-plans { border: 2px solid var(--color-gold-500); border-radius: var(--radius-md); padding: 0.9rem 1rem; text-align: right; }
+  .free-plans summary { cursor: pointer; display: flex; flex-direction: column; gap: 0.25rem; }
+  .free-plans summary:focus-visible { outline: 2px solid var(--color-navy-950); outline-offset: 4px; }
+  .free-plan-options { display: grid; gap: 0.5rem; margin-block: 0.75rem; }
+  .free-plan-options a { padding: 0.7rem 0.8rem; font-weight: 700; }
 </style>
