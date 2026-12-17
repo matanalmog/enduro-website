@@ -5,7 +5,7 @@ focusKeyword: "הכנה לריצה בחורף"
 keywords: ["הכנה לריצה בחורף", "ריצה ביום גשום", "ריצה ביום קר", "מה לקחת לריצה בחורף", "אחרי ריצה בגשם", "ייבוש נעלי ריצה"]
 ogImage: "/images/action/winter-rain-city-run.jpg"
 ogImageAlt: "שלושה רצים בביגוד ארוך במהלך ריצה על כביש עירוני רטוב בגשם"
-publishDate: 2026-12-10
+publishDate: 2026-12-23
 draft: true
 ---
 
