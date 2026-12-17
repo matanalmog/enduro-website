@@ -4,7 +4,7 @@ description: "פספסתם ריצה קלה, אימון איכות או ריצה 
 focusKeyword: "אימון שהוחמץ למרתון"
 keywords: ["אימון שהוחמץ", "פספוס אימון ריצה", "הכנה למרתון", "מרתון תל אביב 2027", "תוכנית אימונים למרתון"]
 ogImage: "/images/gallery/group-30.jpg"
-publishDate: 2026-12-03
+publishDate: 2026-12-19
 weekNumber: 17
 draft: true
 ---

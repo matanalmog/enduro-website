@@ -5,6 +5,7 @@ focusKeyword: "שין ספלינט"
 ogImage: "/images/gallery/group-08.jpg"
 publishDate: 2026-10-05
 draft: false
+keywords: ["שין ספלינט", "כאב בשוק בריצה", "שבר מאמץ בריצה", "פציעת מאמץ בעצם", "חזרה לריצה אחרי פציעה"]
 ---
 
 כואבת לכם השוק בזמן הריצה או אחריה? שין ספלינט (Shin Splints, בשמו הרפואי MTSS) היא אחת הפציעות הנפוצות אצל רצים, ובמיוחד אצל מתחילים ואצל מי שהעלה נפח מהר מדי. במאמר הזה אפרט מה אנחנו יודעים עליה, מה עדיין לא, ואיך נראה תהליך חזרה סביר.
@@ -22,6 +23,24 @@ draft: false
 > - כאב בקפיצה על רגל אחת
 >
 > אלה סימנים אופייניים לשבר מאמץ, שדורש בירור ולא תוכנית אימון.
+
+## שין ספלינט או שבר מאמץ: איך מבדילים
+
+עצם חיה מסתגלת לעומס, וריצה היא אחד הגירויים שעוזרים לה להתחזק. אבל כשחוזרים שוב ושוב על עומס שהעצם עוד לא הספיקה להסתגל אליו, עלולה להתפתח פציעת מאמץ. זהו רצף: בקצה אחד יש תגובת עומס בלי קו שבר נראה, ובקצה השני יכול להופיע שבר. "אין קו שבר" לא בהכרח אומר שאין פציעה, ו"זה רק התחיל" אינו סיבה להמשיך לרוץ כדי לראות מה יקרה.
+
+שלושה דברים שעוזרים לכוון את הבדיקה (לא לאבחן לבד):
+
+- **המיקום.** בשין ספלינט הרגישות הטיפוסית נפרשת לאורך הצד הפנימי של השוק. בפציעת עצם החשד עולה כשאפשר להצביע על נקודה קטנה ומובהקת על העצם. גם כאב מפושט לא שולל פציעה, וגם כאב נקודתי אינו הוכחה לשבר.
+- **המגמה.** לא רק כמה כואב היום, אלא מה השתנה מאז הריצה הקודמת: האם הכאב מתחיל מוקדם יותר, על מאמץ קטן יותר, או נמשך גם אחרי שהפסקתם?
+- **המעבר ליום-יום.** כאב שלא מוגבל עוד לריצה, למשל בהליכה רגילה או במנוחה, משנה את הדחיפות. כאב מתמשך או מחמיר מצדיק בירור גם אם "רק" אימון אחד בוטל בגללו.
+
+למה לא לבדוק לבד בקפיצה על רגל אחת? במחקר על 80 ספורטאים בני 14-18 עם כאב בשוק, אף מבחן קליני לא היה גם רגיש וגם ספציפי במידה גבוהה בהשוואה ל-MRI: מבחן הקפיצה על רגל אחת זיהה כ-72% מהפגיעות, כלומר פספס בערך אחת מכל ארבע, וכאב גם אצל רבים שלא נמצאה אצלם פגיעה בעצם. קפיצה שלא כאבה לא נותנת אישור לרוץ, וקפיצה שכאבה לא מאבחנת שבר.
+
+**איך מאבחנים בפועל?** בבדיקה הרפואית מסתכלים על מיקום הכאב, סיפור הופעתו, רגישות לאורך העצם ומה קורה בנשיאת משקל. רנטגן הוא בדרך כלל בדיקת הדמיה ראשונית בחשד לשבר מאמץ, אבל בתחילת הדרך הוא יכול להיות תקין. אם החשד נשאר אחרי צילום שלילי או לא חד-משמעי, MRI ללא חומר ניגוד הוא לרוב בדיקת ההמשך המתאימה לפי הנחיות ACR. רנטגן תקין אינו אישור לחזור לאימון.
+
+**מתי חוזרים לרוץ אחרי פציעת מאמץ בעצם?** לא לפי תאריך שקראתם ברשת. סקירת מיפוי על פציעות מאמץ בשוק מצאה שכמה שיקולים חוזרים: הליכה בלי כאב, מצב הרגישות בעצם, תפקוד וכוח, ותיקון גורמים תורמים, ובפציעות בסיכון גבוה גם עדות להחלמה בהדמיה. מחקרי MRI מראים שדרגת הפגיעה והמיקום קשורים למשך החזרה, לא שהם מנבאים תאריך לכל אדם. אחרי אישור של הגורם המטפל, מתחילים בדרך כלל במנות ריצה קצרות, לעיתים עם הליכה ביניהן, ומגדילים משך או מרחק לפני מהירות.
+
+[תומר: כאן מתאים משפט אחד מניסיון אמיתי בקבוצה, בלי פרטים מזהים, למשל רץ שעצר בזמן וחזר מהר יותר בזכות זה.]
 
 ## שלב 1: ניהול עומס
 
@@ -112,3 +131,12 @@ draft: false
 - Buist, I. et al. (2008). No effect of a graded training program on the number of running-related injuries in novice runners: a randomized controlled trial. American Journal of Sports Medicine. [PubMed](https://pubmed.ncbi.nlm.nih.gov/17940147/)
 - Optimal load for managing low-risk tibial and metatarsal bone stress injuries in runners: the science behind the clinical reasoning. Journal of Orthopaedic & Sports Physical Therapy (2021). [JOSPT](https://www.jospt.org/doi/10.2519/jospt.2021.9982)
 - Stress fractures: diagnosis, treatment, and prevention. American Family Physician (2011). [AAFP](https://www.aafp.org/afp/2011/0101/p39)
+- Hoenig, T. et al. (2025). International Delphi consensus on bone stress injuries in athletes. British Journal of Sports Medicine.
+- American College of Radiology (2024 update). Imaging guidance for suspected stress fracture.
+- Nussbaum, E. et al. (2021). 80 athletes aged 14-18: clinical tests versus MRI for shin pain.
+- Frandsen, J. et al. (2025). Single-session running distance and overuse injury: cohort study.
+- Mountjoy, M. et al. (2023). IOC consensus statement on relative energy deficiency in sport (REDs).
+- George, J., Sheerin, K., & Reid, D. (2024). Return to running after bone stress injury: a scoping review.
+- Hoenig, T. et al. (2022). MRI grading and time to return to sport: a systematic review.
+
+[אינסטגרם](https://www.instagram.com/tomeralmog_coach/) | [טיקטוק](https://www.tiktok.com/@tomeralmog_coach) | [פייסבוק](https://www.facebook.com/tomeral/) | [וואטסאפ](https://wa.me/972526982993) | [האתר](/)

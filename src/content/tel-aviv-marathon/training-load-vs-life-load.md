@@ -4,7 +4,7 @@ description: "תוכנית האימונים לא קיימת בוואקום. אי
 focusKeyword: "עומס חיים ואימונים"
 keywords: ["עומס חיים ואימונים", "לחץ ואימוני ריצה", "הכנה למרתון", "מרתון תל אביב 2027", "התאוששות מעומס"]
 ogImage: "/images/gallery/group-31.jpg"
-publishDate: 2026-12-05
+publishDate: 2026-12-20
 weekNumber: 18
 draft: true
 ---
