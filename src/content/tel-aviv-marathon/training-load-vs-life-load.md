@@ -4,9 +4,9 @@ description: "תוכנית האימונים לא קיימת בוואקום. אי
 focusKeyword: "עומס חיים ואימונים"
 keywords: ["עומס חיים ואימונים", "לחץ ואימוני ריצה", "הכנה למרתון", "מרתון תל אביב 2027", "התאוששות מעומס"]
 ogImage: "/images/gallery/group-31.jpg"
-publishDate: 2026-12-20
+publishDate: 2026-12-19
 weekNumber: 18
-draft: true
+draft: false
 ---
 
 ב[כתבה הקודמת](/tel-aviv-marathon/missed-a-workout/) דיברנו על אימון שהוחמץ. הפעם שאלה רחבה יותר: התוכנית על הנייר מניחה שאתם מגיעים לכל אימון עם גוף ונפש פנויים. בפועל זה לא תמיד המצב.

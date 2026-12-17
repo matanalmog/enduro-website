@@ -6,7 +6,7 @@ keywords: ["אימון שהוחמץ", "פספוס אימון ריצה", "הכנ�
 ogImage: "/images/gallery/group-30.jpg"
 publishDate: 2026-12-19
 weekNumber: 17
-draft: true
+draft: false
 ---
 
 ב[כתבה הקודמת](/tel-aviv-marathon/warm-up-before-the-start/) דיברנו על חימום לפני הזינוק. עכשיו נחזור אחורה בתוכנית, לרגע שכל רץ מכיר: פספסתם אימון.
