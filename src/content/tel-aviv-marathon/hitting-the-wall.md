@@ -4,7 +4,7 @@ description: "מהו הקיר במרתון, למה הוא לא מופיע אצל
 focusKeyword: "הקיר במרתון"
 keywords: ["הקיר במרתון", "קילומטר 30 מרתון", "האטה במרתון", "מרתון תל אביב 2027", "דגלים אדומים במרוץ"]
 ogImage: "/images/gallery/races-09.jpg"
-publishDate: 2027-01-13
+publishDate: 2027-01-14
 weekNumber: 22
 draft: true
 ---

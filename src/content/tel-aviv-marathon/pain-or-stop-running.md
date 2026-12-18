@@ -4,7 +4,7 @@ description: "כאב בזמן ריצה לא תמיד אומר אותו דבר. �
 focusKeyword: "לרוץ עם כאב"
 keywords: ["כאב בריצה מתי לעצור", "מתי לחזור לרוץ", "מודל ניטור כאב", "מרתון תל אביב 2027", "פציעות ריצה החלטה"]
 ogImage: "/images/gallery/group-22.jpg"
-publishDate: 2027-01-31
+publishDate: 2027-02-04
 weekNumber: 25
 draft: true
 ---
