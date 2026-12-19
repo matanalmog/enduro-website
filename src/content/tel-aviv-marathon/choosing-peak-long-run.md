@@ -4,7 +4,7 @@ description: "מה אורך ריצת השיא למרתון? השוו 28, 32 ו-3
 focusKeyword: "ריצת שיא למרתון"
 keywords: ["ריצה ארוכה לפני מרתון", "32 ק\"מ", "ריצת שיא", "הכנה למרתון תל אביב", "ריצה ארוכה 35 ק\"מ"]
 ogImage: "/images/gallery/group-20.jpg"
-publishDate: 2027-01-20
+publishDate: 2027-01-21
 weekNumber: 23
 draft: true
 ---

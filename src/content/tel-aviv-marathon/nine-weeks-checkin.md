@@ -4,7 +4,7 @@ description: "תשעה שבועות למרתון תל אביב 2027? בדקו ר
 focusKeyword: "מוכנות למרתון תל אביב"
 keywords: ["מוכנות למרתון", "האם אני מוכן למרתון", "תשעה שבועות למרתון", "הכנה למרתון תל אביב 2027", "בדיקת כיוון באימונים"]
 ogImage: "/images/gallery/group-17.jpg"
-publishDate: 2026-12-23
+publishDate: 2026-12-24
 weekNumber: 19
 draft: true
 ---

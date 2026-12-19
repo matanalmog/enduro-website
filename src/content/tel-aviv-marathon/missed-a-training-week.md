@@ -4,7 +4,7 @@ description: "שבוע שלם בלי ריצה בהכנה למרתון? שלוש�
 focusKeyword: "חזרה לריצה אחרי הפסקה"
 keywords: ["פספסתי שבוע אימונים", "חזרה לריצה אחרי הפסקה", "שבוע בלי ריצה", "הכנה למרתון תל אביב", "חזרה הדרגתית לאימונים"]
 ogImage: "/images/gallery/group-19.jpg"
-publishDate: 2026-12-30
+publishDate: 2026-12-31
 weekNumber: 20
 draft: true
 ---
