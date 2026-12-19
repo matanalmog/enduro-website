@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T06:10:37.225Z",
+  "generatedAt": "2026-12-19T19:27:14.412Z",
   "sources": {
     "israel": [
       "realtiming.co.il",
@@ -17,39 +17,6 @@
     ]
   },
   "israel": [
-    {
-      "name": "אולטרה יישובי העוטף",
-      "region": "דרום",
-      "date": "2026-12-17",
-      "link": "https://www.3plus.co.il/ultra-otef",
-      "source": "runpanel.co.il",
-      "distanceLabel": "21.1, 42, 108 ק\"מ",
-      "isNew": false,
-      "discountCode": "enduro26",
-      "discountOrganizer": "3plus"
-    },
-    {
-      "name": "מרוץ כריסמס במעיליא",
-      "region": "",
-      "date": "2026-12-18",
-      "link": "https://www.3plus.co.il/christmas",
-      "source": "runpanel.co.il",
-      "distanceLabel": "2, 5, 10 ק\"מ",
-      "isNew": false,
-      "discountCode": "enduro26",
-      "discountOrganizer": "3plus"
-    },
-    {
-      "name": "מרוץ דרור חצי מרתון חבל יתיר",
-      "region": "",
-      "date": "2026-12-18",
-      "link": "https://dror-run.co.il/",
-      "source": "runpanel.co.il",
-      "distanceLabel": "2, 5, 10, 21 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
     {
       "name": "אולטרה דזרט 8",
       "region": "צפון מדבר יהודה",
@@ -90,6 +57,28 @@
       "link": "https://openrun.gold-fish.co.il/?utm_source=runpanel",
       "source": "runpanel.co.il",
       "distanceLabel": "2, 5, 10, 21 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "אולטרה יישובי העוטף 2026",
+      "region": "דרום",
+      "date": "2026-12-31",
+      "link": "https://www.3plus.co.il/ultra-otef",
+      "source": "3plus.co.il",
+      "distanceLabel": "21.1, 42, 108 ק\"מ",
+      "isNew": true,
+      "discountCode": "enduro26",
+      "discountOrganizer": "3plus"
+    },
+    {
+      "name": "אליפות ישראל לילדים במרוצי שדה",
+      "date": "2027-01-01",
+      "link": "https://www.iaa.co.il/31951/",
+      "region": "תל אביב והסביבה",
+      "distanceLabel": "מרחקים יפורסמו בהמשך",
+      "source": "iaa.co.il",
       "isNew": true,
       "discountCode": null,
       "discountOrganizer": null
@@ -150,17 +139,6 @@
       "discountOrganizer": "מרתון ים המלח (לבחור קבוצת ENDURO)"
     },
     {
-      "name": "כנס ריצה – קו הזינוק",
-      "region": "",
-      "date": "2027-02-09",
-      "link": "https://www.marathonisrael.co.il/event/%d7%9b%d7%a0%d7%a1-%d7%94%d7%a8%d7%99%d7%a6%d7%94-%d7%a7%d7%95-%d7%94%d7%96%d7%99%d7%a0%d7%95%d7%a7/",
-      "source": "marathonisrael.co.il",
-      "distanceLabel": "מרחקים יפורסמו בהמשך",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
       "name": "מרוץ אור יהודה 2027",
       "region": "בקעת אונו",
       "date": "2027-02-12",
@@ -203,17 +181,6 @@
       "isNew": false,
       "discountCode": "503842",
       "discountOrganizer": "Kapaim Active"
-    },
-    {
-      "name": "מרתון פאפוס",
-      "region": "",
-      "date": "2027-02-28",
-      "link": "https://www.marathonisrael.co.il/event/%d7%9e%d7%a8%d7%aa%d7%95%d7%9f-%d7%a4%d7%90%d7%a4%d7%95%d7%a1/",
-      "source": "marathonisrael.co.il",
-      "distanceLabel": "מרחקים יפורסמו בהמשך",
-      "isNew": true,
-      "discountCode": null,
-      "discountOrganizer": null
     },
     {
       "name": "מרוץ ראש העין 2027",
@@ -277,20 +244,9 @@
       "link": "https://event.shvoong.co.il/events/%d7%9e%d7%a8%d7%95%d7%a5-%d7%9b%d7%a4%d7%a8-%d7%a1%d7%91%d7%90-2027/",
       "source": "runpanel.co.il",
       "distanceLabel": "2.5, 10 ק\"מ",
-      "isNew": true,
+      "isNew": false,
       "discountCode": "KFRSB26",
       "discountOrganizer": "Shvoong"
-    },
-    {
-      "name": "מרתון לימסול",
-      "region": "",
-      "date": "2027-04-04",
-      "link": "https://www.marathonisrael.co.il/event/%d7%9e%d7%a8%d7%aa%d7%95%d7%9f-%d7%9c%d7%99%d7%9e%d7%a1%d7%95%d7%9c/",
-      "source": "marathonisrael.co.il",
-      "distanceLabel": "מרחקים יפורסמו בהמשך",
-      "isNew": true,
-      "discountCode": null,
-      "discountOrganizer": null
     },
     {
       "name": "מרוץ אצבע הגליל",
@@ -359,6 +315,17 @@
       "discountOrganizer": null
     },
     {
+      "name": "מרוץ הלילה של באר שבע",
+      "date": "2027-05-19",
+      "link": "https://lightrun.shvoong.co.il/?utm_campaign=shvoong&utm_medium=web&utm_source=event.shvoong&utm_term=event_lightrun2026",
+      "region": "",
+      "distanceLabel": "21.1/10/5 ק\"מ",
+      "source": "iaa.co.il",
+      "isNew": true,
+      "discountCode": "ENDURO",
+      "discountOrganizer": "Shvoong (לא כולל מקצי משפחות)"
+    },
+    {
       "name": "מרוץ הבננה חוף הכרמל",
       "region": "",
       "date": "2027-05-28",
@@ -398,6 +365,17 @@
       "link": "https://haifastairchallenge.gold-fish.co.il/?utm_source=runpanel",
       "source": "runpanel.co.il",
       "distanceLabel": "3.5 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "מרוץ סיום ליגה רצים בעבודה",
+      "date": "2027-06-18",
+      "link": "https://www.iaa.co.il/31951/",
+      "region": "",
+      "distanceLabel": "5 ק\"מ",
+      "source": "iaa.co.il",
       "isNew": true,
       "discountCode": null,
       "discountOrganizer": null
@@ -474,7 +452,7 @@
       "date": "2027-11-05",
       "link": "https://nesherun.shvoong.co.il/",
       "source": "runpanel.co.il",
-      "distanceLabel": "10 ק\"מ",
+      "distanceLabel": "5, 10 ק\"מ",
       "isNew": false,
       "discountCode": "ENDURO",
       "discountOrganizer": "Shvoong (לא כולל מקצי משפחות)"
@@ -513,144 +491,23 @@
       "discountOrganizer": "Shvoong"
     },
     {
-      "name": "המרתון המדברי הבינלאומי אילת",
-      "region": "דרום",
-      "date": "2027-12-10",
-      "link": "https://www.marathonisrael.co.il/event/%d7%94%d7%9e%d7%a8%d7%aa%d7%95%d7%9f-%d7%94%d7%9e%d7%93%d7%91%d7%a8%d7%99-%d7%90%d7%99%d7%9c%d7%aa/",
-      "source": "marathonisrael.co.il",
-      "distanceLabel": "5, 10, 21.1, 33.3, 42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": "DES26",
-      "discountOrganizer": "מרתון ישראל"
-    }
-  ],
-  "international": [
-    {
-      "name": "Photak Marathon",
-      "region": "Thailand",
-      "date": "2026-12-13",
-      "link": "https://www.photak42.com",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Zengwen Reservoir Marathon",
-      "region": "Zengwen Reservoir, Taiwan",
-      "date": "2026-12-13",
-      "link": "https://www.athletics.org.tw",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Bajaj Pune Marathon",
-      "region": "India",
-      "date": "2026-12-13",
-      "link": "https://bajajpunemarathon.com",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
+      "name": "אליפות ישראל ה - 66 במרוצי שדה",
+      "date": "2027-11-26",
+      "link": "https://www.iaa.co.il/31951/",
+      "region": "תל אביב והסביבה",
+      "distanceLabel": "מרחקים יפורסמו בהמשך",
+      "source": "iaa.co.il",
       "isNew": true,
       "discountCode": null,
       "discountOrganizer": null
-    },
-    {
-      "name": "Antarctic Ice Marathon & 100k",
-      "region": "Mount Rossman, Antarctica",
-      "date": "2026-12-13",
-      "link": "https://www.icemarathon.com",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Scenic Marathon Nakhon Phanom",
-      "region": "Thailand",
-      "date": "2026-12-13",
-      "link": "https://www.scenicmarathon.com",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Aspen-Klippa Penang Bridge International Marathon 2025",
-      "region": "Malaysia",
-      "date": "2026-12-13",
-      "link": "https://www.penangmarathon.gov.my",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "SKF Goa River Marathon",
-      "region": "Vasco da Gama, Goa, India",
-      "date": "2026-12-13",
-      "link": "https://www.skfgoarivermarathon.com",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Nara Marathon",
-      "region": "Japan",
-      "date": "2026-12-13",
-      "link": "https://www.nara-marathon.jp",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Taipei Marathon",
-      "region": "Chinese Taipei",
-      "date": "2026-12-20",
-      "link": "https://www.sportsnet.org.tw",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Bangkok Midnight Marathon",
-      "region": "Bangkok, Thailand",
-      "date": "2026-12-20",
-      "link": "https://www.facebook.com/BKKmidnightmarathon/?locale=th_TH",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
+    }
+  ],
+  "international": [
     {
       "name": "Indore Marathon",
       "region": "India",
       "date": "2026-12-20",
       "link": "https://www.indoremarathon.in",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Guangzhou Marathon",
-      "region": "China",
-      "date": "2026-12-20",
-      "link": "https://www.guangzhou-marathon.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -669,13 +526,24 @@
       "discountOrganizer": null
     },
     {
-      "name": "Dhaka Winter Half Marathon",
-      "region": "Bangladesh",
-      "date": "2026-12-25",
-      "link": "https://www.merchcommunication.com",
+      "name": "Taipei Marathon",
+      "region": "Chinese Taipei",
+      "date": "2026-12-20",
+      "link": "https://www.sportsnet.org.tw",
       "source": "aims-worldrunning.org",
-      "distanceLabel": "21.1 ק\"מ",
-      "isNew": true,
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Guangzhou Marathon",
+      "region": "China",
+      "date": "2026-12-20",
+      "link": "https://www.guangzhou-marathon.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
     },
@@ -686,6 +554,17 @@
       "link": "https://www.saidpurrunners.run",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Dhaka Winter Half Marathon",
+      "region": "Bangladesh",
+      "date": "2026-12-25",
+      "link": "https://www.merchcommunication.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "21.1 ק\"מ",
       "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
@@ -702,10 +581,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "Neujahrsmarathon Zürich",
-      "region": "Switzerland",
+      "name": "Bhatiary International Marathon",
+      "region": "Bangladesh",
       "date": "2027-01-01",
-      "link": "https://www.neujahrsmarathon.ch",
+      "link": "https://www.facebook.com/Bhatiaryinternationalhalfmarathon",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -713,10 +592,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "Bhatiary International Marathon",
-      "region": "Bangladesh",
+      "name": "Neujahrsmarathon Zürich",
+      "region": "Switzerland",
       "date": "2027-01-01",
-      "link": "https://www.facebook.com/Bhatiaryinternationalhalfmarathon",
+      "link": "https://www.neujahrsmarathon.ch",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -768,6 +647,39 @@
       "discountOrganizer": null
     },
     {
+      "name": "Kaohsiung Fubon Marathon",
+      "region": "Chinese Taipei",
+      "date": "2027-01-09",
+      "link": "https://khm.com.tw",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Khon Kaen International Marathon",
+      "region": "Thailand",
+      "date": "2027-01-09",
+      "link": "https://www.khonkaenmarathon.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Khao Yai Marathon",
+      "region": "Thailand",
+      "date": "2027-01-09",
+      "link": "https://www.khaoyaimarathon.info",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
       "name": "PolarNight Marathon",
       "region": "Tromsoe, Norway",
       "date": "2027-01-09",
@@ -790,32 +702,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "Kaohsiung Fubon Marathon",
-      "region": "Chinese Taipei",
-      "date": "2027-01-09",
-      "link": "https://khm.com.tw",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Khao Yai Marathon",
+      "name": "Bangkok Marathon",
       "region": "Thailand",
-      "date": "2027-01-09",
-      "link": "https://www.khaoyaimarathon.info",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Khon Kaen International Marathon",
-      "region": "Thailand",
-      "date": "2027-01-09",
-      "link": "https://www.khonkaenmarathon.com",
+      "date": "2027-01-10",
+      "link": "https://www.bkkmarathon.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -834,10 +724,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "Standard Chartered Taipei Charity Marathon",
-      "region": "Chinese Taipei",
+      "name": "C&D Xiamen Marathon",
+      "region": "China",
       "date": "2027-01-10",
-      "link": "https://scbmarathon.com",
+      "link": "https://www.xmim.org/",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -845,10 +735,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "C&D Xiamen Marathon",
-      "region": "China",
+      "name": "Standard Chartered Taipei Charity Marathon",
+      "region": "Chinese Taipei",
       "date": "2027-01-10",
-      "link": "https://www.xmim.org/",
+      "link": "https://scbmarathon.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -867,12 +757,12 @@
       "discountOrganizer": null
     },
     {
-      "name": "Bangkok Marathon",
-      "region": "Thailand",
-      "date": "2027-01-10",
-      "link": "https://www.bkkmarathon.com",
+      "name": "Chevron Houston Marathon, Aramco Houston Half Marathon and We Are Houston 5K",
+      "region": "Houston, Texas",
+      "date": "2027-01-15",
+      "link": "https://www.chevronhoustonmarathon.com",
       "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
+      "distanceLabel": "21.1 ק\"מ",
       "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
@@ -889,17 +779,6 @@
       "discountOrganizer": null
     },
     {
-      "name": "Chevron Houston Marathon, Aramco Houston Half Marathon and We Are Houston 5K",
-      "region": "Houston, Texas",
-      "date": "2027-01-15",
-      "link": "https://www.chevronhoustonmarathon.com",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "21.1 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
       "name": "Bangladesh International Marathon",
       "region": "Bangladesh",
       "date": "2027-01-16",
@@ -911,43 +790,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "Maui Oceanfront Marathon, Maui Oceanfront Half Marathon, 6-Miler, 5K",
-      "region": "United States of America",
-      "date": "2027-01-17",
-      "link": "https://www.MauiOceanfrontMarathon.com",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "21.1 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
       "name": "Chombeung Marathon",
       "region": "Chombeung, Thailand",
       "date": "2027-01-17",
       "link": "https://www.chombuengmarathon.com",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Tata Mumbai Marathon",
-      "region": "India",
-      "date": "2027-01-17",
-      "link": "https://tatamumbaimarathon.procam.in",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Tainan International Marathon",
-      "region": "Chinese Taipei",
-      "date": "2027-01-17",
-      "link": "https://irunner.biji.co/twnmarathon2026",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -977,10 +823,32 @@
       "discountOrganizer": null
     },
     {
-      "name": "Dhaka Men’s Half Marathon",
-      "region": "Bangladesh",
-      "date": "2027-01-22",
-      "link": "https://www.sports-bangla.com",
+      "name": "Tata Mumbai Marathon",
+      "region": "India",
+      "date": "2027-01-17",
+      "link": "https://tatamumbaimarathon.procam.in",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Tainan International Marathon",
+      "region": "Chinese Taipei",
+      "date": "2027-01-17",
+      "link": "https://irunner.biji.co/twnmarathon2026",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Maui Oceanfront Marathon, Maui Oceanfront Half Marathon, 6-Miler, 5K",
+      "region": "United States of America",
+      "date": "2027-01-17",
+      "link": "https://www.MauiOceanfrontMarathon.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "21.1 ק\"מ",
       "isNew": false,
@@ -999,10 +867,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "Twincity Marathon",
-      "region": "Malaysia",
+      "name": "Bank of Cyprus Nicosia Marathon",
+      "region": "Cyprus",
       "date": "2027-01-24",
-      "link": "https://twincitymarathon.com",
+      "link": "https://www.nicosiamarathon.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -1010,10 +878,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "Bank of Cyprus Nicosia Marathon",
-      "region": "Cyprus",
+      "name": "Twincity Marathon",
+      "region": "Malaysia",
       "date": "2027-01-24",
-      "link": "https://www.nicosiamarathon.com",
+      "link": "https://twincitymarathon.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -1054,21 +922,21 @@
       "discountOrganizer": null
     },
     {
-      "name": "Osaka Half Marathon",
-      "region": "Japan",
+      "name": "Johannesbad Thermen-Marathon",
+      "region": "Germany",
       "date": "2027-01-31",
-      "link": "https://half.osaka-marathon.jp/index.html",
+      "link": "https://www.thermen-marathon.de",
       "source": "aims-worldrunning.org",
-      "distanceLabel": "21.1 ק\"מ",
+      "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
     },
     {
-      "name": "Johannesbad Thermen-Marathon",
-      "region": "Germany",
+      "name": "Funchal Marathon",
+      "region": "Funchal, Madeira",
       "date": "2027-01-31",
-      "link": "https://www.thermen-marathon.de",
+      "link": "https://www.madeiramarathon.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -1087,21 +955,21 @@
       "discountOrganizer": null
     },
     {
-      "name": "Osaka Women’s Marathon",
+      "name": "Osaka Half Marathon",
       "region": "Japan",
       "date": "2027-01-31",
-      "link": "https://www.osaka-marathon.jp",
+      "link": "https://half.osaka-marathon.jp/index.html",
       "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
+      "distanceLabel": "21.1 ק\"מ",
       "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
     },
     {
-      "name": "Funchal Marathon",
-      "region": "Funchal, Madeira",
+      "name": "Osaka Women’s Marathon",
+      "region": "Japan",
       "date": "2027-01-31",
-      "link": "https://www.madeiramarathon.com",
+      "link": "https://www.osaka-marathon.jp",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -1131,10 +999,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "Ehime Marathon",
-      "region": "Matsuyama, Japan",
+      "name": "Beppu-Oita Mainichi Marathon",
+      "region": "Japan",
       "date": "2027-02-07",
-      "link": "https://ehimemarathon.jp",
+      "link": "https://www.betsudai.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -1142,12 +1010,12 @@
       "discountOrganizer": null
     },
     {
-      "name": "Kagawa Marugame International Half Marathon",
-      "region": "Kagawa Marugame Stadium, Marugame, Kagawa Prefecture, Japan",
+      "name": "Ehime Marathon",
+      "region": "Matsuyama, Japan",
       "date": "2027-02-07",
-      "link": "https://www.km-half.com",
+      "link": "https://ehimemarathon.jp",
       "source": "aims-worldrunning.org",
-      "distanceLabel": "21.1 ק\"מ",
+      "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
@@ -1164,12 +1032,12 @@
       "discountOrganizer": null
     },
     {
-      "name": "Beppu-Oita Mainichi Marathon",
-      "region": "Japan",
+      "name": "Kagawa Marugame International Half Marathon",
+      "region": "Kagawa Marugame Stadium, Marugame, Kagawa Prefecture, Japan",
       "date": "2027-02-07",
-      "link": "https://www.betsudai.com",
+      "link": "https://www.km-half.com",
       "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
+      "distanceLabel": "21.1 ק\"מ",
       "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
@@ -1197,54 +1065,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "Romeo&Giulietta Run Half Marathon",
-      "region": "Italy",
-      "date": "2027-02-14",
-      "link": "https://www.romeoegiuliettarunhalfmarathon.it",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "21.1 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
       "name": "Split Marathon",
       "region": "Split, Croatia",
       "date": "2027-02-14",
       "link": "https://www.splitmarathon.com",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "AU Jaipur Marathon",
-      "region": "Jaipur, India",
-      "date": "2027-02-14",
-      "link": "https://www.marathonjaipur.com",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Ethio Telecom Lake Hawassa Half Marathon",
-      "region": "Hawassa, Ethiopia",
-      "date": "2027-02-14",
-      "link": "https://www.ethiopianrun.org",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "21.1 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Bodhgaya Marathon – Run For Global Peace",
-      "region": "India",
-      "date": "2027-02-14",
-      "link": "https://www.bodhgayamarathon.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -1263,10 +1087,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "IEM-UEM Kolkata Marathon",
+      "name": "Bodhgaya Marathon – Run For Global Peace",
       "region": "India",
-      "date": "2027-02-21",
-      "link": "https://iemuemkolkatamarathon.org/",
+      "date": "2027-02-14",
+      "link": "https://www.bodhgayamarathon.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -1274,10 +1098,54 @@
       "discountOrganizer": null
     },
     {
-      "name": "Kitakyushu Marathon",
+      "name": "Ethio Telecom Lake Hawassa Half Marathon",
+      "region": "Hawassa, Ethiopia",
+      "date": "2027-02-14",
+      "link": "https://www.ethiopianrun.org",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "21.1 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Romeo&Giulietta Run Half Marathon",
+      "region": "Italy",
+      "date": "2027-02-14",
+      "link": "https://www.romeoegiuliettarunhalfmarathon.it",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "21.1 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "AU Jaipur Marathon",
+      "region": "Jaipur, India",
+      "date": "2027-02-14",
+      "link": "https://www.marathonjaipur.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Kyoto Marathon",
       "region": "Japan",
       "date": "2027-02-21",
-      "link": "https://kitakyushu-marathon.jp",
+      "link": "https://www.kyoto-marathon.com/en/",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "IEM-UEM Kolkata Marathon",
+      "region": "India",
+      "date": "2027-02-21",
+      "link": "https://iemuemkolkatamarathon.org/",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -1296,10 +1164,21 @@
       "discountOrganizer": null
     },
     {
-      "name": "Kyoto Marathon",
+      "name": "KD Amdavad Marathon",
+      "region": "India",
+      "date": "2027-02-21",
+      "link": "https://kdamdavadmarathon.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Kitakyushu Marathon",
       "region": "Japan",
       "date": "2027-02-21",
-      "link": "https://www.kyoto-marathon.com/en/",
+      "link": "https://kitakyushu-marathon.jp",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -1313,17 +1192,6 @@
       "link": "https://www.napolirunning.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "21.1 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "KD Amdavad Marathon",
-      "region": "India",
-      "date": "2027-02-21",
-      "link": "https://kdamdavadmarathon.com",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
@@ -1351,10 +1219,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "Malta Marathon",
-      "region": "Bugibba, Malta",
+      "name": "Osaka Marathon",
+      "region": "Japan",
       "date": "2027-02-28",
-      "link": "https://www.maltamarathon.com",
+      "link": "https://www.osaka-marathon.com/2026/en/",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -1373,10 +1241,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "Osaka Marathon",
-      "region": "Japan",
+      "name": "Cognizant New Delhi Marathon",
+      "region": "New Delhi, India",
       "date": "2027-02-28",
-      "link": "https://www.osaka-marathon.com/2026/en/",
+      "link": "https://www.newdelhimarathon.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -1395,10 +1263,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "Cognizant New Delhi Marathon",
-      "region": "New Delhi, India",
+      "name": "Malta Marathon",
+      "region": "Bugibba, Malta",
       "date": "2027-02-28",
-      "link": "https://www.newdelhimarathon.com",
+      "link": "https://www.maltamarathon.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -1417,10 +1285,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "EDP Lisbon Half Marathon",
-      "region": "Portugal",
+      "name": "Tainan Half Marathon",
+      "region": "Tainan, Taiwan",
       "date": "2027-03-07",
-      "link": "https://www.maratonaclubedeportugal.com/en/corrida-marco-2022/edp-lisbon-half-marathon/",
+      "link": "https://www.tainanhalfmarathon.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "21.1 ק\"מ",
       "isNew": false,
@@ -1439,28 +1307,6 @@
       "discountOrganizer": null
     },
     {
-      "name": "Tokyo Marathon",
-      "region": "Japan",
-      "date": "2027-03-07",
-      "link": "https://www.marathon.tokyo/en/",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Tainan Half Marathon",
-      "region": "Tainan, Taiwan",
-      "date": "2027-03-07",
-      "link": "https://www.tainanhalfmarathon.com",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "21.1 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
       "name": "Nanshan Taipei Freeway Marathon",
       "region": "Taipei, Taiwan",
       "date": "2027-03-07",
@@ -1472,10 +1318,21 @@
       "discountOrganizer": null
     },
     {
-      "name": "Indore Marathon",
-      "region": "India",
-      "date": "2027-03-14",
-      "link": "https://www.indoremarathon.in",
+      "name": "EDP Lisbon Half Marathon",
+      "region": "Portugal",
+      "date": "2027-03-07",
+      "link": "https://www.maratonaclubedeportugal.com/en/corrida-marco-2022/edp-lisbon-half-marathon/",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "21.1 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Tokyo Marathon",
+      "region": "Japan",
+      "date": "2027-03-07",
+      "link": "https://www.marathon.tokyo/en/",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -1516,6 +1373,17 @@
       "discountOrganizer": null
     },
     {
+      "name": "Indore Marathon",
+      "region": "India",
+      "date": "2027-03-14",
+      "link": "https://www.indoremarathon.in",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
       "name": "Sahara Marathon",
       "region": "Algeria",
       "date": "2027-03-16",
@@ -1533,39 +1401,6 @@
       "link": "https://www.jerusalem-marathon.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "21.1 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Seoul Marathon",
-      "region": "Korea",
-      "date": "2027-03-21",
-      "link": "https://www.seoul-marathon.com",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Chongqing International Marathon",
-      "region": "Chongqing, China",
-      "date": "2027-03-21",
-      "link": "https://www.cqmarathon.com",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Danang International Marathon",
-      "region": "Vietnam",
-      "date": "2027-03-21",
-      "link": "https://www.rundanang.com",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
@@ -1593,10 +1428,43 @@
       "discountOrganizer": null
     },
     {
+      "name": "Danang International Marathon",
+      "region": "Vietnam",
+      "date": "2027-03-21",
+      "link": "https://www.rundanang.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Chongqing International Marathon",
+      "region": "Chongqing, China",
+      "date": "2027-03-21",
+      "link": "https://www.cqmarathon.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
       "name": "New Taipei City Wan Jin Shi Marathon",
       "region": "Chinese Taipei",
       "date": "2027-03-21",
       "link": "https://www.wanjinshi-marathon.com.tw",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Seoul Marathon",
+      "region": "Korea",
+      "date": "2027-03-21",
+      "link": "https://www.seoul-marathon.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -1670,10 +1538,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "Runtalya Marathon presented by Fraport TAV",
-      "region": "Türkiye",
+      "name": "Dead Sea Ultra Marathon",
+      "region": "[31.721378,35.589056]",
       "date": "2027-04-02",
-      "link": "https://tursetsports.com/races/runtalya",
+      "link": "https://www.runjordan.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -1681,10 +1549,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "Dead Sea Ultra Marathon",
-      "region": "[31.721378,35.589056]",
+      "name": "Runtalya Marathon presented by Fraport TAV",
+      "region": "Türkiye",
       "date": "2027-04-02",
-      "link": "https://www.runjordan.com",
+      "link": "https://tursetsports.com/races/runtalya",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -1725,12 +1593,12 @@
       "discountOrganizer": null
     },
     {
-      "name": "Milano Marathon",
-      "region": "Italy",
+      "name": "Generali Berlin Half Marathon",
+      "region": "Germany",
       "date": "2027-04-04",
-      "link": "https://www.milanomarathon.it/en/",
+      "link": "https://www.generali-berliner-halbmarathon.de",
       "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
+      "distanceLabel": "21.1 ק\"מ",
       "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
@@ -1747,12 +1615,12 @@
       "discountOrganizer": null
     },
     {
-      "name": "Generali Berlin Half Marathon",
-      "region": "Germany",
+      "name": "Milano Marathon",
+      "region": "Italy",
       "date": "2027-04-04",
-      "link": "https://www.generali-berliner-halbmarathon.de",
+      "link": "https://www.milanomarathon.it/en/",
       "source": "aims-worldrunning.org",
-      "distanceLabel": "21.1 ק\"מ",
+      "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
@@ -1762,17 +1630,6 @@
       "region": "Netherlands",
       "date": "2027-04-10",
       "link": "https://www.nnmarathonrotterdam.nl",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Canberra Times Marathon Festival",
-      "region": "Australia",
-      "date": "2027-04-10",
-      "link": "https://solemotive.com/pages/canberra-marathon",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -1802,10 +1659,21 @@
       "discountOrganizer": null
     },
     {
-      "name": "ČSOB Bratislava Marathon",
-      "region": "Slovakia",
+      "name": "Canberra Times Marathon Festival",
+      "region": "Australia",
+      "date": "2027-04-10",
+      "link": "https://solemotive.com/pages/canberra-marathon",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Enschede Marathon",
+      "region": "Netherlands",
       "date": "2027-04-11",
-      "link": "https://www.bratislavamarathon.com",
+      "link": "https://www.enschedemarathon.nl",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -1824,32 +1692,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "Enschede Marathon",
-      "region": "Netherlands",
+      "name": "ADAC Marathon Hannover",
+      "region": "Germany",
       "date": "2027-04-11",
-      "link": "https://www.enschedemarathon.nl",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Patras Half Marathon",
-      "region": "Greece",
-      "date": "2027-04-11",
-      "link": "https://patrashalfmarathon.gr/en",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "21.1 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Ochsner Sport Zürich Marathon",
-      "region": "Switzerland",
-      "date": "2027-04-11",
-      "link": "https://www.zuerichmarathon.ch",
+      "link": "https://www.marathon-hannover.de",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -1868,10 +1714,32 @@
       "discountOrganizer": null
     },
     {
-      "name": "ADAC Marathon Hannover",
-      "region": "Germany",
+      "name": "Patras Half Marathon",
+      "region": "Greece",
       "date": "2027-04-11",
-      "link": "https://www.marathon-hannover.de",
+      "link": "https://patrashalfmarathon.gr/en",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "21.1 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "ČSOB Bratislava Marathon",
+      "region": "Slovakia",
+      "date": "2027-04-11",
+      "link": "https://www.bratislavamarathon.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Ochsner Sport Zürich Marathon",
+      "region": "Switzerland",
+      "date": "2027-04-11",
+      "link": "https://www.zuerichmarathon.ch",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -1890,17 +1758,6 @@
       "discountOrganizer": null
     },
     {
-      "name": "40th Powerade Belgrade Marathon",
-      "region": "Serbia",
-      "date": "2027-04-17",
-      "link": "https://www.bgdmarathon.org",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
       "name": "Dushanbe International Half Marathon",
       "region": "Tajikistan",
       "date": "2027-04-17",
@@ -1912,43 +1769,21 @@
       "discountOrganizer": null
     },
     {
-      "name": "Bukidnon International Marathon",
-      "region": "Philippines",
-      "date": "2027-04-18",
-      "link": "https://www.facebook.com/bukidnonmarathon",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Türkiye İş Bankası İstanbul Half Marathon",
-      "region": "Türkiye",
-      "date": "2027-04-18",
-      "link": "https://www.istanbulyarimaratonu.com",
+      "name": "Moscow Half Marathon",
+      "region": "Moscow, Russia",
+      "date": "2027-04-17",
+      "link": "https://moscowhalf.runc.run",
       "source": "aims-worldrunning.org",
       "distanceLabel": "21.1 ק\"מ",
-      "isNew": false,
+      "isNew": true,
       "discountCode": null,
       "discountOrganizer": null
     },
     {
-      "name": "Nagano Marathon",
-      "region": "Japan",
-      "date": "2027-04-18",
-      "link": "https://www.naganomarathon.gr.jp",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Cracovia Marathon",
-      "region": "Poland",
-      "date": "2027-04-18",
-      "link": "https://www.cracoviamaraton.pl",
+      "name": "40th Powerade Belgrade Marathon",
+      "region": "Serbia",
+      "date": "2027-04-17",
+      "link": "https://www.bgdmarathon.org",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -1967,12 +1802,12 @@
       "discountOrganizer": null
     },
     {
-      "name": "Almaty Half Marathon",
-      "region": "Almaty, Kazakhstan",
+      "name": "Padova Marathon",
+      "region": "Padua, Italy",
       "date": "2027-04-18",
-      "link": "https://almaty-marathon.kz/en/events",
+      "link": "https://www.padovamarathon.com",
       "source": "aims-worldrunning.org",
-      "distanceLabel": "21.1 ק\"מ",
+      "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
@@ -1989,6 +1824,39 @@
       "discountOrganizer": null
     },
     {
+      "name": "Nagano Marathon",
+      "region": "Japan",
+      "date": "2027-04-18",
+      "link": "https://www.naganomarathon.gr.jp",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Bukidnon International Marathon",
+      "region": "Philippines",
+      "date": "2027-04-18",
+      "link": "https://www.facebook.com/bukidnonmarathon",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Almaty Half Marathon",
+      "region": "Almaty, Kazakhstan",
+      "date": "2027-04-18",
+      "link": "https://almaty-marathon.kz/en/events",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "21.1 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
       "name": "TUI Rhodes Marathon",
       "region": "Rhodes, Greece",
       "date": "2027-04-18",
@@ -2000,10 +1868,21 @@
       "discountOrganizer": null
     },
     {
-      "name": "Padova Marathon",
-      "region": "Padua, Italy",
+      "name": "Türkiye İş Bankası İstanbul Half Marathon",
+      "region": "Türkiye",
       "date": "2027-04-18",
-      "link": "https://www.padovamarathon.com",
+      "link": "https://www.istanbulyarimaratonu.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "21.1 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Cracovia Marathon",
+      "region": "Poland",
+      "date": "2027-04-18",
+      "link": "https://www.cracoviamaraton.pl",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -2022,17 +1901,6 @@
       "discountOrganizer": null
     },
     {
-      "name": "Fjordkraft Bergen City Marathon",
-      "region": "Norway",
-      "date": "2027-04-24",
-      "link": "https://www.bergencitymarathon.no",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
       "name": "PKO Gdynia Half Marathon",
       "region": "Gdynia, Poland",
       "date": "2027-04-24",
@@ -2044,12 +1912,56 @@
       "discountOrganizer": null
     },
     {
+      "name": "Fjordkraft Bergen City Marathon",
+      "region": "Norway",
+      "date": "2027-04-24",
+      "link": "https://www.bergencitymarathon.no",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
       "name": "Kaunas Marathon",
       "region": "Kaunas, Lithuania",
       "date": "2027-04-25",
       "link": "https://www.kaunasmarathon.lt",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Big Sur International Marathon",
+      "region": "United States of America",
+      "date": "2027-04-25",
+      "link": "https://www.bigsurmarathon.org",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Poseidon Athens Half Marathon",
+      "region": "Greece",
+      "date": "2027-04-25",
+      "link": "https://poseidon-athenshalfmarathon.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "21.1 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Du Motion-Runners’ Days Dubrovnik (Dubrovnik Half Marathon)",
+      "region": "Dubrovnik, Croatia",
+      "date": "2027-04-25",
+      "link": "https://www.du-motion.com/en/home/",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "21.1 ק\"מ",
       "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
@@ -2077,45 +1989,12 @@
       "discountOrganizer": null
     },
     {
-      "name": "Poseidon Athens Half Marathon",
-      "region": "Greece",
-      "date": "2027-04-25",
-      "link": "https://poseidon-athenshalfmarathon.com",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "21.1 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
       "name": "Dalian International Marathon",
       "region": "China",
       "date": "2027-04-25",
       "link": "https://www.dlmls.org",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Big Sur International Marathon",
-      "region": "United States of America",
-      "date": "2027-04-25",
-      "link": "https://www.bigsurmarathon.org",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Du Motion-Runners’ Days Dubrovnik (Dubrovnik Half Marathon)",
-      "region": "Dubrovnik, Croatia",
-      "date": "2027-04-25",
-      "link": "https://www.du-motion.com/en/home/",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "21.1 ק\"מ",
       "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
@@ -2143,21 +2022,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "Phoenix Energy Belfast City Marathon",
-      "region": "Great Britain",
+      "name": "Brooks Adelaide Marathon Festival",
+      "region": "Australia",
       "date": "2027-05-02",
-      "link": "https://www.belfastcitymarathon.com",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Prague International Marathon",
-      "region": "Czech Republic",
-      "date": "2027-05-02",
-      "link": "https://www.runczech.com",
+      "link": "https://www.adelaidemarathon.com.au",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -2176,10 +2044,21 @@
       "discountOrganizer": null
     },
     {
-      "name": "Brooks Adelaide Marathon Festival",
-      "region": "Australia",
+      "name": "Phoenix Energy Belfast City Marathon",
+      "region": "Great Britain",
       "date": "2027-05-02",
-      "link": "https://www.adelaidemarathon.com.au",
+      "link": "https://www.belfastcitymarathon.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Prague International Marathon",
+      "region": "Czech Republic",
+      "date": "2027-05-02",
+      "link": "https://www.runczech.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -2209,34 +2088,23 @@
       "discountOrganizer": null
     },
     {
+      "name": "Alliance Bank Borneo International Marathon",
+      "region": "Likas Stadium, Jalan Kompleks Sukan, 88450 Kota Kinabalu, Sabah, Malaysia",
+      "date": "2027-05-09",
+      "link": "https://www.borneomarathon.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
       "name": "Copenhagen Marathon",
       "region": "Denmark",
       "date": "2027-05-09",
       "link": "https://www.copenhagenmarathon.dk",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Diacore Gaborone Marathon",
-      "region": "Botswana",
-      "date": "2027-05-09",
-      "link": "https://www.diacoregaboronemarathon.com",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Moscow Half Marathon",
-      "region": "Moscow, Russia",
-      "date": "2027-05-09",
-      "link": "https://moscowhalf.runc.run",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "21.1 ק\"מ",
       "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
@@ -2264,10 +2132,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "Alliance Bank Borneo International Marathon",
-      "region": "Likas Stadium, Jalan Kompleks Sukan, 88450 Kota Kinabalu, Sabah, Malaysia",
+      "name": "Diacore Gaborone Marathon",
+      "region": "Botswana",
       "date": "2027-05-09",
-      "link": "https://www.borneomarathon.com",
+      "link": "https://www.diacoregaboronemarathon.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -2330,10 +2198,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "Lima 42k Marathon",
-      "region": "Peru",
+      "name": "Lanzhou Marathon",
+      "region": "China",
       "date": "2027-05-23",
-      "link": "https://www.lima42k.com.pe",
+      "link": "https://www.lzmarathon.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -2352,21 +2220,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "Lanzhou Marathon",
-      "region": "China",
+      "name": "Lima 42k Marathon",
+      "region": "Peru",
       "date": "2027-05-23",
-      "link": "https://www.lzmarathon.com",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "adidas Stockholm Marathon",
-      "region": "Lidingövägen, Stockholm",
-      "date": "2027-05-29",
-      "link": "https://stockholmmarathon.se",
+      "link": "https://www.lima42k.com.pe",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -2385,6 +2242,17 @@
       "discountOrganizer": null
     },
     {
+      "name": "adidas Stockholm Marathon",
+      "region": "Lidingövägen, Stockholm",
+      "date": "2027-05-29",
+      "link": "https://stockholmmarathon.se",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
       "name": "Madagascar Marathon, Half, 50K & 10K",
       "region": "Madagascar",
       "date": "2027-05-30",
@@ -2396,43 +2264,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "Astana Half Marathon",
-      "region": "Kazakhstan",
-      "date": "2027-06-06",
-      "link": "https://almaty-marathon.kz/en/events",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "21.1 ק\"מ",
-      "isNew": true,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Tórshavn Marathon",
-      "region": "Faroe Islands",
-      "date": "2027-06-06",
-      "link": "https://www.torshavnmarathon.com",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
       "name": "Brisbane Marathon Festival",
       "region": "Australia",
       "date": "2027-06-06",
       "link": "https://www.brisbanemarathon.com.au",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "KLM Aruba Marathon (& 21.1K, 10K, 5K)",
-      "region": "Oranjestad, Aruba",
-      "date": "2027-06-06",
-      "link": "https://www.klmarubamarathon.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -2462,10 +2297,43 @@
       "discountOrganizer": null
     },
     {
-      "name": "Björn Borg Helsinki Half Marathon",
-      "region": "Helsinki, Finland",
+      "name": "KLM Aruba Marathon (& 21.1K, 10K, 5K)",
+      "region": "Oranjestad, Aruba",
+      "date": "2027-06-06",
+      "link": "https://www.klmarubamarathon.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Astana Half Marathon",
+      "region": "Kazakhstan",
+      "date": "2027-06-06",
+      "link": "https://almaty-marathon.kz/en/events",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "21.1 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Tórshavn Marathon",
+      "region": "Faroe Islands",
+      "date": "2027-06-06",
+      "link": "https://www.torshavnmarathon.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Wroclaw Night Half Marathon",
+      "region": "Wroclaw, Poland",
       "date": "2027-06-12",
-      "link": "https://www.helsinkihalfmarathon.fi",
+      "link": "https://mcs.wroc.pl/kontakt-polmaraton",
       "source": "aims-worldrunning.org",
       "distanceLabel": "21.1 ק\"מ",
       "isNew": false,
@@ -2484,6 +2352,17 @@
       "discountOrganizer": null
     },
     {
+      "name": "Björn Borg Helsinki Half Marathon",
+      "region": "Helsinki, Finland",
+      "date": "2027-06-12",
+      "link": "https://www.helsinkihalfmarathon.fi",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "21.1 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
       "name": "Score Marathon",
       "region": "Malaysia",
       "date": "2027-06-12",
@@ -2495,12 +2374,12 @@
       "discountOrganizer": null
     },
     {
-      "name": "Wroclaw Night Half Marathon",
-      "region": "Wroclaw, Poland",
-      "date": "2027-06-12",
-      "link": "https://mcs.wroc.pl/kontakt-polmaraton",
+      "name": "Comrades Marathon",
+      "region": "Republic of South Africa",
+      "date": "2027-06-13",
+      "link": "https://www.comrades.com",
       "source": "aims-worldrunning.org",
-      "distanceLabel": "21.1 ק\"מ",
+      "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
@@ -2528,17 +2407,6 @@
       "discountOrganizer": null
     },
     {
-      "name": "Comrades Marathon",
-      "region": "Republic of South Africa",
-      "date": "2027-06-13",
-      "link": "https://www.comrades.com",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
       "name": "Midnight Sun Marathon",
       "region": "Norway",
       "date": "2027-06-19",
@@ -2550,10 +2418,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "Waterford Viking Marathon",
-      "region": "Waterford, Ireland",
+      "name": "Mandiri Jogja Marathon",
+      "region": "Indonesia",
       "date": "2027-06-20",
-      "link": "https://www.waterfordvikingmarathon.com",
+      "link": "https://mandirimarathon.co.id",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -2561,10 +2429,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "Mandiri Jogja Marathon",
-      "region": "Indonesia",
+      "name": "Waterford Viking Marathon",
+      "region": "Waterford, Ireland",
       "date": "2027-06-20",
-      "link": "https://mandirimarathon.co.id",
+      "link": "https://www.waterfordvikingmarathon.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -2660,6 +2528,17 @@
       "discountOrganizer": null
     },
     {
+      "name": "White Nights Marathon",
+      "region": "Russia",
+      "date": "2027-07-10",
+      "link": "https://wnmarathon.runc.run",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": true,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
       "name": "7 Cairns Marathon Festival",
       "region": "Australia",
       "date": "2027-07-11",
@@ -2737,6 +2616,17 @@
       "discountOrganizer": null
     },
     {
+      "name": "Sarawak Energy Marathon",
+      "region": "Malaysia",
+      "date": "2027-08-08",
+      "link": "https://sarawakenergymarathon.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
       "name": "Taiping Half Marathon",
       "region": "Malaysia",
       "date": "2027-08-08",
@@ -2748,13 +2638,13 @@
       "discountOrganizer": null
     },
     {
-      "name": "Sarawak Energy Marathon",
-      "region": "Malaysia",
+      "name": "SPB Half Marathon. The Northern Capital",
+      "region": "St Petersburg, Russia",
       "date": "2027-08-08",
-      "link": "https://sarawakenergymarathon.com",
+      "link": "https://spbhalf.runc.run",
       "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
+      "distanceLabel": "21.1 ק\"מ",
+      "isNew": true,
       "discountCode": null,
       "discountOrganizer": null
     },
@@ -2792,32 +2682,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "CRDB Bank Marathon",
-      "region": "Tanzania",
-      "date": "2027-08-15",
-      "link": "https://www.crdbbankfoundation.co.tz",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
       "name": "Paavo Nurmi Marathon, Half and 10k",
       "region": "Finland",
       "date": "2027-08-20",
       "link": "https://www.paavonurmimarathon.fi",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "21.1 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "adidas Stockholm Half Marathon",
-      "region": "Sweden",
-      "date": "2027-08-21",
-      "link": "https://stockholmhalfmarathon.se",
       "source": "aims-worldrunning.org",
       "distanceLabel": "21.1 ק\"מ",
       "isNew": false,
@@ -2847,6 +2715,39 @@
       "discountOrganizer": null
     },
     {
+      "name": "adidas Stockholm Half Marathon",
+      "region": "Sweden",
+      "date": "2027-08-21",
+      "link": "https://stockholmhalfmarathon.se",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "21.1 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "CRDB Bank Marathon",
+      "region": "Tanzania",
+      "date": "2027-08-22",
+      "link": "https://www.crdbbankfoundation.co.tz",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": true,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Stavanger Marathon",
+      "region": "Stavanger, Norway",
+      "date": "2027-08-28",
+      "link": "https://stavangermarathon.no/en/",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
       "name": "NMDC Hyderabad Marathon powered by IDFC FIRST Bank",
       "region": "Hyderabad, India",
       "date": "2027-08-28",
@@ -2869,10 +2770,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "Stavanger Marathon",
-      "region": "Stavanger, Norway",
-      "date": "2027-08-28",
-      "link": "https://stavangermarathon.no/en/",
+      "name": "Abbott Longford Marathon",
+      "region": "Ireland",
+      "date": "2027-08-29",
+      "link": "https://longfordmarathon.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -2891,23 +2792,12 @@
       "discountOrganizer": null
     },
     {
-      "name": "Abbott Longford Marathon",
-      "region": "Ireland",
-      "date": "2027-08-29",
-      "link": "https://longfordmarathon.com",
+      "name": "Pushkin – St Petersburg Marathon",
+      "region": "Russia",
+      "date": "2027-09-05",
+      "link": "https://pushkin-run.ru",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "42nd Wizz Air Budapest Half Marathon",
-      "region": "Hungary",
-      "date": "2027-09-05",
-      "link": "https://halfmarathon.runinbudapest.com",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "21.1 ק\"מ",
       "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
@@ -2935,12 +2825,12 @@
       "discountOrganizer": null
     },
     {
-      "name": "Pushkin – St Petersburg Marathon",
-      "region": "Russia",
+      "name": "42nd Wizz Air Budapest Half Marathon",
+      "region": "Hungary",
       "date": "2027-09-05",
-      "link": "https://pushkin-run.ru",
+      "link": "https://halfmarathon.runinbudapest.com",
       "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
+      "distanceLabel": "21.1 ק\"מ",
       "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
@@ -2950,6 +2840,17 @@
       "region": "Ladakh 194101, India",
       "date": "2027-09-09",
       "link": "https://www.ladakhmarathon.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Jungfrau-Marathon",
+      "region": "Switzerland",
+      "date": "2027-09-10",
+      "link": "https://www.jungfrau-marathon.ch",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -2968,17 +2869,6 @@
       "discountOrganizer": null
     },
     {
-      "name": "Jungfrau-Marathon",
-      "region": "Switzerland",
-      "date": "2027-09-10",
-      "link": "https://www.jungfrau-marathon.ch",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
       "name": "Kota Bharu Half Marathon",
       "region": "Malaysia",
       "date": "2027-09-11",
@@ -2986,6 +2876,28 @@
       "source": "aims-worldrunning.org",
       "distanceLabel": "21.1 ק\"מ",
       "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Shymkent Marathon",
+      "region": "Kazakhstan",
+      "date": "2027-09-12",
+      "link": "https://shymkent-marathon.kz",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": true,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Vilnius Marathon",
+      "region": "Lithuania",
+      "date": "2027-09-12",
+      "link": "https://www.vilniusmarathon.lt",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": true,
       "discountCode": null,
       "discountOrganizer": null
     },
@@ -3007,17 +2919,6 @@
       "link": "https://www.halbmarathon.de",
       "source": "aims-worldrunning.org",
       "distanceLabel": "21.1 ק\"מ",
-      "isNew": true,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Hyundai Porto Half Marathon",
-      "region": "Portugal",
-      "date": "2027-09-19",
-      "link": "https://www.meiamaratonadoporto.com",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "21.1 ק\"מ",
       "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
@@ -3034,13 +2935,46 @@
       "discountOrganizer": null
     },
     {
-      "name": "Chisinau International Marathon",
-      "region": "Chisinau, Moldova",
+      "name": "Buenos Aires International Marathon",
+      "region": "Argentina",
+      "date": "2027-09-19",
+      "link": "https://www.maratondebuenosaires.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": true,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Hyundai Porto Half Marathon",
+      "region": "Portugal",
+      "date": "2027-09-19",
+      "link": "https://www.meiamaratonadoporto.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "21.1 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Kathmandu Marathon",
+      "region": "Nepal",
       "date": "2027-09-25",
-      "link": "https://www.marathon.md",
+      "link": "https://www.kathmandumarathon.com.np",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Moscow Marathon",
+      "region": "Russia",
+      "date": "2027-09-25",
+      "link": "https://moscowmarathon.runc.run",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": true,
       "discountCode": null,
       "discountOrganizer": null
     },
@@ -3049,6 +2983,17 @@
       "region": "Vladivostok, Russia",
       "date": "2027-09-25",
       "link": "https://galaxymarathon.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Chisinau International Marathon",
+      "region": "Chisinau, Moldova",
+      "date": "2027-09-25",
+      "link": "https://www.marathon.md",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -3067,10 +3012,21 @@
       "discountOrganizer": null
     },
     {
-      "name": "Kathmandu Marathon",
-      "region": "Nepal",
-      "date": "2027-09-25",
-      "link": "https://www.kathmandumarathon.com.np",
+      "name": "H.C. Andersen Marathon",
+      "region": "Denmark",
+      "date": "2027-09-26",
+      "link": "https://www.hcamarathon.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "27th International WACHAUmarathon",
+      "region": "Austria",
+      "date": "2027-09-26",
+      "link": "https://www.wachaumarathon.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -3084,7 +3040,7 @@
       "link": "https://www.trentorunningfestival.it",
       "source": "aims-worldrunning.org",
       "distanceLabel": "21.1 ק\"מ",
-      "isNew": true,
+      "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
     },
@@ -3111,17 +3067,6 @@
       "discountOrganizer": null
     },
     {
-      "name": "27th International WACHAUmarathon",
-      "region": "Austria",
-      "date": "2027-09-26",
-      "link": "https://www.wachaumarathon.com",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
       "name": "Loch Ness Marathon",
       "region": "Loch Ness",
       "date": "2027-09-26",
@@ -3133,13 +3078,13 @@
       "discountOrganizer": null
     },
     {
-      "name": "H.C. Andersen Marathon",
-      "region": "Denmark",
-      "date": "2027-09-26",
-      "link": "https://www.hcamarathon.com",
+      "name": "Amman International Marathon",
+      "region": "Jordan",
+      "date": "2027-10-01",
+      "link": "https://www.runjordan.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
+      "isNew": true,
       "discountCode": null,
       "discountOrganizer": null
     },
@@ -3155,6 +3100,50 @@
       "discountOrganizer": null
     },
     {
+      "name": "Silesia Marathon",
+      "region": "Poland",
+      "date": "2027-10-03",
+      "link": "https://www.silesiamarathon.pl/en/",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": true,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Almaty Marathon",
+      "region": "Kazakhstan",
+      "date": "2027-10-03",
+      "link": "https://almaty-marathon.kz/en/events",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Generali Cologne Marathon",
+      "region": "Ottoplatz, Köln-Deutz",
+      "date": "2027-10-03",
+      "link": "https://koeln-marathon.de/en/",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": true,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Košice Peace Marathon",
+      "region": "Slovakia",
+      "date": "2027-10-03",
+      "link": "https://www.kosicemarathon.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": true,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
       "name": "Sekhon Indian Air Force Marathon (SIM)",
       "region": "India",
       "date": "2027-10-03",
@@ -3166,10 +3155,21 @@
       "discountOrganizer": null
     },
     {
-      "name": "Almaty Marathon",
-      "region": "Kazakhstan",
+      "name": "Sarmang Dehradun Marathon",
+      "region": "Dehrahun, India",
       "date": "2027-10-03",
-      "link": "https://almaty-marathon.kz/en/events",
+      "link": "https://sarmangdehradunmarathon.sarmang.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": true,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Wizz Air Sofia Marathon",
+      "region": "Sofia, Bulgaria",
+      "date": "2027-10-09",
+      "link": "https://sofiamarathon.bg/en/",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": true,
@@ -3188,21 +3188,21 @@
       "discountOrganizer": null
     },
     {
-      "name": "EDP Lisbon Marathon",
-      "region": "Portugal",
+      "name": "ASML Marathon Eindhoven",
+      "region": "Netherlands",
       "date": "2027-10-09",
-      "link": "https://www.maratonaclubedeportugal.com",
+      "link": "https://www.asmlmarathoneindhoven.nl",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
+      "isNew": true,
       "discountCode": null,
       "discountOrganizer": null
     },
     {
-      "name": "Royal Victoria Marathon",
-      "region": "Canada",
-      "date": "2027-10-10",
-      "link": "https://www.runvictoriamarathon.com",
+      "name": "EDP Lisbon Marathon",
+      "region": "Portugal",
+      "date": "2027-10-09",
+      "link": "https://www.maratonaclubedeportugal.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -3216,17 +3216,6 @@
       "link": "https://www.sparkasse-3-laender-marathon.at",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Zagreb Marathon, Half and 10K",
-      "region": "Croatia",
-      "date": "2027-10-10",
-      "link": "https://www.zagreb-marathon.com",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "21.1 ק\"מ",
       "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
@@ -3254,6 +3243,28 @@
       "discountOrganizer": null
     },
     {
+      "name": "Royal Victoria Marathon",
+      "region": "Canada",
+      "date": "2027-10-10",
+      "link": "https://www.runvictoriamarathon.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Zagreb Marathon, Half and 10K",
+      "region": "Croatia",
+      "date": "2027-10-10",
+      "link": "https://www.zagreb-marathon.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "21.1 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
       "name": "ActivePulse Chattogram International Marathon",
       "region": "Bangladesh",
       "date": "2027-10-15",
@@ -3261,6 +3272,17 @@
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "TCS Toronto Waterfront Marathon",
+      "region": "Canada",
+      "date": "2027-10-16",
+      "link": "http://www.torontowaterfrontmarathon.com/",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": true,
       "discountCode": null,
       "discountOrganizer": null
     },
@@ -3287,10 +3309,21 @@
       "discountOrganizer": null
     },
     {
-      "name": "Great Welsh Marathon",
-      "region": "Great Britain",
+      "name": "Nike Melbourne Marathon Festival",
+      "region": "Australia",
+      "date": "2027-10-16",
+      "link": "https://www.melbournemarathon.com.au",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": true,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Kuching Marathon",
+      "region": "Kuching, Malaysia",
       "date": "2027-10-17",
-      "link": "https://www.greatwelshmarathon.co.uk",
+      "link": "https://www.marathonkuching.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -3298,10 +3331,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "TUI Palma Marathon Mallorca",
-      "region": "Palma de Mallorca, Spain",
+      "name": "Great Welsh Marathon",
+      "region": "Great Britain",
       "date": "2027-10-17",
-      "link": "https://www.palmademallorcamarathon.com/english",
+      "link": "https://www.greatwelshmarathon.co.uk",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -3320,10 +3353,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "Kuching Marathon",
-      "region": "Kuching, Malaysia",
+      "name": "TUI Palma Marathon Mallorca",
+      "region": "Palma de Mallorca, Spain",
       "date": "2027-10-17",
-      "link": "https://www.marathonkuching.com",
+      "link": "https://www.palmademallorcamarathon.com/english",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -3353,10 +3386,21 @@
       "discountOrganizer": null
     },
     {
-      "name": "EVA Air Marathon",
-      "region": "Taipei City, Taiwan",
+      "name": "26th LOTTO Poznań Marathon",
+      "region": "Poland",
       "date": "2027-10-24",
-      "link": "https://evaairrun.com",
+      "link": "https://www.marathon.poznan.pl",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": true,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Lausanne Marathon",
+      "region": "Switzerland",
+      "date": "2027-10-24",
+      "link": "https://www.lausanne-marathon.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -3375,10 +3419,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "Lausanne Marathon",
-      "region": "Switzerland",
+      "name": "EVA Air Marathon",
+      "region": "Taipei City, Taiwan",
       "date": "2027-10-24",
-      "link": "https://www.lausanne-marathon.com",
+      "link": "https://evaairrun.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -3408,17 +3452,6 @@
       "discountOrganizer": null
     },
     {
-      "name": "China Airlines Marathon – The Starry Night Run",
-      "region": "Chinese Taipei",
-      "date": "2027-10-30",
-      "link": "https://cimarathon.china-airlines.com",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
       "name": "TCS Amsterdam Marathon",
       "region": "Netherlands",
       "date": "2027-10-30",
@@ -3430,10 +3463,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "Mainova Frankfurt Marathon",
-      "region": "Germany",
-      "date": "2027-10-31",
-      "link": "https://www.frankfurt-marathon.com",
+      "name": "China Airlines Marathon – The Starry Night Run",
+      "region": "Chinese Taipei",
+      "date": "2027-10-30",
+      "link": "https://cimarathon.china-airlines.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -3458,6 +3491,28 @@
       "link": "https://almaty-marathon.kz/en/events",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Mainova Frankfurt Marathon",
+      "region": "Germany",
+      "date": "2027-10-31",
+      "link": "https://www.frankfurt-marathon.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Korat Marathon",
+      "region": "Thailand",
+      "date": "2027-11-06",
+      "link": "https://www.koratmarathon.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
       "isNew": true,
       "discountCode": null,
       "discountOrganizer": null
@@ -3470,6 +3525,17 @@
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "EDP Porto Marathon",
+      "region": "Portugal",
+      "date": "2027-11-07",
+      "link": "https://www.maratonadoporto.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": true,
       "discountCode": null,
       "discountOrganizer": null
     },
@@ -3496,13 +3562,46 @@
       "discountOrganizer": null
     },
     {
+      "name": "Monterey Bay Half Marathon",
+      "region": "United States of America",
+      "date": "2027-11-13",
+      "link": "https://www.montereybayhalfmarathon.org",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "21.1 ק\"מ",
+      "isNew": true,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Sharm El Sheikh Half Marathon",
+      "region": "Egypt",
+      "date": "2027-11-13",
+      "link": "https://www.egyptianmarathon.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "21.1 ק\"מ",
+      "isNew": true,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Samarkand Marathon",
+      "region": "Uzbekistan",
+      "date": "2027-11-13",
+      "link": "https://events.samarkandmarathon.uz/events",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": true,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
       "name": "Taiwan’s Rice Heaven Tianzhong Marathon",
       "region": "Tianzhong, Republic of China",
-      "date": "2027-11-13",
+      "date": "2027-11-14",
       "link": "https://www.tianzhongmarathon.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
+      "isNew": true,
       "discountCode": null,
       "discountOrganizer": null
     },
@@ -3522,17 +3621,6 @@
       "region": "India",
       "date": "2027-11-14",
       "link": "https://www.trivandrummarathon.com",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Jolshiri Marathon",
-      "region": "Hatirjheel, Dhaka, Bangladesh",
-      "date": "2027-11-19",
-      "link": "https://www.endurancesportsbd.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -3562,10 +3650,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "10th “Olympic Day” Marathon Thessaloniki Greece",
-      "region": "Greece",
+      "name": "Radisson Hotels Larnaka Marathon",
+      "region": "Nicosia, Cyprus",
       "date": "2027-11-21",
-      "link": "https://olympicdayrun.gr",
+      "link": "https://www.larnakamarathon.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": true,
@@ -3573,24 +3661,24 @@
       "discountOrganizer": null
     },
     {
-      "name": "Powerade Milano Half Marathon",
-      "region": "Italy",
-      "date": "2027-11-28",
-      "link": "https://followyourpassion.it/milano21/",
+      "name": "10th “Olympic Day” Marathon Thessaloniki Greece",
+      "region": "Greece",
+      "date": "2027-11-21",
+      "link": "https://olympicdayrun.gr",
       "source": "aims-worldrunning.org",
-      "distanceLabel": "21.1 ק\"מ",
+      "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
     },
     {
-      "name": "Beirut Marathon",
-      "region": "Lebanon",
-      "date": "2027-11-28",
-      "link": "https://www.beirutmarathon.org",
+      "name": "Verona Run Marathon",
+      "region": "Verona, Italy",
+      "date": "2027-11-21",
+      "link": "https://www.veronarunmarathon.it/?lang=en",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
-      "isNew": false,
+      "isNew": true,
       "discountCode": null,
       "discountOrganizer": null
     },
@@ -3599,6 +3687,17 @@
       "region": "Tanzania",
       "date": "2027-11-28",
       "link": "https://www.stopgbvmarathonzanzibar.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "21.1 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Powerade Milano Half Marathon",
+      "region": "Italy",
+      "date": "2027-11-28",
+      "link": "https://followyourpassion.it/milano21/",
       "source": "aims-worldrunning.org",
       "distanceLabel": "21.1 ק\"מ",
       "isNew": false,
@@ -3617,10 +3716,10 @@
       "discountOrganizer": null
     },
     {
-      "name": "Walkers Cayman Islands Marathon",
-      "region": "Cayman Islands",
-      "date": "2027-12-05",
-      "link": "https://www.caymanislandsmarathon.com",
+      "name": "Beirut Marathon",
+      "region": "Lebanon",
+      "date": "2027-11-28",
+      "link": "https://www.beirutmarathon.org",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
       "isNew": false,
@@ -3628,13 +3727,24 @@
       "discountOrganizer": null
     },
     {
-      "name": "Angkor Wat International Half Marathon",
-      "region": "Cambodia",
-      "date": "2027-12-05",
-      "link": "https://www.cambodia-events.org",
+      "name": "Estra Firenze Marathon",
+      "region": "Italy",
+      "date": "2027-11-28",
+      "link": "https://www.firenzemarathon.it",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": true,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Ayla Red Sea Half Marathon",
+      "region": "Jordan",
+      "date": "2027-12-03",
+      "link": "https://www.runjordan.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "21.1 ק\"מ",
-      "isNew": false,
+      "isNew": true,
       "discountCode": null,
       "discountOrganizer": null
     },
@@ -3643,17 +3753,6 @@
       "region": "Jamaica",
       "date": "2027-12-05",
       "link": "https://www.reggaemarathon.com",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "21.1 ק\"מ",
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "San José CR 10K, Half & Marathon",
-      "region": "Costa Rica",
-      "date": "2027-12-05",
-      "link": "https://www.marathonsanjosecostarica.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "21.1 ק\"מ",
       "isNew": false,
@@ -3672,12 +3771,34 @@
       "discountOrganizer": null
     },
     {
+      "name": "Angkor Wat International Half Marathon",
+      "region": "Cambodia",
+      "date": "2027-12-05",
+      "link": "https://www.cambodia-events.org",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "21.1 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
       "name": "Pune International Marathon",
       "region": "India",
       "date": "2027-12-05",
       "link": "https://www.marathonpune.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "San José CR 10K, Half & Marathon",
+      "region": "Costa Rica",
+      "date": "2027-12-05",
+      "link": "https://www.marathonsanjosecostarica.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "21.1 ק\"מ",
       "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
@@ -3694,13 +3815,35 @@
       "discountOrganizer": null
     },
     {
+      "name": "Walkers Cayman Islands Marathon",
+      "region": "Cayman Islands",
+      "date": "2027-12-05",
+      "link": "https://www.caymanislandsmarathon.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Valencia Trinidad Alfonso Marathon",
+      "region": "Spain",
+      "date": "2027-12-05",
+      "link": "https://www.valenciaciudaddelrunning.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": true,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
       "name": "Eilat International Desert Marathon",
       "region": "Israel",
       "date": "2027-12-10",
       "link": "https://www.marathonisrael.co.il/en/event/eilat-desert-marathon/",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
-      "isNew": true,
+      "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
     },
@@ -3711,7 +3854,7 @@
       "link": "https://bajajpunemarathon.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
-      "isNew": true,
+      "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
     },
@@ -3722,67 +3865,45 @@
       "link": "https://www.icemarathon.com",
       "source": "aims-worldrunning.org",
       "distanceLabel": "42.2 ק\"מ",
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "ADNOC Abu Dhabi Marathon",
+      "region": "Abu Dhabi, UAE",
+      "date": "2027-12-18",
+      "link": "https://www.adnocabudhabimarathon.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": true,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Taipei Marathon",
+      "region": "Chinese Taipei",
+      "date": "2027-12-19",
+      "link": "https://www.sportsnet.org.tw",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
+      "isNew": true,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Chiang Mai Marathon",
+      "region": "Thailand",
+      "date": "2027-12-19",
+      "link": "https://www.chiangmaimarathon.com",
+      "source": "aims-worldrunning.org",
+      "distanceLabel": "42.2 ק\"מ",
       "isNew": true,
       "discountCode": null,
       "discountOrganizer": null
     }
   ],
   "utmbSeries": [
-    {
-      "name": "Oman by UTMB - HAJAR ULTRA",
-      "region": "Al Hamra, Oman",
-      "date": "2026-12-10",
-      "link": "https://oman.utmb.world/races/HAJ",
-      "source": "utmb.world",
-      "distanceKm": 154,
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Oman by UTMB - JABAL CLASSIC",
-      "region": "Al Hamra, Oman",
-      "date": "2026-12-10",
-      "link": "https://oman.utmb.world/races/JAC",
-      "source": "utmb.world",
-      "distanceKm": 103,
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Oman by UTMB - SKYWARD CANYON",
-      "region": "Izki, Oman",
-      "date": "2026-12-11",
-      "link": "https://oman.utmb.world/races/SKY",
-      "source": "utmb.world",
-      "distanceKm": 50,
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Oman by UTMB - OLD CAPITAL TRAIL",
-      "region": "Nizwa, Oman",
-      "date": "2026-12-12",
-      "link": "https://oman.utmb.world/races/OCT",
-      "source": "utmb.world",
-      "distanceKm": 32,
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
-    {
-      "name": "Oman by UTMB - SCENIC ASCENT",
-      "region": "Birkat Almouz, Oman",
-      "date": "2026-12-12",
-      "link": "https://oman.utmb.world/races/SAS",
-      "source": "utmb.world",
-      "distanceKm": 21.5,
-      "isNew": false,
-      "discountCode": null,
-      "discountOrganizer": null
-    },
     {
       "name": "Vietnam Highlands Trail by UTMB - 100K LANGBIANG",
       "region": "Lam Vien Square, Vietnam",
@@ -3822,7 +3943,7 @@
       "date": "2027-01-09",
       "link": "https://vietnamhighlands.utmb.world/races/10Ktuyenlam",
       "source": "utmb.world",
-      "distanceKm": 10.6,
+      "distanceKm": 10.9,
       "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
@@ -3878,7 +3999,7 @@
       "link": "https://arcofattrition.utmb.world/races/Arc20k",
       "source": "utmb.world",
       "distanceKm": 24.4,
-      "isNew": true,
+      "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
     },
@@ -3889,7 +4010,7 @@
       "link": "https://tarawera.utmb.world/races/t-miler",
       "source": "utmb.world",
       "distanceKm": 163,
-      "isNew": true,
+      "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
     },
@@ -3900,7 +4021,7 @@
       "link": "https://tarawera.utmb.world/races/t-102",
       "source": "utmb.world",
       "distanceKm": 102,
-      "isNew": true,
+      "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
     },
@@ -3911,7 +4032,7 @@
       "link": "https://tarawera.utmb.world/races/t-50",
       "source": "utmb.world",
       "distanceKm": 52,
-      "isNew": true,
+      "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
     },
@@ -3922,7 +4043,7 @@
       "link": "https://tarawera.utmb.world/races/t-21",
       "source": "utmb.world",
       "distanceKm": 23,
-      "isNew": true,
+      "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
     },
@@ -3933,7 +4054,7 @@
       "link": "https://tarawera.utmb.world/races/t-14",
       "source": "utmb.world",
       "distanceKm": 14,
-      "isNew": true,
+      "isNew": false,
       "discountCode": null,
       "discountOrganizer": null
     },
@@ -3944,6 +4065,61 @@
       "link": "https://puerto-vallarta.utmb.world/races/Hikuri",
       "source": "utmb.world",
       "distanceKm": 81,
+      "isNew": false,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Puerto Vallarta México by UTMB - Nakawé 53K",
+      "region": "Malecón Puerto Vallarta, Mexico",
+      "date": "2027-03-05",
+      "link": "https://puerto-vallarta.utmb.world/races/Nakawe",
+      "source": "utmb.world",
+      "distanceKm": 53,
+      "isNew": true,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Xtrail Kenting by UTMB - Xtrail 100K",
+      "region": "Howard Beach Resort Kenting, Chinese Taipei",
+      "date": "2027-03-06",
+      "link": "https://xtrail.utmb.world/races/Top-100K",
+      "source": "utmb.world",
+      "distanceKm": 98,
+      "isNew": true,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Xtrail Kenting by UTMB - Xtrail 50K",
+      "region": "Howard Beach Resort Kenting, Chinese Taipei",
+      "date": "2027-03-06",
+      "link": "https://xtrail.utmb.world/races/Top-50K",
+      "source": "utmb.world",
+      "distanceKm": 50,
+      "isNew": true,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Puerto Vallarta México by UTMB - Haramara 37K",
+      "region": "Malecón Puerto Vallarta, Mexico",
+      "date": "2027-03-06",
+      "link": "https://puerto-vallarta.utmb.world/races/Haramara",
+      "source": "utmb.world",
+      "distanceKm": 37,
+      "isNew": true,
+      "discountCode": null,
+      "discountOrganizer": null
+    },
+    {
+      "name": "Puerto Vallarta México by UTMB - Ereno 20K",
+      "region": "Canopy River Park, Mexico",
+      "date": "2027-03-06",
+      "link": "https://puerto-vallarta.utmb.world/races/Ereno",
+      "source": "utmb.world",
+      "distanceKm": 20,
       "isNew": true,
       "discountCode": null,
       "discountOrganizer": null
