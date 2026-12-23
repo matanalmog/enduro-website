@@ -3,6 +3,7 @@
 // עם תוספת ניווט קודם/הבא בסדרה (לפי weekNumber) ו-BreadcrumbList בסכימה.
 import { isPublished } from "../../data/published";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleMeta from "../../components/ArticleMeta.astro";
 import ArticleCta from "../../components/ArticleCta.astro";
 import RelatedArticles from "../../components/RelatedArticles.astro";
 import { articleWhatsappText } from "../../data/article-cta";
@@ -31,10 +32,6 @@ interface Props {
 const { post, prevPost, nextPost } = Astro.props;
 const { Content } = await render(post);
 
-function formatHebrewDate(date: Date) {
-  return new Intl.DateTimeFormat("he-IL", { day: "numeric", month: "long", year: "numeric" }).format(date);
-}
-
 // כותרת הדפדפן בלי "בהכנה למרתון תל אביב 2027" (ביקורת קידום סעיף 5, אושר 3.12.2026):
 // הביטוי חוזר ברוב מאמרי הסדרה ודוחף את הכותרת מעבר ל-60 תווים. הכותרת בעמוד ובקובץ המאמר לא משתנה.
 const browserTitle = post.data.title.replace(/ בהכנה למרתון תל אביב 2027(?=[:?])/, "");
@@ -59,15 +56,17 @@ const schema = [
   canonicalPath={`/tel-aviv-marathon/${post.id}/`}
   ogType="article"
   ogImage={post.data.ogImage}
+  publishedTime={post.data.publishDate}
+  modifiedTime={post.data.updatedDate}
   schema={schema}
   whatsappText={articleWhatsappText(post.data.title)}
 >
   <article class="container post">
-    <p class="breadcrumb"><a href="/tel-aviv-marathon/">הכנה למרתון תל אביב 2027</a> / שבוע {post.data.weekNumber}</p>
-    <p class="date">{formatHebrewDate(post.data.publishDate)}</p>
+    <nav class="breadcrumb" aria-label="מיקום באתר"><a href="/tel-aviv-marathon/">הכנה למרתון תל אביב 2027</a> / שבוע {post.data.weekNumber}</nav>
     <h1>{post.data.title}</h1>
+    <ArticleMeta publishDate={post.data.publishDate} updatedDate={post.data.updatedDate} />
     {post.data.ogImage && (
-      <img class="post-image" src={post.data.ogImage} alt={post.data.title} fetchpriority="high" sizes="(max-width: 720px) calc(100vw - 48px), 672px" />
+      <img class="post-image" src={post.data.ogImage} alt={post.data.ogImageAlt ?? post.data.title} fetchpriority="high" sizes="(max-width: 720px) calc(100vw - 48px), 672px" />
     )}
     <div class="prose">
       <Content />
@@ -107,12 +106,6 @@ const schema = [
 
   .breadcrumb a {
     color: var(--color-text-muted);
-  }
-
-  .date {
-    color: var(--color-text-muted);
-    font-size: 0.9rem;
-    margin-bottom: var(--space-1);
   }
 
   .post-image {

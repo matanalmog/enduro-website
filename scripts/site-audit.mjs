@@ -78,6 +78,11 @@ for (const [url, h] of html) {
     titles.set(title, url);
     descs.set(desc, url);
   }
+  if (/\[(?:תומר|דוגמה)[^\]]*\]/.test(body)) err(url, "נשאר סימון פנימי [תומר: ...] בטקסט");
+  if (/article/.test(head.match(/og:type" content="([^"]*)"/)?.[1] ?? "")) {
+    if (!/class="post-image"/.test(body)) err(url, "מאמר בלי תמונה ראשית");
+    if (!/"@type":"Article"/.test(h)) err(url, "מאמר בלי סכימת Article");
+  }
   const canon = head.match(/<link rel="canonical" href="([^"]*)"/)?.[1];
   if (!canon) err(url, "אין canonical");
   else if (decodeURI(canon) !== SITE + url && url !== "/404.html") err(url, `canonical לא תואם: ${canon}`);

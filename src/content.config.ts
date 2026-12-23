@@ -14,6 +14,15 @@ const seoFields = {
   draft: z.boolean().default(false),
 };
 
+// שדות משותפים לבלוג ולסדרת המרתון.
+const articleFields = {
+  publishDate: z.coerce.date(),
+  // updatedDate: ממלאים רק כשהתוכן השתנה באמת. מוצג לקורא, ונכנס ל-dateModified ול-lastmod במפת האתר.
+  updatedDate: z.coerce.date().optional(),
+  // ogImageAlt: מה רואים בתמונה הראשית. בלעדיו ה-alt הוא כותרת הכתבה.
+  ogImageAlt: z.string().optional(),
+};
+
 const pages = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/pages" }),
   schema: z.object({ ...seoFields }),
@@ -39,8 +48,7 @@ const personalCoaching = defineCollection({
 
 const blog = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
-  // ogImageAlt: טקסט חלופי לתמונה הראשית. בלעדיו ה-alt הוא כותרת הכתבה.
-  schema: z.object({ ...seoFields, publishDate: z.coerce.date(), ogImageAlt: z.string().optional() }),
+  schema: z.object({ ...seoFields, ...articleFields }),
 });
 
 // סדרת הכתבות השבועית למרתון תל אביב — קולקציה נפרדת מהבלוג הכללי, לבקשת תומר (10/2026):
@@ -49,7 +57,7 @@ const blog = defineCollection({
 // העובדות/הכלים המאומתים; הכתבות כאן הן הזוויות השבועיות, לא כפילות של ה-hub.
 const telAvivMarathon = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/tel-aviv-marathon" }),
-  schema: z.object({ ...seoFields, publishDate: z.coerce.date(), weekNumber: z.number() }),
+  schema: z.object({ ...seoFields, ...articleFields, weekNumber: z.number() }),
 });
 
 export const collections = {
