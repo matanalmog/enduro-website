@@ -33,14 +33,23 @@
 // חדשים), לא מתפרסם לבד — יש להריץ ולבדוק את src/data/races.json לפני build.
 //
 // הרצה: node scripts/update-races.mjs   (או: npm run update-races)
+//        npm run update-races -- --dry-run   מציג את הדוח בלי לשנות את הלוח
+//
+// מה הסוכן מבטיח (23.12.2026):
+//   - מקור שנפל לא מוחק מרוצים: השורות שלו נשארות מהריצה הקודמת, וזה כתוב בדוח.
+//   - runpanel הוא אתר ריכוז ולא מקור רשמי. לכן כל תאריך שמגיע רק ממנו נבדק מול אתר המארגן (verifyWithOrganizer).
+//   - verifiedBy בכל שורה: המקורות הרשמיים שאישרו את התאריך. רשימה ריקה = מופיע בדוח לבדיקה ידנית.
 // הרצה מתוזמנת: GitHub Actions על cron, לאחר שהריפו יעלה לגיטהאב (ראו סעיף 3 באפיון).
 
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { withCode } from "../src/data/discount-code-rules.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_PATH = path.join(__dirname, "..", "src", "data", "races.json");
+const CODES_PATH = path.join(__dirname, "..", "src", "data", "discount-codes.json");
+const DRY_RUN = process.argv.includes("--dry-run");
 const today = new Date().toISOString().slice(0, 10);
 
 function decodeEntities(str) {
@@ -59,7 +68,7 @@ const KNOWN_DUPLICATE_NAMES = [
   { test: /מרוץ הסרגל/, canonical: "מרוץ הסרגל" },
   { test: /הבוז.ולה/, canonical: "מרוץ הבוזולה" },
   { test: /מרתון.*מדברי.*אילת|מרתון.*אילת.*מדברי/, canonical: "מרתון מדברי אילת" },
-  { test: /מרוץ אייל/, canonical: "מרוץ אייל רמת השרון" },
+  { test: /מי?רוץ אייל/, canonical: "מרוץ אייל רמת השרון" },
   { test: /מרתון.*טבריה/, canonical: "מרתון טבריה" },
   { test: /ספרטניון/, canonical: "ספרטניון תל אביב" },
   { test: /מרתון.*ים המלח/, canonical: "מרתון ים המלח" },
@@ -254,7 +263,7 @@ async function fetchRunpanel() {
       name: decodedName,
       region: inferRegionFromName(decodedName),
       date,
-      link: href,
+      link: decodeEntities(href),
       source: "runpanel.co.il",
       distanceLabel: extractDistanceLabel(tail),
     });
@@ -446,56 +455,69 @@ function parseUtmbDate(str) {
   return `${m[3]}-${String(monthIdx + 1).padStart(2, "0")}-${m[1].padStart(2, "0")}`;
 }
 
-// ---------- קודי הנחה ידועים (סעיף 6 באפיון, טבלת המארגנים שנמסרה במיילים) ----------
-// התאמה אוטומטית לפי שם המרוץ. אם מארגן מתחדש קוד משנה לשנה, יש לעדכן כאן ידנית.
-const KNOWN_DISCOUNT_CODES = [
-  { pattern: /מרוץ הסרגל/, code: "enduro26", organizer: "3plus" },
-  { pattern: /אולטרה (יישובי ה)?עוטף/, code: "enduro26", organizer: "3plus" },
-  // 3plus: רונית אישרה ב-01.11.2026 שהקוד פתוח לכל מרוצי 3plus השנה.
-  { pattern: /הלילה של יבנה|באר יעקב|מזכרת בתיה|מרוץ לוד|כריסמס|מעיליא/, code: "enduro26", organizer: "3plus" },
-  { pattern: /סובב עמק/, code: "SOVEVGROUP", organizer: "סובב עמק (Gold-Fish)" },
-  { pattern: /מרוץ אייל/, code: "ER26LT", organizer: "מרוץ אייל" },
-  { pattern: /מרתון טבריה/, code: "TIBERIASGROUP", organizer: "Gold-Fish" },
-  { pattern: /ים המלח/, code: "ENDURO10", organizer: "מרתון ים המלח (לבחור קבוצת ENDURO)" },
-  { pattern: /מרתון.*מדברי|מדברי.*אילת/, code: "DES26", organizer: "מרתון ישראל" },
-  // מרתון ישראל: 10% בקוד ENDURO לכל המרוצים שלהם ב-2027 (תומר 01.11.2026). אילת 2026 נשאר עם DES26.
-  { pattern: /חצי מרתון התבור|הרי הגעש|חרמון|הבוז.ולה|מרוץ התקווה|מרוץ העגור/, code: "ENDURO", organizer: "מרתון ישראל (10%)" },
-  { pattern: /מרתון תל אביב/, code: "503842", organizer: "Kapaim Active" },
-  { pattern: /בשביל הבנים/, code: "480944", organizer: "Kapaim Active" },
-  { pattern: /מרתון (ה)?ירושלים/, code: "f3a48", organizer: "מרתון ווינר ירושלים" },
-  { pattern: /מרתון חיפה/, code: "HMRTN26", organizer: "Shvoong" },
-  { pattern: /כפר סבא/, code: "KFRSB26", organizer: "Shvoong" },
-  { pattern: /מרוץ מדבר(?!י)/, code: "DRMR26", organizer: "Shvoong" },
-  { pattern: /עיר ועמק|עמק המעיינות/, code: "EMEK26", organizer: "Shvoong" },
-  { pattern: /DMR|דימונה/, code: "dmr27_enduro", organizer: "DMR דימונה צ'לנג'" },
-  // שוונג: קופון ENDURO הכללי לכל האירועים שלהם בלי קוד ייעודי (לא כולל מקצי משפחות).
-  // מייל שוונג 19.05.2026 + אישור תומר 01.11.2026. חייב להישאר אחרי הקודים הייעודיים של שוונג.
-  {
-    pattern: /מרוץ נשר|חופים נתניה|מרוץ הגבורה|מרוץ קיסריה|מרוץ חדרה|מרוץ סביון|לילה.*(קרית|קריית) גת|לילה.*באר שבע|קרית אונו|גני תקווה|קרית אתא|קריית אתא/,
-    code: "ENDURO",
-    organizer: "Shvoong (לא כולל מקצי משפחות)",
-  },
-];
-
-function matchKnownDiscountCode(name) {
-  const hit = KNOWN_DISCOUNT_CODES.find((rule) => rule.pattern.test(name));
-  return hit ? { code: hit.code, organizer: hit.organizer } : null;
-}
-
 // ---------- מיזוג + כתיבה ----------
 
-function tagNewAndKeepAnnotations(fresh, existing) {
+// הקודים תמיד מ-src/data/discount-codes.json. קודם קוד ישן שכבר היה בלוח גבר על קוד מעודכן,
+// וקוד שהוסף ידנית בלוח נמחק כשתאריך המרוץ השתנה.
+function tagNew(fresh, existing, codeRules) {
   const key = (e) => `${e.date}|${normalizeName(e.name)}`;
-  const existingByKey = new Map(existing.map((e) => [key(e), e]));
-  return fresh.map((e) => {
-    const prev = existingByKey.get(key(e));
-    const known = matchKnownDiscountCode(e.name);
-    return {
-      ...e,
-      isNew: !prev,
-      discountCode: prev?.discountCode ?? known?.code ?? null,
-      discountOrganizer: prev?.discountOrganizer ?? known?.organizer ?? null,
-    };
+  const known = new Set(existing.map(key));
+  return fresh.map((e) => ({ ...withCode(codeRules, e), isNew: !known.has(key(e)) }));
+}
+
+// ---------- אימות מול אתר המארגן ----------
+
+const HEBREW_MONTHS = ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"];
+
+// האם התאריך המלא (כולל שנה) כתוב בעמוד, בכל אחת מהצורות המקובלות.
+function pageStatesDate(html, iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  const text = plainText(html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, " "));
+  const numeric = new RegExp(`(?<!\\d)0?${d}[./-]0?${m}[./-](?:${y}|${y % 100})(?!\\d)`);
+  const words = new RegExp(`(?<!\\d)${d}\\s+[בל]?${HEBREW_MONTHS[m - 1]},?\\s+${y}`);
+  return numeric.test(text) || words.test(text) || html.includes(`"startDate":"${iso}`);
+}
+
+const OFFICIAL_SOURCES = new Set(["realtiming.co.il", "marathonisrael.co.il", "3plus.co.il", "ultradesert.com", "iaa.co.il"]);
+
+async function verifyWithOrganizer(events, officialEvents) {
+  await Promise.all(events.map(async (e) => {
+    const by = new Set(officialEvents
+      .filter((o) => o.date === e.date && normalizeName(o.name) === normalizeName(e.name)).map((o) => o.source));
+    if (OFFICIAL_SOURCES.has(e.source)) by.add(e.source);
+    if (!by.size && e.link) {
+      try {
+        if (pageStatesDate(await fetchHtml(e.link), e.date)) by.add(new URL(e.link).hostname.replace(/^www\./, ""));
+      } catch { /* האתר לא זמין: נשאר לא מאומת ומופיע בדוח */ }
+    }
+    e.verifiedBy = [...by].sort();
+  }));
+}
+
+// ---------- דוח ----------
+
+function buildReport({ failed, before, after, conflicts }) {
+  const label = (e) => `${e.date.split("-").reverse().join(".")} ${e.name}`;
+  const byName = (list) => new Map(list.map((e) => [normalizeName(e.name), e]));
+  const old = byName(before), now = byName(after);
+  const upcoming = before.filter((e) => e.date >= today);
+  const sections = [
+    ["מקורות שנפלו (נשארו הנתונים מהריצה הקודמת)", failed],
+    ["מרוצים חדשים", after.filter((e) => !old.has(normalizeName(e.name))).map(label)],
+    ["תאריך השתנה", after.filter((e) => old.has(normalizeName(e.name)) && !before.some((o) => normalizeName(o.name) === normalizeName(e.name) && o.date === e.date))
+      .map((e) => `${label(e)} (היה ${old.get(normalizeName(e.name)).date.split("-").reverse().join(".")})`)],
+    ["נעלמו מהמקורות", upcoming.filter((e) => !now.has(normalizeName(e.name))).map(label)],
+    ["המקורות לא מסכימים על התאריך", conflicts],
+    ["התאריך לא אומת במקור רשמי, לבדוק ידנית", after.filter((e) => !e.verifiedBy.length).map((e) => `${label(e)} | ${e.link ?? "בלי קישור"}`)],
+  ].filter(([, rows]) => rows.length);
+  return sections.map(([title, rows]) => `### ${title} (${rows.length})\n${rows.map((r) => `- ${r}`).join("\n")}`).join("\n\n");
+}
+
+function findConflicts(raw, final) {
+  return final.flatMap((e) => {
+    const others = raw.filter((o) => normalizeName(o.name) === normalizeName(e.name) && o.date !== e.date
+      && Math.abs(Date.parse(o.date) - Date.parse(e.date)) <= 60 * 864e5);
+    return others.length ? [`${e.name}: בלוח ${e.date} (${e.source}), אבל ${[...new Set(others.map((o) => `${o.source} ${o.date}`))].join(", ")}`] : [];
   });
 }
 
@@ -507,6 +529,10 @@ async function loadExisting() {
   }
 }
 
+
+const NOT_FOR_CALENDAR = /מרוץ הילדים|לילדים|כנס /;
+const ABROAD = /פאפוס|לימסול/;
+const ABROAD_EN = [[/פאפוס/, /pa(ph|f)os/i], [/לימסול/, /limassol/i]];
 
 const ULTRA_DESERT_PAGES = [
   { name: "אולטרה דזרט 8", region: "צפון מדבר יהודה", slug: "ud8", distanceLabel: '10, 21.1, 42.2 ק"מ' },
@@ -582,17 +608,19 @@ async function main() {
     fetchAthleticsAssociation(),
   ]);
 
-  const [realtimingRes, runpanelRes, marathonIsraelRes, threePlusRes, aimsRes, utmbRes, ultraRes, iaaRes] = results;
-  for (const [i, name] of ["realtiming", "runpanel", "marathonisrael", "3plus", "aims", "utmb", "ultradesert", "iaa"].entries()) {
-    if (results[i].status === "rejected") {
-      console.warn(`⚠️  מקור ${name} נכשל: ${results[i].reason.message}`);
-    }
-  }
-
-  const realtimingEvents = realtimingRes.status === "fulfilled" ? realtimingRes.value : [];
-  const runpanelEvents = runpanelRes.status === "fulfilled" ? runpanelRes.value : [];
-  const marathonIsraelEvents = marathonIsraelRes.status === "fulfilled" ? marathonIsraelRes.value : [];
-  const threePlusEvents = threePlusRes.status === "fulfilled" ? threePlusRes.value : [];
+  const SOURCE_NAMES = ["realtiming.co.il", "runpanel.co.il", "marathonisrael.co.il", "3plus.co.il", "aims-worldrunning.org", "utmb.world", "ultradesert.com", "iaa.co.il"];
+  const cachedRows = [...(existing.israel ?? []), ...(existing.international ?? []), ...(existing.utmbSeries ?? [])];
+  const failed = [];
+  // מקור שנפל, או שהחזיר אפס שורות כשבפעם הקודמת היו לו, לא מוחק מרוצים מהלוח.
+  const [realtimingEvents, runpanelEvents, marathonIsraelEvents, threePlusEvents, aimsEvents, utmbEvents, ultraEvents, iaaEvents] =
+    results.map((result, i) => {
+      const source = SOURCE_NAMES[i];
+      const cached = cachedRows.filter((e) => e.source === source && e.date >= today);
+      const rows = result.status === "fulfilled" ? result.value : [];
+      if (rows.length || (result.status === "fulfilled" && !cached.length)) return rows;
+      failed.push(`${source}: ${result.status === "rejected" ? result.reason.message : "לא נמצאה אף שורה"}`);
+      return cached;
+    });
 
   // מרוצים שאף מקור לא חושף עם קישור (ב-runpanel DMR מופיע כטקסט בלי <a>). אומת מול
   // event.shvoong.co.il ב-01.11.2026. להסיר כשמקור אוטומטי יתחיל להחזיר אותם.
@@ -600,10 +628,6 @@ async function main() {
     { name: "אתגר DMR מרוץ דימונה במדבר", region: "דרום", date: "2027-02-19", link: "https://dmrchallenge.co.il/", source: "manual", distanceLabel: '5, 10, 21, 30, 42 ק"מ' },
     { name: "אליפות ישראל ה-65 במרוצי שדה", region: "", date: "2026-11-27", link: "https://event.shvoong.co.il/events/%d7%90%d7%9c%d7%99%d7%a4%d7%95%d7%aa-%d7%99%d7%a9%d7%a8%d7%90%d7%9c-%d7%94-65-%d7%91%d7%9e%d7%a8%d7%95%d7%a6%d7%99-%d7%a9%d7%93%d7%94-2026/", source: "manual" },
   ];
-  const verifiedOrCached = (result, source) => result.status === "fulfilled"
-    ? result.value : (existing.israel ?? []).filter(event => event.source === source);
-  const ultraEvents = verifiedOrCached(ultraRes, "ultradesert.com");
-  const iaaEvents = verifiedOrCached(iaaRes, "iaa.co.il");
   const modiinDates = new Set(iaaEvents.filter(event => normalizeName(event.name) === "מרוץמודיעין").map(event => event.date));
   const verifiedRunpanelEvents = runpanelEvents.filter(event => !modiinDates.size
     || normalizeName(event.name) !== "מרוץמודיעין" || modiinDates.has(event.date));
@@ -628,17 +652,25 @@ async function main() {
     const p = POSTPONED.find((r) => r.pattern.test(e.name) && e.date === r.from);
     if (p) e.date = p.to;
   }
+  // תומר ביקש לוח של מרוצים בארץ: כנסים ומרוצי ילדים בלבד לא נכנסים, ומרוצי חו"ל של מרתון ישראל עוברים ללוח העולמי.
+  const abroad = israelMerged.filter((e) => ABROAD.test(e.name));
+  israelMerged = israelMerged.filter((e) => !ABROAD.test(e.name) && !NOT_FOR_CALENDAR.test(e.name));
   fillMissingDistances(israelMerged);
   israelMerged = israelMerged
-    .filter((e) => e.date >= today && !/מרוץ הילדים/.test(e.name))
+    .filter((e) => e.date >= today)
     .sort((a, b) => a.date.localeCompare(b.date));
 
-  const international = aimsRes.status === "fulfilled" ? aimsRes.value : [];
-  const utmbSeries = utmbRes.status === "fulfilled" ? utmbRes.value : [];
+  const officialEvents = [realtimingEvents, marathonIsraelEvents, threePlusEvents, ultraEvents, iaaEvents].flat();
+  await verifyWithOrganizer(israelMerged, officialEvents);
 
-  const israel = tagNewAndKeepAnnotations(israelMerged, existing.israel ?? []);
-  const internationalTagged = tagNewAndKeepAnnotations(international, existing.international ?? []);
-  const utmbTagged = tagNewAndKeepAnnotations(utmbSeries, existing.utmbSeries ?? []);
+  const abroadNew = abroad.filter((e) => !aimsEvents.some((o) => o.date === e.date && ABROAD_EN.some(([he, en]) => he.test(e.name) && en.test(o.name + o.region))));
+  for (const e of abroadNew) e.distanceLabel ??= '42.2 ק"מ';
+  const internationalAll = [...aimsEvents, ...abroadNew].sort((a, b) => a.date.localeCompare(b.date));
+
+  const codeRules = JSON.parse(await fs.readFile(CODES_PATH, "utf-8")).races;
+  const israel = tagNew(israelMerged, existing.israel ?? [], codeRules);
+  const internationalTagged = tagNew(internationalAll, existing.international ?? [], []);
+  const utmbTagged = tagNew(utmbEvents, existing.utmbSeries ?? [], []);
 
   const output = {
     generatedAt: new Date().toISOString(),
@@ -652,15 +684,21 @@ async function main() {
     utmbSeries: utmbTagged,
   };
 
-  await fs.mkdir(path.dirname(DATA_PATH), { recursive: true });
-  await fs.writeFile(DATA_PATH, JSON.stringify(output, null, 2) + "\n", "utf-8");
+  if (!DRY_RUN) await fs.writeFile(DATA_PATH, JSON.stringify(output, null, 2) + "\n", "utf-8");
 
   const newCount = (arr) => arr.filter((e) => e.isNew).length;
   console.log(
     `לוח תחרויות עודכן: ${israel.length} בישראל (${newCount(israel)} חדשים), ` +
     `${internationalTagged.length} בעולם (${newCount(internationalTagged)} חדשים), ` +
-    `${utmbTagged.length} UTMB (${newCount(utmbTagged)} חדשים).`
+    `${utmbTagged.length} UTMB (${newCount(utmbTagged)} חדשים).` + (DRY_RUN ? " הרצת ניסיון: שום קובץ לא השתנה." : "")
   );
+  const verified = israel.filter((e) => e.verifiedBy.length).length;
+  const report = `## לוח המרוצים: ${verified} מתוך ${israel.length} תאריכים אומתו במקור רשמי\n\n` + buildReport({
+    failed, before: existing.israel ?? [], after: israel,
+    conflicts: findConflicts([...officialEvents, ...runpanelEvents], israel),
+  });
+  console.log(`\n${report}`);
+  if (process.env.GITHUB_STEP_SUMMARY) await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, `${report}\n`);
 }
 
 main().catch((err) => {
