@@ -41,5 +41,5 @@ draft: true
 
 ## מקורות
 
-- קונצנזוס הוועד האולימפי הבינלאומי (IOC) בנושא חזרה לספורט אחרי זיהום בדרכי הנשימה.
-- Coyle, E.F. et al. מחקר ותיק על הפסקת אימוני סבולת, שבעה נבדקים, מדידה ראשונה ביום ה-12.
+- Schwellnus, M. et al. (2022). קונצנזוס הוועד האולימפי הבינלאומי (IOC) בנושא חזרה לספורט אחרי זיהום בדרכי הנשימה. Br J Sports Med. [bjsm.bmj.com](https://bjsm.bmj.com/content/early/2022/07/21/bjsports-2022-105759)
+- Coyle, E.F. et al. (1984). מחקר ותיק על הפסקת אימוני סבולת, שבעה נבדקים, מדידה ראשונה ביום ה-12. J Appl Physiol. [pubmed.ncbi.nlm.nih.gov](https://pubmed.ncbi.nlm.nih.gov/6511559/)
