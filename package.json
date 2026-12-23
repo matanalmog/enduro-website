@@ -10,6 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "audit": "node scripts/site-audit.mjs",
     "update-races": "node scripts/update-races.mjs"
   },
   "dependencies": {
