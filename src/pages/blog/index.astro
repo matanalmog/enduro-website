@@ -112,7 +112,7 @@ const socialCards = [
 
   <section class="container section marathon-teaser-section">
     <a href="/tel-aviv-marathon/" class="marathon-teaser">
-      <img src="/images/action/tel-aviv-marathon-finish.webp" alt="מרתון תל אביב 2027" class="marathon-teaser-img" />
+      <img src="/images/action/tel-aviv-marathon-finish.webp" alt="מרתון תל אביב 2027" class="marathon-teaser-img" fetchpriority="high" />
       <div class="marathon-teaser-body">
         <span class="marathon-teaser-tag">סדרה שבועית</span>
         <h2>מרתון תל אביב 2027</h2>
@@ -137,7 +137,7 @@ const socialCards = [
       )}
       {latestPost && (
         <a href={latestPost.href} class="post-card popular-card">
-          {latestPost.post.data.ogImage && <img src={latestPost.post.data.ogImage} alt={latestPost.post.data.title} class="post-thumb" />}
+          {latestPost.post.data.ogImage && <img src={latestPost.post.data.ogImage} alt="" class="post-thumb" loading="lazy" sizes="(max-width: 700px) 100vw, 380px" />}
           <div class="post-body">
             <span class="popular-tag">המאמר האחרון</span>
             <span class="date">{formatHebrewDate(latestPost.post.data.publishDate)}</span>
@@ -154,7 +154,7 @@ const socialCards = [
     <div class="posts-grid">
       {posts.map((post) => (
         <a href={`/blog/${post.id}/`} class="post-card">
-          {post.data.ogImage && <img src={post.data.ogImage} alt={post.data.title} class="post-thumb" />}
+          {post.data.ogImage && <img src={post.data.ogImage} alt="" class="post-thumb" loading="lazy" sizes="(max-width: 700px) 100vw, 380px" />}
           <div class="post-body">
             <span class="date">{formatHebrewDate(post.data.publishDate)}</span>
             <h2>{post.data.title}</h2>
@@ -171,7 +171,7 @@ const socialCards = [
     <div class="posts-grid">
       {seriesPosts.map(({ post, href }) => (
         <a href={href} class="post-card">
-          {post.data.ogImage && <img src={post.data.ogImage} alt={post.data.title} class="post-thumb" loading="lazy" />}
+          {post.data.ogImage && <img src={post.data.ogImage} alt="" class="post-thumb" loading="lazy" sizes="(max-width: 700px) 100vw, 380px" />}
           <div class="post-body">
             <span class="date">{formatHebrewDate(post.data.publishDate)}</span>
             <h3>{post.data.title}</h3>
