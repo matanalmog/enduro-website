@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "audit": "node scripts/site-audit.mjs",
-    "update-races": "node scripts/update-races.mjs"
+    "update-races": "node scripts/update-races.mjs",
+    "codes": "node scripts/codes.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

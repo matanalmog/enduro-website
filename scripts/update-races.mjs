@@ -663,8 +663,8 @@ async function main() {
   const officialEvents = [realtimingEvents, marathonIsraelEvents, threePlusEvents, ultraEvents, iaaEvents].flat();
   await verifyWithOrganizer(israelMerged, officialEvents);
 
-  const abroadNew = abroad.filter((e) => !aimsEvents.some((o) => o.date === e.date && ABROAD_EN.some(([he, en]) => he.test(e.name) && en.test(o.name + o.region))));
-  for (const e of abroadNew) e.distanceLabel ??= '42.2 ק"מ';
+  const abroadNew = abroad.filter((e) => !aimsEvents.some((o) => Math.abs(Date.parse(o.date) - Date.parse(e.date)) <= 3 * 864e5 && ABROAD_EN.some(([he, en]) => he.test(e.name) && en.test(o.name + o.region))));
+  for (const e of abroadNew) Object.assign(e, { region: e.region || "קפריסין", distanceLabel: e.distanceLabel ?? '42.2 ק"מ' });
   const internationalAll = [...aimsEvents, ...abroadNew].sort((a, b) => a.date.localeCompare(b.date));
 
   const codeRules = JSON.parse(await fs.readFile(CODES_PATH, "utf-8")).races;

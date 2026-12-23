@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T12:06:01.438Z",
+  "generatedAt": "2026-12-23T12:06:46.796Z",
   "sources": {
     "israel": [
       "realtiming.co.il",
@@ -197,7 +197,7 @@
       ],
       "discountCode": null,
       "discountOrganizer": null,
-      "isNew": true
+      "isNew": false
     },
     {
       "name": "אתגר DMR מרוץ דימונה במדבר",
@@ -253,7 +253,7 @@
       ],
       "discountCode": null,
       "discountOrganizer": null,
-      "isNew": true
+      "isNew": false
     },
     {
       "name": "מרתון Winner ירושלים 2027",
@@ -380,7 +380,7 @@
       ],
       "discountCode": null,
       "discountOrganizer": null,
-      "isNew": true
+      "isNew": false
     },
     {
       "name": "מרוץ הרי הגעש",
@@ -408,7 +408,7 @@
       ],
       "discountCode": null,
       "discountOrganizer": null,
-      "isNew": true
+      "isNew": false
     },
     {
       "name": "מרוץ קיסריה",
@@ -669,7 +669,7 @@
       ],
       "discountCode": "ENDURO",
       "discountOrganizer": "מרתון ישראל (10%)",
-      "isNew": true
+      "isNew": false
     }
   ],
   "international": [
@@ -1401,14 +1401,14 @@
     },
     {
       "name": "מרתון פאפוס",
-      "region": "",
+      "region": "קפריסין",
       "date": "2027-02-28",
       "link": "https://www.marathonisrael.co.il/event/%d7%9e%d7%a8%d7%aa%d7%95%d7%9f-%d7%a4%d7%90%d7%a4%d7%95%d7%a1/",
       "source": "marathonisrael.co.il",
       "distanceLabel": "42.2 ק\"מ",
       "discountCode": null,
       "discountOrganizer": null,
-      "isNew": true
+      "isNew": false
     },
     {
       "name": "Saipan Marathon",
@@ -1761,17 +1761,6 @@
       "discountCode": null,
       "discountOrganizer": null,
       "isNew": false
-    },
-    {
-      "name": "מרתון לימסול",
-      "region": "",
-      "date": "2027-04-04",
-      "link": "https://www.marathonisrael.co.il/event/%d7%9e%d7%a8%d7%aa%d7%95%d7%9f-%d7%9c%d7%99%d7%9e%d7%a1%d7%95%d7%9c/",
-      "source": "marathonisrael.co.il",
-      "distanceLabel": "42.2 ק\"מ",
-      "discountCode": null,
-      "discountOrganizer": null,
-      "isNew": true
     },
     {
       "name": "NN Marathon Rotterdam",

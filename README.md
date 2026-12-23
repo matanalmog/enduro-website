@@ -53,6 +53,8 @@ https://claude.ai/code/artifact/016323b6-7a07-4978-bb84-7d75dccd2c7f
 
 ## בדיקת איכות לפני שחרור
 
+- קוד הנחה חדש, מתחלף או מבוטל (מרוץ או ציוד): עורכים רק את `src/data/discount-codes.json`, מריצים `npm run codes` ובונים. הלוח, הקודים המובילים, עמוד טבריה ו-`/discount-codes/` מתעדכנים מאותו קובץ. בעמוד מרתון תל אביב הקוד כתוב בנפרד, והסקריפט מזהיר אם הוא שונה.
+- לוח המרוצים: `npm run update-races -- --dry-run` מציג דוח בלי לשנות כלום (מרוצים חדשים, תאריכים שהשתנו, סתירות ומה לא אומת). בלי `--dry-run` הלוח מתעדכן.
 - `npm run build` ואז `npm run audit`: קישורים, עוגנים ותמונות שבורים, H1/H2, title/description, סכימות, מפת אתר והפניות. שגיאה אחת מחזירה קוד יציאה 1.
 - תצוגה מקדימה מקומית של מאמרים עתידיים וטיוטות (PowerShell): `$env:PREVIEW_DRAFTS='1'; $env:PREVIEW_UNTIL='2027-04-30'; npx astro build --outDir dist-preview; node scripts/site-audit.mjs dist-preview`. ב-Netlify המשתנים האלה לא פועלים.
 

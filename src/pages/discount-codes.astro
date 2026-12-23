@@ -1,0 +1,137 @@
+---
+// עמוד קודי הנחה: מרוצים קרובים וציוד ריצה. אין כאן תוכן לעדכון ידני:
+// הקודים מ-src/data/discount-codes.json, והמרוצים והתאריכים מהלוח (src/data/races.json).
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { israelRaces, ruleFor } from "../data/race-codes";
+import { mainBenefits, moreBenefits } from "../data/equipment-benefits";
+
+const todayIso = new Date().toISOString().slice(0, 10);
+const thisYear = Number(todayIso.slice(0, 4));
+const races = israelRaces
+  .filter((r) => r.date >= todayIso && r.discountCode)
+  .map((r) => ({ ...r, note: ruleFor(r.name, r.date)?.note ?? (r.discountOrganizer?.match(/\((.+)\)/)?.[1] || "") }));
+const gear = [...mainBenefits, ...moreBenefits];
+const hebrewDate = (iso: string) => iso.split("-").reverse().join(".");
+---
+
+<BaseLayout
+  title={`קודי הנחה למרוצים ולציוד ריצה ${thisYear}-${thisYear + 1}`}
+  description="קודי הנחה למרוצי ריצה בישראל ולציוד ריצה, במקום אחד: תאריך המרוץ, הקוד, העתקה בלחיצה וקישור להרשמה."
+  canonicalPath="/discount-codes/"
+  ogImage="/images/action/tomer-portrait-sunglasses.jpg"
+>
+  <section class="dc-hero">
+    <div class="container">
+      <h1>קודי הנחה למרוצים ולציוד ריצה</h1>
+      <p>מעתיקים את הקוד ומזינים אותו בהרשמה למרוץ או בקופה.</p>
+      <p class="dc-jump"><a href="#races">קודים למרוצים</a><a href="#gear">קודים לציוד</a></p>
+    </div>
+  </section>
+
+  <section class="container section" id="races">
+    <h2>קודי הנחה למרוצים קרובים</h2>
+    <ul class="dc-list">
+      {races.map((r) => (
+        <li class="dc-item" data-until={r.date}>
+          <div class="dc-main">
+            <h3>{r.name}</h3>
+            <p class="dc-meta">
+              <time datetime={r.date}>{hebrewDate(r.date)}</time>
+              {r.distanceLabel && !r.distanceLabel.includes("יפורסמו") && <span>{r.distanceLabel}</span>}
+            </p>
+            {r.note && <p class="dc-note">{r.note}</p>}
+          </div>
+          <div class="dc-actions">
+            <button type="button" class="dc-copy" data-code={r.discountCode} data-item={r.name}>
+              <code dir="ltr">{r.discountCode}</code>{" "}<span class="dc-copy-label">העתקה</span><span class="sr-only">, {r.name}</span>
+            </button>
+            {r.link && <a href={r.link} target="_blank" rel="noopener noreferrer" data-race={r.name} aria-label={`להרשמה: ${r.name}`}>להרשמה</a>}
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="dc-more"><a href="/races/">ללוח המרוצים המלא</a></p>
+  </section>
+
+  <section class="container section" id="gear">
+    <h2>קודי הנחה לציוד ריצה</h2>
+    <ul class="dc-list">
+      {gear.map((g) => (
+        <li class="dc-item">
+          <div class="dc-main">
+            <h3>{g.hebrew ? `${g.hebrew} · ${g.brand}` : g.brand}</h3>
+            <p class="dc-meta"><span>{g.discount}</span>{g.note && <span>{g.note}</span>}</p>
+            {g.details && <ul class="dc-details">{g.details.map((d) => <li>{d}</li>)}</ul>}
+          </div>
+          <div class="dc-actions">
+            <button type="button" class="dc-copy" data-code={g.code} data-item={g.brand}>
+              <code dir="ltr">{g.code}</code>{" "}<span class="dc-copy-label">העתקה</span><span class="sr-only">, {g.hebrew ?? g.brand}</span>
+            </button>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="container section dc-help">
+    <h2>הקוד לא עבד?</h2>
+    <p>מארגנים מחליפים לפעמים קוד באמצע ההרשמה. כתבו לנו לאיזה מרוץ או חנות, ונבדוק.</p>
+    <a href="https://wa.me/972526982993" class="btn btn-primary" target="_blank" rel="noopener noreferrer" data-cta-location="discount-codes">שלחו וואטסאפ</a>
+  </section>
+  <p class="sr-only" role="status" data-copy-status></p>
+</BaseLayout>
+
+<script>
+  // מרוץ שהתאריך שלו עבר (שעון ישראל) יורד גם לפני הבנייה הבאה של האתר
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem" }).format(new Date());
+  document.querySelectorAll<HTMLElement>("[data-until]").forEach((el) => {
+    el.hidden = (el.dataset.until ?? "") < today;
+  });
+
+  const status = document.querySelector("[data-copy-status]");
+  document.querySelectorAll<HTMLButtonElement>(".dc-copy").forEach((button) => {
+    const label = button.querySelector<HTMLElement>(".dc-copy-label")!;
+    button.addEventListener("click", async () => {
+      const code = button.dataset.code ?? "";
+      let done = true;
+      try {
+        await navigator.clipboard.writeText(code);
+      } catch {
+        // הדפדפן חוסם העתקה: מסמנים את הקוד, והגולש מעתיק בעצמו
+        done = false;
+        getSelection()?.selectAllChildren(button.querySelector("code")!);
+      }
+      label.textContent = done ? "הועתק" : "הקוד מסומן";
+      if (status) status.textContent = done ? `הקוד ${code} הועתק` : `הקוד ${code} מסומן להעתקה`;
+      setTimeout(() => (label.textContent = "העתקה"), 2000);
+      const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+      if (typeof gtag === "function") gtag("event", "discount_code_copy", { item_name: button.dataset.item ?? "", page_path: location.pathname });
+    });
+  });
+</script>
+
+<style>
+  .dc-hero { background: var(--color-navy-950); color: var(--color-white); padding-block: var(--space-5) var(--space-4); }
+  .dc-hero h1 { color: inherit; }
+  .dc-jump { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; }
+  .dc-jump a { color: var(--color-white); font-weight: 700; padding-block: 0.4rem; }
+  #races, #gear { padding-top: var(--space-4); scroll-margin-top: 5rem; }
+  .dc-copy { position: relative; }
+  .dc-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-gray-100); }
+  .dc-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); padding-block: var(--space-2); border-bottom: 1px solid var(--color-gray-100); }
+  .dc-item[hidden] { display: none; }
+  .dc-main { flex: 1 1 16rem; min-width: 0; }
+  .dc-main h3 { margin: 0 0 0.2rem; font-size: 1.1rem; }
+  .dc-meta { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0; color: var(--color-text-muted); }
+  .dc-note { margin: 0.2rem 0 0; font-size: 0.92rem; }
+  .dc-details { margin: 0.5rem 0 0; padding-inline-start: 1.2rem; font-size: 0.92rem; }
+  .dc-actions { display: flex; align-items: center; gap: var(--space-2); }
+  .dc-actions a { padding-block: 0.6rem; font-weight: 700; color: var(--color-brand-hover); }
+  .dc-copy { display: inline-flex; align-items: center; gap: 0.7rem; min-height: 44px; padding: 0.4rem 0.9rem; border: 1px dashed var(--color-navy-700); border-radius: var(--radius-sm); background: var(--color-white); color: var(--color-text); font: inherit; cursor: pointer; }
+  .dc-copy:hover { background: var(--color-gray-50); }
+  .dc-copy code { font-weight: 800; font-size: 1.05rem; user-select: all; }
+  .dc-copy-label { font-size: 0.85rem; min-width: 4.2rem; color: var(--color-brand-hover); font-weight: 700; }
+  .dc-more { margin-top: var(--space-2); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (max-width: 480px) { .dc-actions { width: 100%; justify-content: space-between; } }
+</style>
