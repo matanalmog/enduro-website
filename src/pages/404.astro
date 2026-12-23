@@ -1,0 +1,39 @@
+---
+// עמוד 404. Netlify מגיש את /404.html לכל כתובת שלא קיימת.
+import BaseLayout from "../layouts/BaseLayout.astro";
+const links = [
+  { href: "/races/", label: "לוח מרוצים וקודי הנחה" },
+  { href: "/blog/", label: "כל המאמרים" },
+  { href: "/training-plans/", label: "תוכניות אימון אונליין" },
+  { href: "/groups/", label: "קבוצות ריצה" },
+  { href: "/personal-coaching/", label: "מאמן כושר אישי" },
+];
+---
+
+<BaseLayout title="העמוד לא נמצא" description="העמוד שחיפשתם לא קיים או שהכתובת שלו השתנתה." noindex hideMobileBar={false}>
+  <section class="container not-found">
+    <h1>העמוד לא נמצא</h1>
+    <p>הכתובת השתנתה או שיש בה טעות. אולי חיפשתם את אחד מאלה:</p>
+    <ul>
+      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
+    <a href="/" class="btn btn-primary">לעמוד הבית</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: var(--space-6);
+    max-width: 640px;
+  }
+
+  .not-found ul {
+    padding-inline-start: 1.2em;
+    margin-bottom: var(--space-3);
+  }
+
+  .not-found li a {
+    display: inline-block;
+    padding-block: 0.35rem;
+  }
+</style>

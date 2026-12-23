@@ -2,6 +2,7 @@
 // עמוד הבלוג — רשימת מאמרים (סעיף 2 באפיון: "התוכן מיושן, דרושה אסטרטגיית תוכן מחודשת").
 // רק 3 מתוך 5 הפוסטים המקוריים שסומנו "שמר" עברו לכאן: השאר היו טיוטות ריקות/לורם איפסום
 // שלא פורסמו מעולם בפועל (ראו scripts/update-races.mjs לרעיון דומה של "לא לפרסם תוכן לא אמין").
+import { isPublished } from "../../data/published";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SocialIcon from "../../components/SocialIcon.astro";
 import YouTubeEmbed from "../../components/YouTubeEmbed.astro";
@@ -17,14 +18,14 @@ const youtubeGroups = categoryOrder
   }))
   .filter((group) => group.videos.length > 0);
 
-const posts = (await getCollection("blog", ({ data }) => !data.draft && data.publishDate <= new Date())).sort(
+const posts = (await getCollection("blog", isPublished)).sort(
   (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
 );
 
 // "הפופולרי ביותר": הסרטון שתומר בחר (19 תרגילים לכף הרגל) והמאמר האחרון שפורסם.
 const featuredVideo = youtubeVideos.find((v) => v.videoId === "_nAgyjPzGdg");
 // המאמר האחרון: הכי חדש מבין הבלוג הכללי וסדרת מרתון תל אביב.
-const marathonPosts = (await getCollection("telAvivMarathon", ({ data }) => !data.draft && data.publishDate <= new Date())).map((post) => ({
+const marathonPosts = (await getCollection("telAvivMarathon", isPublished)).map((post) => ({
   post,
   href: `/tel-aviv-marathon/${post.id}/`,
 }));

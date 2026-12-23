@@ -1,6 +1,7 @@
 ---
 // תבנית כתבה בודדת בסדרת מרתון תל אביב. מבנה-אח של src/pages/blog/[slug].astro,
 // עם תוספת ניווט קודם/הבא בסדרה (לפי weekNumber) ו-BreadcrumbList בסכימה.
+import { isPublished } from "../../data/published";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ArticleCta from "../../components/ArticleCta.astro";
 import RelatedArticles from "../../components/RelatedArticles.astro";
@@ -9,7 +10,7 @@ import { articleSchema } from "../../data/structured-data";
 import { getCollection, render, type CollectionEntry } from "astro:content";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("telAvivMarathon", ({ data }) => !data.draft && data.publishDate <= new Date());
+  const posts = await getCollection("telAvivMarathon", isPublished);
   const sorted = [...posts].sort((a, b) => a.data.weekNumber - b.data.weekNumber);
   return sorted.map((post, index) => ({
     params: { slug: post.id },

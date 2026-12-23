@@ -5,13 +5,14 @@
 // בכוונה עד שתוקפו יאושר (ראו races.astro לקוד 503842 הקיים, לא מיובא לכאן).
 // הועבר לתיקייה (index.astro) כדי לאפשר תת-נתיבים: /tel-aviv-marathon/<slug>/ הם מאמרי
 // סדרת הבלוג הייעודית למרתון (קולקציית תוכן נפרדת מהבלוג הכללי, ראו [slug].astro לידה).
+import { isPublished } from "../../data/published";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import FaqItem from "../../components/FaqItem.astro";
 import { getCollection } from "astro:content";
 
 const ctaHref = "/?src=tlv-marathon#lead-form";
 
-const seriesPosts = (await getCollection("telAvivMarathon", ({ data }) => !data.draft && data.publishDate <= new Date())).sort(
+const seriesPosts = (await getCollection("telAvivMarathon", isPublished)).sort(
   (a, b) => a.data.weekNumber - b.data.weekNumber
 );
 

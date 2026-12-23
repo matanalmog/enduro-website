@@ -12,7 +12,7 @@ const { blocks } = Astro.props;
 <div class="blocks">
   {
     blocks.map((b) => {
-      if (b.kind === "h") return <h4>{b.text}</h4>;
+      if (b.kind === "h") return <h3>{b.text}</h3>;
       if (b.kind === "p") return <p>{b.text}</p>;
       if (b.kind === "lead")
         return (
@@ -56,7 +56,7 @@ const { blocks } = Astro.props;
     flex-direction: column;
     gap: 0.6rem;
   }
-  h4 {
+  h3 {
     margin: 0.6rem 0 0;
     font-size: 1.02rem;
   }

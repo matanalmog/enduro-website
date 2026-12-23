@@ -4,15 +4,14 @@
 // כל הקישורים נושאים ?src=ig_bio למדידה. הדף לא מיועד לחיפוש (noindex, ולא במפת האתר).
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
+import { isPublished } from "../data/published";
 
-const isLive = ({ data }: { data: { draft: boolean; publishDate: Date } }) =>
-  !data.draft && data.publishDate <= new Date();
 
-const blogPosts = (await getCollection("blog", isLive)).map((post) => ({
+const blogPosts = (await getCollection("blog", isPublished)).map((post) => ({
   data: post.data,
   href: `/blog/${post.id}/`,
 }));
-const marathonPosts = (await getCollection("telAvivMarathon", isLive)).map((post) => ({
+const marathonPosts = (await getCollection("telAvivMarathon", isPublished)).map((post) => ({
   data: post.data,
   href: `/tel-aviv-marathon/${post.id}/`,
 }));
@@ -24,8 +23,6 @@ const src = "src=ig_bio";
 const withSrc = (href: string) => `${href}${href.includes("?") ? "&" : "?"}${src}`;
 
 const links = [
-  // זמני: מדריך מרוץ הלילה עד אחרי המרוץ (28.10.2026). להסיר בשחרור של 31.10.
-  { href: "/races/tlv-night-run/", label: "מדריך מרוץ הלילה תל אביב", note: "מה אוכלים, מה לובשים ומתי מגיעים" },
   { href: "/races/", label: "לוח המרוצים", note: "כל המרוצים הקרובים בארץ" },
   { href: "/training-plans/", label: "תוכניות אימון אונליין", note: "ליווי אישי, ממתחילים ועד אולטרה" },
   { href: "/tel-aviv-marathon/", label: "הכנה למרתון תל אביב", note: "הסדרה המלאה, שבוע אחרי שבוע" },
