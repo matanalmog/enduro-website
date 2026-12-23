@@ -4,7 +4,7 @@ description: "אימון מנטלי למרתון בלי שום קילומטר נ
 focusKeyword: "הכנה מנטלית למרתון"
 keywords: ["הכנה מנטלית למרתון", "דיבור עצמי בריצה", "תוכנית אם ואז ריצה", "מרתון תל אביב 2027", "חוסן מנטלי למרתון"]
 ogImage: "/images/gallery/podium-02.jpg"
-publishDate: 2027-01-28
+publishDate: 2027-01-27
 weekNumber: 24
 draft: true
 ---

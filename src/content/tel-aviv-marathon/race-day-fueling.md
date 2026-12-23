@@ -4,7 +4,7 @@ description: "איך בונים תוכנית תדלוק למרתון שכבר נ
 focusKeyword: "תדלוק ביום המרתון"
 keywords: ["כמה ג'לים למרתון", "מה אוכלים בבוקר מרתון", "תדלוק ביום מרתון", "תזונה למרתון תל אביב", "שתייה במרתון"]
 ogImage: "/images/gallery/races-06.jpg"
-publishDate: 2027-01-07
+publishDate: 2027-01-06
 weekNumber: 21
 draft: true
 ---

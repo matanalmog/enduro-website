@@ -4,7 +4,7 @@ description: "איך בונים את היום וחצי עד יומיים לפנ�
 focusKeyword: "העמסת פחמימות למרתון"
 keywords: ["העמסת פחמימות למרתון", "מה לאכול יומיים לפני מרתון", "תזונה לפני מרתון", "גליקוגן לפני מרוץ", "מרתון תל אביב 2027"]
 ogImage: "/images/gallery/group-23.jpg"
-publishDate: 2027-02-11
+publishDate: 2027-02-10
 weekNumber: 27
 draft: true
 ---

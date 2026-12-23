@@ -4,7 +4,7 @@ description: "איך להתקדם מהליכה לריצה קלה ולבחון א
 focusKeyword: "מתי לחזור לרוץ אחרי מרתון"
 keywords: ["מתי לחזור לרוץ אחרי מרתון", "התאוששות אחרי מרתון", "חזרה לריצה", "מרתון תל אביב 2027", "כאבי שרירים אחרי מרתון"]
 ogImage: "/images/gallery/group-02.jpg"
-publishDate: 2027-03-04
+publishDate: 2027-03-03
 weekNumber: 30
 draft: true
 ---
