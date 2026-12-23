@@ -28,6 +28,8 @@
   --color-text-muted: var(--color-gray-600);
   --color-brand: var(--color-orange-500);
   --color-brand-hover: var(--color-orange-600);
+  /* המותג כטקסט קטן על רקע כהה (כחול לילה): ניגודיות 4.5:1 ומעלה */
+  --color-brand-on-dark: #e0744f;
   --color-header-bg: var(--color-navy-950);
   --color-header-text: var(--color-white);
   --color-footer-bg: var(--color-navy-950);

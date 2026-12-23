@@ -81,7 +81,7 @@ export default function responsiveImages() {
         });
 
         await Promise.all(pages.map(async ({ file, html }) => {
-          const next = html.replace(imgRe, (tag, a, b) => {
+          let next = html.replace(imgRe, (tag, a, b) => {
             const i = info.get(a ?? b);
             if (!i) return tag;
             const authoredWidth = Number(getAttr(tag, "width"));
@@ -97,6 +97,10 @@ export default function responsiveImages() {
             if (!getAttr(tag, "decoding")) add += ' decoding="async"';
             return tag.replace(/\s*\/?>$/, `${add}>`);
           });
+          // נגישות: טבלה נגללת חייבת להיות נגישה למקלדת, ותיבות סימון של רשימות במאמר הן קישוט בלבד
+          next = next
+            .replace(/<div class="((?:\w+-)?table-wrap)"/g, '<div class="$1" tabindex="0" role="region" aria-label="טבלה, אפשר לגלול לצדדים"')
+            .replace(/<input type="checkbox" disabled(?:="")?>/g, '<input type="checkbox" disabled aria-hidden="true">');
           if (next !== html) await fs.writeFile(file, next);
         }));
         logger.info(`${info.size} images, ${made} new variants (the rest from cache)`);

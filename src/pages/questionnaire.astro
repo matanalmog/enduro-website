@@ -894,6 +894,7 @@ const days = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", 
     const lane = document.createElement("span");
     lane.tabIndex = 0;
     lane.setAttribute("role", "button");
+    lane.setAttribute("aria-label", `שלב ${i + 1}`);
     lane.addEventListener("click", () => {
       if (i + 1 < current) {
         current = i + 1;

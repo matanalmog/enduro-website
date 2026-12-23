@@ -120,6 +120,8 @@ const schema = [
   .prose {
     margin-top: var(--space-3);
     line-height: 1.75;
+    /* כתובות מקור ארוכות (DOI) לא מרחיבות את העמוד בנייד */
+    overflow-wrap: anywhere;
   }
 
   .prose :global(h2) {
@@ -154,6 +156,7 @@ const schema = [
 
   .prose :global(th),
   .prose :global(td) {
+    overflow-wrap: normal;
     border: 1px solid var(--color-gray-100);
     padding: 0.6rem 0.75rem;
     text-align: start;
