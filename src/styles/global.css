@@ -3,7 +3,7 @@
    Palette drawn from real running references: track surface, dawn sky, race-bib gold,
    trail green — not a generic "AI cream + burnt orange" or "black + neon" default.
    Typography: Heebo (Hebrew headings/body) + Big Shoulders (numbers, splits, distances only).
-   Both loaded via Google Fonts <link> in BaseLayout. */
+   Both self-hosted, see fonts.css. */
 
 :root {
   /* Brand palette */
