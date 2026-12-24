@@ -1,0 +1,43 @@
+The files in this folder are a derived database.
+
+Roads, paths, places and reserves: (c) OpenStreetMap contributors, extracted by Geofabrik (download.geofabrik.de).
+This database is made available under the Open Database License: https://opendatacommons.org/licenses/odbl/1-0/
+Any rights in individual contents are licensed under the Database Contents License: https://opendatacommons.org/licenses/dbcl/1-0/
+
+Not part of the OpenStreetMap database and not covered by the licences above: the stretches listed under "nomap" in
+il/routes/<slug>.json and /trail-running/warned/<slug>.json. The map has no path there, and the line there is that of the published route.
+
+Elevation: produced using Copernicus WorldDEM-30 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018
+provided under COPERNICUS by the European Union and ESA; all rights reserved.
+The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability
+for any use of the Copernicus WorldDEM-30.
+
+Changes made to the OpenStreetMap data
+  Kept: roads, tracks and paths suitable for running, marked hiking routes, named places, reserve names.
+  Removed: private or closed ways, mapped military areas (with a margin of about 100 m), active quarries
+  and landfills, closed areas, the West Bank and Gaza, and a strip of about 1 km along the state borders.
+  Exception: the routes in /trail-running/warned/ may cross mapped military training areas and the West Bank.
+  "fire" lists those stretches [from m, to m]. Entry needs coordination with the army.
+  Lines were simplified, joined at junctions, and given an elevation sample about every 40 m.
+
+Download, free of charge: every file is served as is, next to this one
+  il/index.json      list of tile names, build date, area outline
+  il/<name>.bin      one tile for each name in "tiles"
+  il/places.json     [name, type, lon, lat, rank, other names]
+  il/starts.json     [name, lon, lat, % trail, % marked]
+  il/training.json   outlines of mapped military training areas: rings of [lon, lat, lon, lat, ...]
+  il/water.json      mapped water points: see the field order at the top of src/lib/trail/water.ts
+  il/routes.json     simplified outline of every library route: {slug: [lon, lat, lon, lat, ...]}
+  il/routes/<slug>.json   one library route: line, distances, elevation profile, crossings (src/lib/trail/pack.ts)
+  /trail-running/warned/lines.json, /trail-running/warned/<slug>.json   the same two formats, for the routes with a warning
+
+Tile format (ETR2): a 0.1 degree square, name = x_y of the south-west corner in units of 0.1 degree. Integers are varint,
+signed ones zigzag; coordinates in 1e-5 degree.
+  1. "ETR2", node count, edge count, reserve count, reserve names (length + UTF-8)
+  2. nodes: dx, dy, d(elevation in m) from the previous node (the first is relative to the corner)
+  3. edges: start node (delta from previous edge), end node (delta from start), flags byte (bits 0-2 kind: path, track, paved,
+     street, road, main road, steps; bits 3-5 trail marking: none, red, blue, green, black, orange, other; 64 = has reserve;
+     128 = bridge or tunnel), [reserve number], length in m, inner point count, inner points (dx, dy),
+     inner elevation deltas: max(1, round(length / 40)) - 1 values, none for bridges and tunnels
+
+Not for safety-critical use. The data can be incomplete or out of date.

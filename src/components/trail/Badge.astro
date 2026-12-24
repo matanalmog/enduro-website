@@ -1,0 +1,7 @@
+---
+// כמה אפשר לסמוך על המסלול. סוגים שלא מתערבבים, ראו SOURCE.
+import { SOURCE, type Source } from "../../lib/trail/library";
+interface Props { source: Source; label?: string }
+const { source, label = SOURCE[source].label } = Astro.props;
+---
+<span class={`tr-badge is-${source}`}>{label}</span>

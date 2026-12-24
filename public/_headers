@@ -5,12 +5,13 @@
 # script.googleusercontent.com חייב להישאר ב-connect-src: כתובת ה-Apps Script
 # (script.google.com/.../exec) מבצעת redirect פנימי לשם בפועל - הוסר בטעות פעם אחת וגרם
 # לכשל שקט בשליחת השאלון (fetch נחסם), אותר ותוקן ע"י בדיקת רגרסיה בדפדפן.
+# geolocation=(self) ו-tiles.openfreemap.org ב-connect-src: דפי השטח ב-/trail-running/ (כפתור "המיקום שלי" ורקע המפה).
 /*
   X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: geolocation=(), camera=(), microphone=(), payment=(), usb=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'
+  Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com; font-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://tiles.openfreemap.org https://script.google.com https://script.googleusercontent.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'
 
 # קבצים עם טביעת תוכן בשם: אפשר לשמור בדפדפן לשנה, גרסה חדשה מקבלת שם חדש.
 /_astro/*

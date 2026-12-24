@@ -1,0 +1,28 @@
+---
+// פרופיל הגובה עם הסמן, והטבלה של קילומטר אחרי קילומטר.
+import { he, kmRows, profileSvg, steepText } from "../../lib/trail/notes";
+import type { Shown } from "../../lib/trail/pack";
+interface Props { r?: Shown; h?: "h2" | "h4" }
+const { r, h: H = "h4" } = Astro.props;
+---
+<H>פרופיל הגובה</H>
+<div class="tr-profile" dir="ltr">
+  <svg id="tr-svg" viewBox="0 0 640 180" preserveAspectRatio="none" role="img" aria-labelledby="tr-svg-title" set:html={r ? profileSvg(r) : '<title id="tr-svg-title">פרופיל גובה</title>'} />
+  <span dir="rtl" class="tr-y tr-y-max num" id="tr-y-max">{r && `${he(r.maxEle)} מ׳`}</span>
+  <span dir="rtl" class="tr-y tr-y-min num" id="tr-y-min">{r && `${he(r.minEle)} מ׳`}</span>
+</div>
+<div class="tr-scrub">
+  <input type="range" id="tr-at" min="0" max="1000" value="0" dir="ltr" autocomplete="off" aria-label="מיקום לאורך המסלול" />
+  <p id="tr-at-out" class="tr-hint">הזיזו את הסמן כדי לראות את הנקודה על המפה.</p>
+</div>
+<p class="tr-hint" id="tr-steep">{r && steepText(r.steep)}</p>
+<slot />
+<details class="tr-words">
+  <summary>המסלול קילומטר אחרי קילומטר</summary>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">ק"מ</th><th scope="col">כיוון</th><th scope="col">עלייה</th><th scope="col">ירידה</th><th scope="col">גובה בסוף</th></tr></thead>
+      <tbody id="tr-words-body">{r && kmRows(r).map((row) => <tr>{row.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+    </table>
+  </div>
+</details>

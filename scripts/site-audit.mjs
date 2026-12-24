@@ -90,12 +90,13 @@ for (const [url, h] of html) {
   const og = head.match(/<meta property="og:image" content="([^"]*)"/)?.[1];
   if (og && !resolve(new URL(og).pathname)) err(url, `og:image שבורה: ${og}`);
 
-  const heads = [...body.matchAll(/<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/g)].map((m) => [+m[1], m[2].replace(/<[^>]+>/g, "").trim()]);
+  const heads = [...body.matchAll(/<h([1-6])([^>]*)>([\s\S]*?)<\/h\1>/g)].map((m) => [+m[1], m[3].replace(/<[^>]+>/g, "").trim(), /\sid=/.test(m[2])]);
   const h1 = heads.filter(([l]) => l === 1);
   if (h1.length !== 1) err(url, `${h1.length} כותרות H1`);
   let prev = 0;
-  for (const [l, t] of heads) {
-    if (!t) err(url, `כותרת H${l} ריקה`);
+  for (const [l, t, id] of heads) {
+    // כותרת ריקה עם id מתמלאת בסקריפט (המחולל), לכן רק אזהרה
+    if (!t) (id ? warn : err)(url, `כותרת H${l} ריקה`);
     if (prev && l > prev + 1) warn(url, `דילוג H${prev}->H${l}: ${t.slice(0, 40)}`);
     prev = l;
   }

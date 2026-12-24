@@ -1,0 +1,129 @@
+---
+// העלאת מסלול על ידי רצים: /trail-running/share/. הדף קיים רק כשהמתג UPLOADS פתוח (src/data/trail-library.ts).
+// הקובץ מנוקה בדפדפן (src/lib/trail/upload.ts), ולטפסים של Netlify נשלח רק מה שיש לו name בטופס. לכן אין name לשדה הקובץ.
+// שום דבר לא מתפרסם לבד: README של scripts/trail-map מסביר איך בודקים הגשה.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import OwnRisk from "../../components/trail/OwnRisk.astro";
+import { UPLOADS } from "../../data/trail-library";
+import regionIndex from "../../../public/trail-data/il/index.json";
+import "../../styles/trail.css";
+
+export function getStaticPaths() {
+  return UPLOADS ? [{ params: { share: "share" } }] : [];
+}
+---
+
+<BaseLayout
+  title="שליחת מסלול ריצת שטח"
+  description="רצתם מסלול שטח ששווה להכיר? שלחו לנו אותו. נבדוק, ואם תומר יאשר, הוא ייכנס לספריית המסלולים."
+  canonicalPath="/trail-running/share/"
+  ogImage="/images/og/og-trail-solo.jpg"
+>
+  <div class="tr-page">
+  <section class="tr-hero">
+    <div class="container">
+      <h1>שתפו מסלול שטח שרצתם</h1>
+      <OwnRisk />
+      <p class="lead">
+        בוחרים קובץ GPX, רואים על המפה מה יישלח, מוסיפים שם ושולחים. אנחנו בודקים כל מסלול,
+        ורק מה שתומר מאשר נכנס ל<a href="/trail-running/">ספריית המסלולים</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="container section" aria-label="שליחת מסלול">
+    <form class="tr-form tr-share" id="ts-form" name="trail-route" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-bounds={JSON.stringify(regionIndex.bounds)}>
+      <input type="hidden" name="form-name" value="trail-route" />
+      <input type="hidden" name="route_line" value="" />
+      <input type="hidden" name="route_km" value="" />
+      <input type="hidden" name="ends_hidden" value="" />
+      <p class="tr-trap"><label>השאירו את השדה הזה ריק: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+      <noscript><p class="tr-error">הדף עובד רק עם JavaScript. הפעילו אותו בדפדפן ונסו שוב.</p></noscript>
+
+      <div class="tr-field">
+        <label for="ts-file">קובץ המסלול (GPX)</label>
+        <input type="file" id="ts-file" aria-describedby="ts-file-hint ts-file-err" />
+        <p class="tr-hint" id="ts-file-hint">
+          מסלול בישראל, באורך 7 עד 100 ק"מ. אפשר להוריד GPX מהאתר של גרמין קונקט או של סטרבה, בדף של האימון.
+          הקובץ נשאר אצלכם במכשיר. נשלח רק הקו על המפה, בלי זמנים, דופק ושם האימון.
+        </p>
+        <p class="tr-error" id="ts-file-err" role="alert" hidden></p>
+      </div>
+
+      <div id="ts-after" class="tr-share-after" hidden>
+        <div class="tr-field">
+          <label for="ts-hide">כמה להסתיר בהתחלה ובסוף</label>
+          <select id="ts-hide" aria-describedby="ts-hide-hint">
+            <option value="300" selected>לפחות 300 מטר</option>
+            <option value="500">לפחות 500 מטר</option>
+            <option value="1000">לפחות קילומטר</option>
+            <option value="0">לא להסתיר, זה לא ליד הבית</option>
+          </select>
+          <p class="tr-hint" id="ts-hide-hint">ככה יש פחות סיכוי שיבינו מהמסלול איפה אתם גרים. מה שמוסתר לא נשלח, גם אם עברתם שם שוב באמצע הריצה.</p>
+          <p class="tr-error" id="ts-hide-err" role="alert" hidden></p>
+        </div>
+
+        <div class="tr-field">
+          <p class="tr-count" id="ts-count" role="status"></p>
+          <div class="tr-map" id="ts-map"></div>
+          <p class="tr-hint" id="ts-map-note"></p>
+          <div class="tr-start-btns">
+            <button type="button" class="tr-btn" id="ts-more" aria-pressed="false">הסתרת עוד מקום</button>
+            <button type="button" class="tr-btn" id="ts-undo" hidden>ביטול ההסתרה האחרונה</button>
+          </div>
+        </div>
+
+        <div class="tr-field">
+          <label for="ts-name">שם המסלול</label>
+          <input type="text" id="ts-name" name="route_name" maxlength="80" required aria-describedby="ts-name-err" />
+          <p class="tr-error" id="ts-name-err" role="alert" hidden>תנו למסלול שם, למשל לפי הנחל או היער.</p>
+        </div>
+        <div class="tr-field">
+          <label for="ts-about">מה כדאי לדעת על המסלול? (לא חובה)</label>
+          <textarea id="ts-about" name="route_about" rows="4" maxlength="1000" placeholder="איפה חונים, מה מצב השביל, איפה קל לפספס פנייה"></textarea>
+        </div>
+        <div class="tr-field">
+          <label for="ts-water">איפה יש מים בדרך? (לא חובה)</label>
+          <textarea id="ts-water" name="route_water" rows="2" maxlength="500"></textarea>
+        </div>
+        <div class="tr-field">
+          <label for="ts-credit">השם שלכם, אם תרצו שיופיע ליד המסלול (לא חובה)</label>
+          <input type="text" id="ts-credit" name="credit" maxlength="60" autocomplete="off" aria-describedby="ts-credit-hint" />
+          <p class="tr-hint" id="ts-credit-hint">אם תשאירו ריק, לא נכתוב מי שלח.</p>
+        </div>
+        <div class="tr-field">
+          <label for="ts-contact">טלפון או מייל, אם תהיה לנו שאלה (לא חובה)</label>
+          <input type="text" id="ts-contact" name="contact" maxlength="100" aria-describedby="ts-contact-hint" />
+          <p class="tr-hint" id="ts-contact-hint">לא יופיע באתר.</p>
+        </div>
+
+        <label class="tr-check"><input type="checkbox" name="ran_and_publish" value="yes" id="ts-ok" required /> <span>רצתי את המסלול הזה, ואפשר לפרסם אותו באתר.</span></label>
+        <label class="tr-check"><input type="checkbox" name="privacy_consent" value="yes" id="ts-privacy" required /> <span>קראתי ואני מאשר/ת את <a href="/about-me/#privacy">תקנון ומדיניות הפרטיות</a>.</span></label>
+
+        <div class="tr-share-note">
+          <h2>מה נשמר ולמה</h2>
+          <p>
+            אנחנו שומרים את הקו שעל המפה, את האורך שלו ואת מה שכתבתם, כדי לבדוק את המסלול ולפרסם אותו אם תומר יאשר.
+            המידע נשמר בשירות הטפסים של האתר (Netlify), שרושם גם את כתובת ה-IP ואת סוג הדפדפן.
+            רקע המפה מגיע מ-OpenFreeMap, והשרתים שלהם רואים איזה אזור מוצג.
+            רוצים שנמחק את המידע? <a href="mailto:tomeral@gmail.com">כתבו לנו</a>.
+          </p>
+        </div>
+
+        <p class="tr-error" id="ts-err" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary tr-go" id="ts-go" disabled>שליחה לבדיקה</button>
+      </div>
+    </form>
+
+    <div class="tr-share-done" id="ts-done" tabindex="-1" hidden>
+      <h2>המסלול אצלנו, תודה!</h2>
+      <p>נבדוק אותו, ואם תומר יאשר, הוא ייכנס לספרייה.</p>
+      <p><a href="/trail-running/">לספריית המסלולים</a></p>
+    </div>
+  </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import "../../lib/trail/share.ts";
+</script>

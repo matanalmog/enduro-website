@@ -1,0 +1,198 @@
+---
+// דף של מסלול אחד בספרייה. כל הטקסט והמספרים נכתבים בזמן הבנייה, ובדפדפן נטענים רק המפה, הסמן והורדת הקובץ (route.ts).
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import OwnRisk from "../../../components/trail/OwnRisk.astro";
+import Badge from "../../../components/trail/Badge.astro";
+import Credit from "../../../components/trail/Credit.astro";
+import Profile from "../../../components/trail/Profile.astro";
+import Water from "../../../components/trail/Water.astro";
+import Zone from "../../../components/trail/Zone.astro";
+import Warned from "../../../components/trail/Warned.astro";
+import { routes, warnedFiles } from "../../../data/trail-library";
+import { LEVEL_TEXT, SOURCE, type Entry } from "../../../lib/trail/library";
+import { backText, bikeText, climbOf, cutText, describeRoute, labelOf, metaText, nomapText, roadText, shapeOf, warnClass, warnedLabels } from "../../../lib/trail/library-text";
+import { he, kmAt, offText, routeZone, telHref, warnings } from "../../../lib/trail/notes";
+import { unpack } from "../../../lib/trail/pack";
+import "../../../styles/trail.css";
+
+export function getStaticPaths() {
+  return routes.map((e) => ({ params: { slug: e.slug }, props: { e } }));
+}
+interface Props { e: Entry }
+const { e } = Astro.props;
+const warned = warnedFiles.get(e.slug);
+const file = warned ? `/trail-running/warned/${e.slug}.json` : `/trail-data/il/routes/${e.slug}.json`;
+const r = unpack(warned ? warned.route : JSON.parse(readFileSync(join(process.cwd(), "public", file), "utf8")));
+const tech = e.tech.reduce((s, [a, b]) => s + b - a, 0);
+const z = routeZone(r, e);
+const warn = warnings({ ...r, busy: e.busy, tech, reserves: e.reserves, near: e.near, army: !!e.fire, library: true });
+const off = offText(r);
+const cut = cutText(e);
+const none = nomapText(e);
+const find = (slug?: string) => routes.find((x) => x.slug === slug);
+const whole = routes.find((x) => x.of?.includes(e.slug));
+const [prev, next] = [find(e.prev), find(e.next)];
+// מסלולים קרובים: לפי המרחק בין נקודות ההתחלה, בלי מקטעים של אותו שביל
+const near = routes
+  .filter((x) => x !== e && (!e.osm || x.osm !== e.osm))
+  .map((x) => ({ x, d: Math.hypot((x.start[0] - e.start[0]) * 95, (x.start[1] - e.start[1]) * 110.9) }))
+  .filter(({ d }) => d < 30)
+  .sort((a, b) => a.d - b.d)
+  .slice(0, 4);
+const steep = [...e.steepRuns].sort((a, b) => Math.abs(b.pct) - Math.abs(a.pct)).slice(0, 8).sort((a, b) => a.from - b.from);
+const nav = ([lon, lat]: [number, number]) => `https://www.google.com/maps/search/?api=1&query=${lat.toFixed(5)},${lon.toFixed(5)}`;
+const spots = e.pois.length > 14 ? e.pois.filter((_, i) => i % Math.ceil(e.pois.length / 14) === 0) : e.pois;
+const url = `/trail-running/routes/${e.slug}/`;
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "דף הבית", item: "https://www.sport4you.co.il/" },
+      { "@type": "ListItem", position: 2, name: "ריצות שטח", item: "https://www.sport4you.co.il/trail-running/" },
+      { "@type": "ListItem", position: 3, name: e.title, item: `https://www.sport4you.co.il${url}` },
+    ],
+  },
+];
+---
+
+<BaseLayout title={`${e.title}, ${he(e.km)} ק"מ`} description={metaText(e)} canonicalPath={url} ogImage="/images/og/og-trail-solo.jpg" schema={schema}>
+  <div class="tr-page">
+    <section class="tr-hero">
+      <div class="container">
+        <p class="tr-crumb"><a href="/trail-running/">מסלולי ריצת שטח</a> / {e.stage && <><a href="/trail-running/israel-trail/">שביל ישראל</a> / </>}{e.regions.join(", ")}</p>
+        <h1>{e.title}</h1>
+        <OwnRisk />
+        <p class="tr-tags"><Badge source={e.source} label={labelOf(e)} />{warned && warnedLabels(e).map((t) => <span class={`tr-badge ${warnClass(t)}`}>{t}</span>)}<span>{shapeOf(e)}</span><span>טיפוס {climbOf(e)}</span><span>רמה: {e.level}</span></p>
+      </div>
+    </section>
+
+    <article class="container section tr-route tr-result" id="tr-route" data-file={file} data-slug={e.slug} data-title={e.title} data-warn={warnedLabels(e).join(" | ")}>
+      {warned && <Warned e={e} zone={z} />}
+      {bikeText(e) && <p class="tr-bike" role="note"><strong>אתם חולקים את הדרך עם רוכבי אופניים.</strong> {bikeText(e)}</p>}
+      <dl class="tr-figs">
+        <div><dt>מרחק</dt><dd><span class="num">{he(e.km, 1)}</span> ק"מ</dd></div>
+        <div><dt>עלייה</dt><dd><span class="num">{he(e.up)}</span> מ׳</dd></div>
+        <div><dt>ירידה</dt><dd><span class="num">{he(e.down)}</span> מ׳</dd></div>
+        <div><dt>גובה מרבי</dt><dd><span class="num">{he(e.max)}</span> מ׳</dd></div>
+      </dl>
+
+      {e.source === "site" && <p class="tr-hint">המספרים מחושבים לפי הקו של המסלול והמפה, ויכולים להיות שונים ממה שפורסם.</p>}
+
+      <div class="tr-route-cols">
+        <div>
+          <div class="tr-mapbox">
+            <div id="tr-map" class="tr-map" dir="ltr" role="region" aria-label="מפת המסלול. אותו מסלול מתואר במילים בהמשך הדף." hidden></div>
+            <div class="tr-map-empty" id="tr-map-empty"><p>טוען את המפה…</p><button type="button" class="tr-btn" id="tr-open">פתיחת המפה</button></div>
+            <p class="tr-error" id="tr-map-msg" role="status" hidden></p>
+          </div>
+          <ul class="tr-mapkey" aria-label="מקרא המפה">
+            {e.source === "bike" ? <li><i class="is-on" aria-hidden="true"></i>מסלול האופניים (כולל חיבורים קצרים)</li> : e.markedPct > 1 && <li><i class="is-on" aria-hidden="true"></i>שביל מסומן (כולל חיבורים קצרים)</li>}
+            {e.fire && <li><i class="is-fire" aria-hidden="true"></i>שטח אש לפי המפה. גם לשאר המסלול לא יוצאים בלי אישור</li>}
+            {off && <li><i class="is-off" aria-hidden="true"></i><span>{off}</span></li>}
+            {none && <li><i class="is-none" aria-hidden="true"></i>אין שביל במפה. הקו של המסלול שפורסם</li>}
+            {e.crossings.length > 0 && <li><b class="is-cross" aria-hidden="true">!</b>חציית כביש ראשי בלי מעבר חציה מסומן במפה</li>}
+            {e.water.length > 0 && <li><b class="is-water" aria-hidden="true"></b>מי שתייה לפי המפה. עיגול ריק: מעיין, או ברז שלא ברור אם המים בו לשתייה</li>}
+          </ul>
+        </div>
+
+        <div>
+          <p class="tr-trust"><strong>{labelOf(e)}.</strong> {SOURCE[e.source].text}
+            {e.source === "runner" && e.credit && <> מי שהעלה: {e.credit.name}.</>}
+          </p>
+          {describeRoute(e).map((t) => <p>{t}</p>)}
+          {e.shape === "oneway" && <p>{backText(e)}</p>}
+          <p><strong>רמה: {e.level}.</strong> {LEVEL_TEXT[e.level]} הרמה מחושבת מהמפה. אנחנו לא יודעים כמה השביל רחב וכמה אבנים או דרדרת יש בו.</p>
+          {cut.length > 0 && (
+            <div class="tr-cut">
+              <p><strong>זה רק חלק {e.source === "site" ? "מהמסלול שפורסם" : e.source === "bike" ? "ממסלול האופניים" : "מהשביל"}.</strong> השארנו קטע רציף שעבר את הסינון שלנו לפי המפה.</p>
+              <ul>{cut.map((t) => <li>{t}</li>)}</ul>
+            </div>
+          )}
+          {e.of && <p>רוצים רק את הקטעים בלי שטח צבאי ובלי כביש ראשי ארוך? {e.of.map((s, i) => { const x = find(s); return x && <>{i > 0 && ", "}<a href={`/trail-running/routes/${s}/`}>{x.title}</a></>; })}.</p>}
+          {!warned && whole && <p>רוצים את כל המסלול? <a href={`/trail-running/routes/${whole.slug}/`}>{whole.title}</a>, עם ההערות על מה שיש בדרך.</p>}
+          <h2>התחלה וסיום</h2>
+          <ul class="tr-ends">
+            <li>התחלה: ליד {e.from}. <a href={nav(e.start)} target="_blank" rel="noopener">פתיחה בגוגל מפות</a></li>
+            {e.shape === "oneway" && <li>סיום: ליד {e.to}. <a href={nav(e.end)} target="_blank" rel="noopener">פתיחה בגוגל מפות</a></li>}
+          </ul>
+          {roadText(e) && <p>{roadText(e)}</p>}
+          <p class="tr-hint">{e.shape === "loop" ? "הנקודה היא" : "הנקודות הן"} לפי המפה, ולא תמיד יש שם חניה. בדקו מראש איך מגיעים.</p>
+        </div>
+      </div>
+
+      <Water h="h2" stops={e.water} length={r.length} />
+
+      <div class="tr-warn" role="note" aria-labelledby="tr-warn-title">
+        <h2 id="tr-warn-title">לבדוק לפני שיוצאים</h2>
+        <p>הנתונים כאן מגיעים ממפות. אנחנו לא יודעים אם הדרך פתוחה, מותרת או בטוחה היום.</p>
+        <ul>
+          {none && <li><strong>לא במפה שלנו: </strong>{none}</li>}
+          {e.detours.length > 0 && (
+            <li><strong>{e.source === "site" ? "סטינו מהמסלול שפורסם" : e.source === "bike" ? "קטע קצר מחוץ למסלול האופניים" : "יורדים מהסימון לרגע"}: </strong>{e.detours.map((d) => `סביב ק"מ ${kmAt(d.at)}, כ-${he(Math.round(d.m / 10) * 10)} מטר`).join("; ")}. {e.source === "site" ? "המסלול" : "השביל"} עובר שם במקום שלא עבר את הסינון שלנו, ולכן עקפנו אותו.</li>
+          )}
+          {warn.map((parts) => (
+            <li>{parts.map((p) => typeof p === "string" ? p : "strong" in p ? <strong>{p.strong}</strong> : "tel" in p ? <a dir="ltr" class="tr-tel" href={telHref(p.tel)}>{p.tel}</a> : <a href={p.href} target="_blank" rel="noopener">{p.link}</a>)}</li>
+          ))}
+        </ul>
+      </div>
+
+      {z && <Zone h="h2" zone={z} e={e} />}
+
+      <OwnRisk />
+      <div class="tr-actions">
+        <button type="button" class="btn btn-primary" id="tr-gpx">הורדת קובץ לשעון (GPX)</button>
+      </div>
+      <p class="tr-error" id="tr-gpx-msg" role="alert" hidden></p>
+      <noscript><p class="tr-error">המפה והורדת הקובץ צריכות JavaScript פעיל בדפדפן.</p></noscript>
+
+      <Profile h="h2" r={r}>
+        {(steep.length > 0 || e.tech.length > 0) && (
+          <Fragment>
+            <h2>קטעים תלולים וטכניים</h2>
+            <div class="table-wrap">
+              <table class="tr-table">
+                <thead><tr><th scope="col">מק"מ</th><th scope="col">עד ק"מ</th><th scope="col">מה יש שם</th></tr></thead>
+                <tbody>
+                  {e.tech.map(([a, b]) => <tr><td>{kmAt(a)}</td><td>{kmAt(b)}</td><td>קטע מצוקי, יתדות או סולם לפי המפה</td></tr>)}
+                  {steep.map((s) => <tr><td>{kmAt(s.from)}</td><td>{kmAt(s.to)}</td><td>{s.pct > 0 ? "עלייה" : "ירידה"} תלולה, עד כ-{he(Math.abs(s.pct))}%</td></tr>)}
+                </tbody>
+              </table>
+            </div>
+            {e.steepRuns.length > steep.length && <p class="tr-hint">אלה {steep.length} הקטעים התלולים ביותר מתוך {e.steepRuns.length}. תלול: שיפוע ממוצע של 20% ומעלה לאורך כ-120 מטר.</p>}
+          </Fragment>
+        )}
+      </Profile>
+
+      {spots.length > 0 && (
+        <Fragment>
+          <h2>מקומות בדרך לפי המפה</h2>
+          <ul class="tr-pois">{spots.map((p) => <li><span class="num">{kmAt(p.at)}</span> {p.name}{!p.name.startsWith(p.kind) && <span class="tr-muted"> ({p.kind})</span>}</li>)}</ul>
+          <p class="tr-hint">המספר הוא הק"מ במסלול. המקום נמצא עד 120 מטר מהדרך.</p>
+        </Fragment>
+      )}
+
+      {(prev || next) && (
+        <nav class="tr-parts" aria-label="המקטעים הסמוכים של אותו שביל">
+          {prev && <a href={`/trail-running/routes/${prev.slug}/`}><span>המקטע הקודם</span>{prev.title}</a>}
+          {next && <a href={`/trail-running/routes/${next.slug}/`}><span>המקטע הבא</span>{next.title}</a>}
+        </nav>
+      )}
+      {near.length > 0 && (
+        <Fragment>
+          <h2>עוד מסלולים באזור</h2>
+          <ul class="tr-near">{near.map(({ x }) => <li><a href={`/trail-running/routes/${x.slug}/`}>{x.title}</a> <span class="tr-muted">{he(x.km, 1)} ק"מ, {he(x.up)} מ׳ עלייה, {shapeOf(x)}{warnedLabels(x).map((t) => `. ${t}`)}</span></li>)}</ul>
+        </Fragment>
+      )}
+      <p>לא מתאים? <a href="/trail-running/">כל המסלולים</a> או <a href="/trail-running/generator/">חישוב מסלול מנקודה שתבחרו</a>.</p>
+      {e.osm && <p class="tr-hint">{e.source === "bike" ? "המסלול" : "השביל"} ב-<a href={`https://www.openstreetmap.org/relation/${e.osm}`} target="_blank" rel="noopener">OpenStreetMap</a>.</p>}
+      <Credit />
+    </article>
+  </div>
+</BaseLayout>
+
+<script>
+  import "../../../lib/trail/route.ts";
+</script>

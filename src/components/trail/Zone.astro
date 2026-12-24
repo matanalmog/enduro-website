@@ -1,0 +1,23 @@
+---
+// המסגרת האדומה: שטחי אש, מוקשים ובולענים. במחולל app.ts ממלא אותה, ובדף של מסלול היא כתובה מראש.
+import type { Entry } from "../../lib/trail/library";
+import Unmarked from "./Unmarked.astro";
+import { ackText, telHref, type Zone } from "../../lib/trail/notes";
+interface Props { zone?: Zone | null; h?: "h2" | "h4"; e?: Entry }
+const { zone: z, e, h: H = "h4" } = Astro.props;
+---
+<div class="tr-zone" id="tr-zone" role="group" aria-labelledby="tr-zone-title" hidden={!z}>
+  <H id="tr-zone-title">{z?.title}</H>
+  {z?.army && <p>הורדת הקובץ היא לא אישור לצאת. נכנסים רק בתאריך ובשעות שהצבא אישר לכם. {z.fire ? <>הטלפון של מוקד {z.command}: <a dir="ltr" class="tr-tel num" href={telHref(z.fire)}>{z.fire}</a>.</> : "אין לנו טלפון מאומת לתיאום באזור הזה."}</p>}
+  <p id="tr-zone-fire" hidden={z ? !z.fire || z.army : undefined}>
+    יש באזור הזה הרבה שטחי אש. אנחנו מכירים רק שטחים צבאיים שמסומנים ב-OpenStreetMap, והמידע שם לא רשמי ולא מלא.
+    לפני שיוצאים, בדקו עם הצבא שמותר להיכנס לשטח:
+    מוקד התיאום של <span id="tr-zone-command">{z?.command}</span>, <a id="tr-zone-tel" dir="ltr" class="num" href={z?.fire && telHref(z.fire)}>{z?.fire}</a>. מתקשרים לפחות 3 ימים מראש.
+    רואים שלט של שטח אש? לא נכנסים, גם אם המסלול ממשיך שם.
+  </p>
+  <p id="tr-zone-mines" hidden={z ? !z.mines : undefined}><span id="tr-zone-mines-where">{z?.mines}</span> לא בכל שטח שחשוד במוקשים יש שלט. לא יורדים מהדרך או מהשביל, ולא עוברים גדר או שלט אזהרה, גם אם המסלול ממשיך שם. <a href="https://inmaa.mod.gov.il/En/Info/Pages/InformationToThePublic.aspx" target="_blank" rel="noopener">מידע מהרשות לפינוי מוקשים (באנגלית)</a></p>
+  <p id="tr-zone-sink" hidden={z ? !z.sink : undefined}>לאורך חוף ים המלח יש אלפי בולענים, והקרקע שם מסוכנת. לא יורדים מהדרך או מהשביל, ובטח לא לכיוון הים.</p>
+  {z?.unmarked && e && <Unmarked e={e} />}
+  <label class="tr-ack"><input type="checkbox" id="tr-ack" autocomplete="off" /><span id="tr-ack-text">{z && ackText(z)}</span></label>
+  <p class="tr-error" id="tr-ack-msg" role="alert" hidden>כדי להוריד את הקובץ, סמנו שקראתם את האזהרה.</p>
+</div>

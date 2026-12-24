@@ -1,0 +1,236 @@
+---
+// מחולל מסלולי השטח (לבקשת תומר, 23.12.2026). ספריית המסלולים: index.astro.
+// החישוב כולו רץ בדפדפן: src/lib/trail. קובצי השבילים נוצרים ב-scripts/trail-map ונמצאים ב-public/trail-data.
+// רק רקע המפה מגיע מבחוץ (OpenFreeMap). מקור חדש מחייב עדכון של public/_headers.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import OwnRisk from "../../components/trail/OwnRisk.astro";
+import Credit from "../../components/trail/Credit.astro";
+import Profile from "../../components/trail/Profile.astro";
+import Water from "../../components/trail/Water.astro";
+import Zone from "../../components/trail/Zone.astro";
+import regionIndex from "../../../public/trail-data/il/index.json";
+import "../../styles/trail.css";
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "מחולל מסלולי ריצת שטח בישראל",
+    url: "https://www.sport4you.co.il/trail-running/generator/",
+    applicationCategory: "SportsApplication",
+    operatingSystem: "Any",
+    inLanguage: "he-IL",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "ILS" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "דף הבית", item: "https://www.sport4you.co.il/" },
+      { "@type": "ListItem", position: 2, name: "ריצות שטח", item: "https://www.sport4you.co.il/trail-running/" },
+      { "@type": "ListItem", position: 3, name: "מחולל המסלולים", item: "https://www.sport4you.co.il/trail-running/generator/" },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="מחולל מסלולי ריצת שטח בישראל"
+  description="בוחרים נקודת התחלה, מרחק וטיפוס, ומקבלים מסלול על מפה עם פרופיל גובה, זמן משוער וקובץ לשעון. בחינם ובלי הרשמה."
+  canonicalPath="/trail-running/generator/"
+  ogImage="/images/og/og-trail-solo.jpg"
+  schema={schema}
+>
+  <div class="tr-page">
+  <section class="tr-hero">
+    <div class="container">
+      <h1>מחולל מסלולי ריצת שטח</h1>
+      <OwnRisk />
+      <p class="lead">
+        בוחרים מאיפה יוצאים, כמה רצים וכמה מטפסים. המחולל מחפש מסלול, בעיקר על שבילים ודרכי עפר,
+        ונותן לכם קובץ לשעון. מעדיפים מסלול מוכן? <a href="/trail-running/">לספריית המסלולים</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="container section" id="generator" aria-label="חיפוש מסלול">
+    <div class="tr-layout" id="tr-app" data-base="/trail-data/il/" data-bounds={JSON.stringify(regionIndex.bounds)}>
+      <form class="tr-form" id="tr-form" novalidate>
+        <div class="tr-field">
+          <label for="tr-place">מאיפה יוצאים</label>
+          <div class="tr-combo">
+            <input
+              type="text" id="tr-place" autocomplete="off" role="combobox" aria-expanded="false"
+              aria-controls="tr-options" aria-autocomplete="list" aria-describedby="tr-place-err tr-start-note"
+              placeholder="חפשו יישוב, יער, שמורה, נחל או פסגה" enterkeyhint="search"
+            />
+            <ul id="tr-options" class="tr-options" role="listbox" aria-label="מקומות שנמצאו" hidden></ul>
+          </div>
+          <p class="tr-error" id="tr-place-err" role="alert" hidden></p>
+          <div class="tr-start-btns">
+            <button type="button" class="tr-btn" id="tr-here">המיקום שלי</button>
+            <button type="button" class="tr-btn" id="tr-pick">בחירה על המפה</button>
+          </div>
+          <p class="tr-hint" id="tr-start-note" role="status" tabindex="-1">עדיין לא נבחרה נקודת התחלה.</p>
+          <div class="tr-out" id="tr-out" role="group" aria-labelledby="tr-out-title" hidden>
+            <p id="tr-out-title"></p>
+            <div class="tr-nature-list" id="tr-out-list"></div>
+          </div>
+        </div>
+
+        <div class="tr-field">
+          <label for="tr-km">מרחק (3 עד 100 ק"מ)</label>
+          <div class="tr-km">
+            <input type="number" id="tr-km" min="3" max="100" step="1" value="10" inputmode="numeric" required aria-describedby="tr-km-note" />
+            <input type="range" id="tr-km-range" min="3" max="100" step="1" value="10" aria-label="מרחק בקילומטרים" />
+          </div>
+          <p class="tr-hint" id="tr-km-note" hidden>במרחק כזה החיפוש בטלפון עלול להימשך יותר, ולהוריד עד כ-4 מגה של נתוני מפה.</p>
+        </div>
+
+        <fieldset class="tr-field">
+          <legend>צורת המסלול</legend>
+          <div class="tr-seg">
+            <label><input type="radio" name="shape" value="loop" checked /><span>מעגלי</span></label>
+            <label><input type="radio" name="shape" value="outback" /><span>הלוך וחזור</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="tr-field">
+          <legend>טיפוס</legend>
+          <div class="tr-seg">
+            <label><input type="radio" name="climb" value="gentle" checked /><span>מתון</span></label>
+            <label><input type="radio" name="climb" value="medium" /><span>בינוני</span></label>
+            <label><input type="radio" name="climb" value="hilly" /><span>הררי</span></label>
+          </div>
+        </fieldset>
+
+        <div class="tr-field">
+          <label for="tr-pace">הקצב הקל שלכם במישור</label>
+          <select id="tr-pace">
+            {[270, 300, 330, 360, 390, 420, 450, 480, 540].map((s) => (
+              <option value={s} selected={s === 390}>{Math.floor(s / 60)}:{String(s % 60).padStart(2, "0")} דקות לק"מ</option>
+            ))}
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary tr-go" id="tr-go">מצאו לי מסלול</button>
+        <div class="tr-progress" id="tr-progress" hidden>
+          <p id="tr-progress-text">מחפש מסלול…</p>
+          <progress id="tr-bar" max="1" value="0" aria-labelledby="tr-progress-text"></progress>
+        </div>
+        <div class="tr-error" id="tr-error" role="alert" hidden>
+          <p id="tr-error-text"></p>
+          <p id="tr-error-lead" hidden></p>
+          <div class="tr-nature-list" id="tr-error-list"></div>
+        </div>
+        <p class="tr-privacy">
+          המסלול מחושב בטלפון או במחשב שלכם, ואנחנו לא שומרים את המיקום.
+          רקע המפה מגיע מ-OpenFreeMap, והשרתים שלהם רואים איזה אזור מוצג.
+        </p>
+      </form>
+
+      <div class="tr-main">
+        <div class="tr-ahead" id="tr-ahead" role="status" hidden>
+          <h3>קודם כול, מה חשוב לדעת על המסלול</h3>
+          <ul id="tr-ahead-list"></ul>
+          <div id="tr-nature" hidden>
+            <p><span id="tr-nature-lead"></span> מהמקומות האלה מצאנו מסלולים של 5 ו-10 ק"מ, ולפחות 80% מכל מסלול בשבילים ובדרכי עפר (המרחק בקו אווירי):</p>
+            <div class="tr-nature-list" id="tr-nature-list"></div>
+          </div>
+        </div>
+        <p class="tr-count" id="tr-count" role="status" hidden></p>
+        <div class="tr-mapbox">
+          <div id="tr-map" class="tr-map" dir="ltr" role="region" aria-label="מפת המסלול. אותו מסלול מתואר במילים מתחת למפה." hidden></div>
+          <div class="tr-map-empty" id="tr-map-empty">
+            <p>המפה תיפתח כשתבחרו נקודת התחלה.</p>
+            <button type="button" class="tr-btn" id="tr-open">פתיחת המפה</button>
+          </div>
+          <p class="tr-map-help" id="tr-map-help" hidden>רוצים נקודת התחלה אחרת? לחצו על "בחירה על המפה" ואז על המקום במפה. בטלפון מזיזים את המפה בשתי אצבעות.</p>
+          <p class="tr-error" id="tr-map-msg" role="status" hidden></p>
+        </div>
+
+
+        <div id="tr-result" class="tr-result" hidden>
+          <h3 id="tr-title" tabindex="-1"></h3>
+          <p id="tr-fit" class="tr-fit" hidden></p>
+          <dl class="tr-figs">
+            <div><dt>מרחק</dt><dd><span class="num" id="tr-f-km"></span> ק"מ</dd></div>
+            <div><dt>עלייה</dt><dd><span class="num" id="tr-f-up"></span> מ׳</dd></div>
+            <div><dt>ירידה</dt><dd><span class="num" id="tr-f-down"></span> מ׳</dd></div>
+            <div><dt>זמן משוער</dt><dd><span class="num" id="tr-f-time"></span></dd></div>
+          </dl>
+          <p class="tr-hint" id="tr-time-how"></p>
+          <h4>על מה רצים</h4>
+          <div class="tr-bar" id="tr-ways" aria-hidden="true"></div>
+          <ul class="tr-legend" id="tr-ways-list"></ul>
+          <p class="tr-hint" id="tr-marked"></p>
+
+          <h4>מקרא המפה</h4>
+          <ul class="tr-mapkey" aria-label="מקרא המפה">
+            <li id="tr-key-on"><i class="is-on" aria-hidden="true"></i>שביל מסומן (כולל חיבורים קצרים)</li>
+            <li id="tr-key-off"><i class="is-off" aria-hidden="true"></i><span id="tr-key-off-text"></span></li>
+            <li id="tr-key-cross"><b class="is-cross" aria-hidden="true">!</b>חציית כביש ראשי בלי מעבר חציה מסומן במפה</li>
+            <li><b class="is-water" aria-hidden="true"></b>מי שתייה לפי המפה. עיגול ריק: ברז לא ידוע או מעיין</li>
+          </ul>
+
+          <div class="tr-warn" role="note" aria-labelledby="tr-warn-title">
+            <h4 id="tr-warn-title">לבדוק לפני שיוצאים</h4>
+            <p>המסלול חושב ממפה, ואף אחד לא בדק אותו בשטח. אנחנו לא יודעים אם הדרך פתוחה, מותרת או בטוחה.</p>
+            <ul id="tr-warn-list"></ul>
+          </div>
+
+          <Water />
+
+          <Zone />
+
+          <OwnRisk />
+          <div class="tr-actions">
+            <button type="button" class="btn btn-primary" id="tr-gpx">הורדת קובץ לשעון (GPX)</button>
+            <button type="button" class="btn btn-outline" id="tr-next">מסלול אחר</button>
+          </div>
+          <p class="tr-hint" id="tr-next-note" role="status"></p>
+
+          <Profile />
+        </div>
+      </div>
+    </div>
+    <Credit />
+    <noscript><p class="tr-error">המחולל צריך JavaScript פעיל בדפדפן.</p></noscript>
+  </section>
+
+  <section class="section section-muted" aria-labelledby="how-title">
+    <div class="container tr-two">
+      <div>
+        <h2 id="how-title">איך משתמשים</h2>
+        <ol class="tr-steps">
+          <li><strong>בוחרים נקודת התחלה.</strong> כדאי לבחור חניון, כניסה ליער או תחילת שביל. מאמצע עיר חלק גדול מהמסלול יעבור ברחובות.</li>
+          <li><strong>קובעים מרחק, צורה וטיפוס.</strong> מתון הוא עד כ-15 מטר עלייה לכל קילומטר, בינוני עד 30, והררי מעל 30. המחולל מעדיף שבילים מסומנים.</li>
+          <li><strong>בודקים את המסלול.</strong> בודקים את המפה, את פרופיל הגובה ואת "לבדוק לפני שיוצאים". קו סגול מקווקו הוא קטע שלא על שביל מסומן. לא מתאים? "מסלול אחר" מציג חלופה.</li>
+          <li><strong>מורידים את הקובץ.</strong> זה קובץ GPX. מעבירים אותו לשעון דרך האפליקציה של השעון, או פותחים באפליקציית ניווט. כדאי לבדוק קודם שהשעון שלכם תומך בניווט.</li>
+        </ol>
+      </div>
+      <div>
+        <h2>מה המחולל לא יודע</h2>
+        <ul class="tr-limits">
+          <li><strong>שטחי אש.</strong> המחולל עוקף שטחים צבאיים שמסומנים ב-OpenStreetMap, עם מרווח של כ-100 מטר. המידע שם לא רשמי, וייתכן שחסרים בו שטחים.</li>
+          <li><strong>כבישים.</strong> המחולל מכיר רק מה שמסומן במפה. הוא חוצה כביש מהיר או מסילה רק במעבר, בגשר או במנהרה שמופיעים בה. בכביש ראשי רגיל הוא מעדיף מעבר חציה מסומן, ומזהיר כשאין כזה. האזהרה תופיע גם ליד רמזור, אם במפה לא כתוב שהולכי רגל יכולים לחצות שם.</li>
+          <li><strong>מים.</strong> המחולל מציג ברזים ומעיינות שמסומנים במפה, אבל לא יודע אם הם עובדים היום.</li>
+          <li><strong>שעות וסגירות.</strong> המחולל לא יודע מה פתוח היום. בחלק מהשמורות והגנים יש שעות כניסה או הזמנה מראש, ושבילים עלולים להיסגר אחרי שריפה או שיטפון.</li>
+          <li><strong>שטח פרטי ושערים.</strong> המחולל עוקף מחצבות ושטחים סגורים, אבל רק אם הם מסומנים במפה.</li>
+          <li><strong>אתרי בנייה.</strong> המחולל לא יודע איפה הם, ולפעמים מסלול עובר באמצע אתר. הגעתם לגדר או לעבודות? אל תיכנסו, חזרו באותה דרך.</li>
+          <li><strong>יהודה ושומרון, עזה ואזור הגבול.</strong> המחולל לא מציע שם מסלולים, וגם לא במרחק של כקילומטר מהגבול.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section">
+    <p class="tr-text"><a href="/trail-running/#climb-title">איך מחשבים את העלייה, ובכמה היא יכולה לטעות</a></p>
+    <p class="tr-text"><a href="/trail-running/">לספריית המסלולים</a>, <a href="/trail-running/#gear-title">מה לוקחים לריצת שטח</a>, <a href="/trail-running/#races-title">מרוצי שטח קרובים</a></p>
+  </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import "../../lib/trail/app.ts";
+</script>

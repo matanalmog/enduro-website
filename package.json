@@ -18,7 +18,8 @@
     "@astrojs/sitemap": "^3.7.4",
     "@fontsource-variable/big-shoulders": "^5.3.1",
     "@fontsource-variable/heebo": "^5.3.1",
-    "astro": "^7.3.3"
+    "astro": "^7.3.3",
+    "maplibre-gl": "^6.23.1"
   },
   "allowScripts": {
     "esbuild": true
