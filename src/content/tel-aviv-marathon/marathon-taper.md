@@ -4,7 +4,7 @@ description: "מתי מתחילים טייפר למרתון, איך מקצרים
 focusKeyword: "טייפר למרתון"
 keywords: ["טייפר למרתון", "כמה לרוץ לפני מרתון", "הפחתת עומס לפני מרתון", "מרתון תל אביב 2027", "שבוע לפני מרתון"]
 ogImage: "/images/gallery/races-12.jpg"
-publishDate: 2027-02-06
+publishDate: 2027-02-03
 weekNumber: 26
 draft: true
 ---
