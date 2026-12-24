@@ -4,7 +4,7 @@ description: "איך מנתחים את המרתון לפי זמני שבב, תח
 focusKeyword: "ניתוח מרתון"
 keywords: ["ניתוח מרתון", "זמני ביניים במרתון", "תחקור מרוץ", "מרתון תל אביב 2027", "דפוס קצב במרתון"]
 ogImage: "/images/gallery/group-04.jpg"
-publishDate: 2027-03-11
+publishDate: 2027-03-10
 weekNumber: 31
 draft: true
 ---

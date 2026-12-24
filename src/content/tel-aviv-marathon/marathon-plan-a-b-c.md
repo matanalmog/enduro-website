@@ -4,7 +4,7 @@ description: "איך קובעים מראש מתי לשמור על קצב היע�
 focusKeyword: "אסטרטגיית מרתון"
 keywords: ["אסטרטגיית מרתון", "חלוקת קצב במרתון", "תוכנית מרוץ", "מרתון תל אביב 2027", "קצב יעד מרתון"]
 ogImage: "/images/gallery/group-24.jpg"
-publishDate: 2027-02-18
+publishDate: 2027-02-17
 weekNumber: 28
 draft: true
 ---

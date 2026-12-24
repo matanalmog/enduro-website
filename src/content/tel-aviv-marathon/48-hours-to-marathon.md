@@ -4,7 +4,7 @@ description: "ערכת רץ, הגעה לזינוק, ציוד, חימום, נקו
 focusKeyword: "צ'קליסט מרתון תל אביב"
 keywords: ["צ'קליסט מרתון תל אביב", "איסוף ערכה למרתון", "הגעה לזינוק מרתון", "מרתון תל אביב 2027", "יום המרוץ"]
 ogImage: "/images/gallery/podium-04.jpg"
-publishDate: 2027-02-20
+publishDate: 2027-02-24
 weekNumber: 29
 draft: true
 ---
