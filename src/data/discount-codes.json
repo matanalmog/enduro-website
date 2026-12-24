@@ -41,11 +41,6 @@
       "organizer": "סובב עמק (Gold-Fish)"
     },
     {
-      "match": ["מרוץ אייל", "מירוץ אייל"],
-      "code": "ER26LT",
-      "organizer": "מרוץ אייל"
-    },
-    {
       "match": ["מרתון טבריה"],
       "code": "TIBERIASGROUP",
       "organizer": "Gold-Fish"
@@ -82,16 +77,6 @@
       "code": "f3a48",
       "organizer": "מרתון ווינר ירושלים",
       "note": "10% הנחה, לא כולל מקצה משפחות"
-    },
-    {
-      "match": ["מרתון חיפה"],
-      "code": "HMRTN26",
-      "organizer": "Shvoong"
-    },
-    {
-      "match": ["כפר סבא"],
-      "code": "KFRSB26",
-      "organizer": "Shvoong"
     },
     {
       "match": ["DMR", "דימונה"],

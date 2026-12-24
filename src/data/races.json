@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T12:06:46.796Z",
+  "generatedAt": "2026-12-24T18:48:02.232Z",
   "sources": {
     "israel": [
       "realtiming.co.il",
@@ -72,20 +72,6 @@
       "isNew": false
     },
     {
-      "name": "אולטרה יישובי העוטף 2026",
-      "region": "דרום",
-      "date": "2026-12-31",
-      "link": "https://www.3plus.co.il/ultra-otef",
-      "source": "3plus.co.il",
-      "distanceLabel": "21.1, 42, 108 ק\"מ",
-      "verifiedBy": [
-        "3plus.co.il"
-      ],
-      "discountCode": "enduro26",
-      "discountOrganizer": "3plus",
-      "isNew": false
-    },
-    {
       "name": "מרתון טבריה",
       "region": "צפון",
       "date": "2027-01-08",
@@ -98,6 +84,20 @@
       "discountCode": "TIBERIASGROUP",
       "discountOrganizer": "Gold-Fish",
       "isNew": false
+    },
+    {
+      "name": "מרוץ חופים נתניה",
+      "region": "השרון",
+      "date": "2027-01-08",
+      "link": "https://runthebeach.shvoong.co.il/",
+      "source": "runpanel.co.il",
+      "distanceLabel": "2, 5, 10 ק\"מ",
+      "verifiedBy": [
+        "runthebeach.shvoong.co.il"
+      ],
+      "discountCode": "ENDURO",
+      "discountOrganizer": "Shvoong (לא כולל מקצי משפחות)",
+      "isNew": true
     },
     {
       "name": "מרוץ חופי הזהב",
@@ -155,6 +155,20 @@
       "discountCode": "ENDURO10",
       "discountOrganizer": "מרתון ים המלח (לבחור קבוצת ENDURO)",
       "isNew": false
+    },
+    {
+      "name": "אולטרה יישובי העוטף 2026",
+      "region": "דרום",
+      "date": "2027-02-11",
+      "link": "https://www.3plus.co.il/ultra-otef",
+      "source": "3plus.co.il",
+      "distanceLabel": "21.1, 42, 108 ק\"מ",
+      "verifiedBy": [
+        "3plus.co.il"
+      ],
+      "discountCode": "enduro26",
+      "discountOrganizer": "3plus",
+      "isNew": true
     },
     {
       "name": "מרוץ אור יהודה 2027",
@@ -256,6 +270,20 @@
       "isNew": false
     },
     {
+      "name": "מרוץ סביון",
+      "region": "בקעת אונו",
+      "date": "2027-03-12",
+      "link": "https://hamarom.co.il/",
+      "source": "runpanel.co.il",
+      "distanceLabel": "2, 5, 10 ק\"מ",
+      "verifiedBy": [
+        "iaa.co.il"
+      ],
+      "discountCode": "ENDURO",
+      "discountOrganizer": "Shvoong (לא כולל מקצי משפחות)",
+      "isNew": true
+    },
+    {
       "name": "מרתון Winner ירושלים 2027",
       "region": "ירושלים",
       "date": "2027-03-19",
@@ -322,8 +350,8 @@
       "verifiedBy": [
         "event.shvoong.co.il"
       ],
-      "discountCode": "KFRSB26",
-      "discountOrganizer": "Shvoong",
+      "discountCode": null,
+      "discountOrganizer": null,
       "isNew": false
     },
     {
@@ -625,8 +653,8 @@
       "verifiedBy": [
         "realtiming.co.il"
       ],
-      "discountCode": "ER26LT",
-      "discountOrganizer": "מרוץ אייל",
+      "discountCode": null,
+      "discountOrganizer": null,
       "isNew": false
     },
     {
@@ -639,8 +667,8 @@
       "verifiedBy": [
         "haifamarathon.co.il"
       ],
-      "discountCode": "HMRTN26",
-      "discountOrganizer": "Shvoong",
+      "discountCode": null,
+      "discountOrganizer": null,
       "isNew": false
     },
     {
@@ -1394,17 +1422,6 @@
       "date": "2027-02-28",
       "link": "https://www.maltamarathon.com",
       "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "discountCode": null,
-      "discountOrganizer": null,
-      "isNew": false
-    },
-    {
-      "name": "מרתון פאפוס",
-      "region": "קפריסין",
-      "date": "2027-02-28",
-      "link": "https://www.marathonisrael.co.il/event/%d7%9e%d7%a8%d7%aa%d7%95%d7%9f-%d7%a4%d7%90%d7%a4%d7%95%d7%a1/",
-      "source": "marathonisrael.co.il",
       "distanceLabel": "42.2 ק\"מ",
       "discountCode": null,
       "discountOrganizer": null,
