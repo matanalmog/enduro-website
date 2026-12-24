@@ -220,6 +220,11 @@ function fillMissingDistances(events) {
     if (/ק["״]מ/.test(rest)) e.distanceLabel = distancesFromText(rest);
   }
   // תומר: אף שורה בלוח לא נשארת בלי מרחק. מרוץ שהמארגן עוד לא פרסם לו מקצים מקבל את הנוסח הזה, בלי ניחוש.
+  // אורך מדוד ליד המרחק העגול של אותו מקצה (קרית אתא: 5, 5.08, 10, 10.01): נשאר רק העגול.
+  for (const e of events) {
+    const list = e.distanceLabel?.match(/^([\d.]+(?:, [\d.]+)+) ק"מ$/)?.[1].split(", ");
+    if (list) e.distanceLabel = `${list.filter((d) => !(d.includes(".") && list.includes(String(Math.round(d))) && Math.abs(d - Math.round(d)) < 0.1)).join(", ")} ק"מ`;
+  }
   for (const e of events) if (!e.distanceLabel) e.distanceLabel = "מרחקים יפורסמו בהמשך";
 }
 

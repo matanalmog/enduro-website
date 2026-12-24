@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T18:48:02.232Z",
+  "generatedAt": "2026-12-24T18:57:10.319Z",
   "sources": {
     "israel": [
       "realtiming.co.il",
@@ -97,7 +97,7 @@
       ],
       "discountCode": "ENDURO",
       "discountOrganizer": "Shvoong (לא כולל מקצי משפחות)",
-      "isNew": true
+      "isNew": false
     },
     {
       "name": "מרוץ חופי הזהב",
@@ -168,7 +168,7 @@
       ],
       "discountCode": "enduro26",
       "discountOrganizer": "3plus",
-      "isNew": true
+      "isNew": false
     },
     {
       "name": "מרוץ אור יהודה 2027",
@@ -281,7 +281,7 @@
       ],
       "discountCode": "ENDURO",
       "discountOrganizer": "Shvoong (לא כולל מקצי משפחות)",
-      "isNew": true
+      "isNew": false
     },
     {
       "name": "מרתון Winner ירושלים 2027",
@@ -551,7 +551,7 @@
       "date": "2027-09-17",
       "link": "https://www.realtiming.co.il/events/kiryat-ata-2027",
       "source": "realtiming.co.il",
-      "distanceLabel": "5, 5.08, 10, 10.01 ק\"מ",
+      "distanceLabel": "5, 10 ק\"מ",
       "verifiedBy": [
         "realtiming.co.il"
       ],
