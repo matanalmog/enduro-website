@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0f1115">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="סטופר זוגי לאימוני ריצה: טלפון אחד בקו הזינוק, טלפון שני בקו הסיום, ותוצאה אחת בשני המסכים.">
+<link rel="canonical" href="https://www.sport4you.co.il/run-dwnp4m1esfho/">
+<title>סטופר זוגי - ENDURO</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#181b22; --line:#2a2f3a; --text:#f2f4f8; --muted:#9aa3b2;
+    --go:#1fbf6a; --stop:#e5484d; --warn:#f5a524; --accent:#3b82f6;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+  body{min-height:100dvh;padding:env(safe-area-inset-top) 14px calc(env(safe-area-inset-bottom) + 18px)}
+  .wrap{max-width:520px;margin:0 auto}
+  header{display:flex;align-items:center;justify-content:space-between;padding:12px 0 8px}
+  header h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.3px}
+  .pill{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .pill.ok{color:var(--go);border-color:#1fbf6a55}
+  .pill.mid{color:var(--warn);border-color:#f5a52455}
+  .pill.bad{color:var(--stop);border-color:#e5484d55}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0}
+  label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+  input{width:100%;font-size:22px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0c0e12;color:var(--text);outline:none}
+  input:focus{border-color:var(--accent)}
+  .code-input{text-align:center;letter-spacing:10px;font-variant-numeric:tabular-nums;direction:ltr}
+  .row{display:flex;gap:10px}
+  .row>*{flex:1}
+  button{font:inherit;color:var(--text);background:#232836;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;cursor:pointer}
+  button:active{transform:scale(.98)}
+  button:disabled{opacity:.4}
+  .role-btn{padding:22px 10px;font-size:20px;font-weight:700}
+  .role-btn small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:4px}
+  .big{width:100%;height:42vh;min-height:220px;max-height:380px;border-radius:24px;font-size:44px;font-weight:800;border:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+  .big.go{background:var(--go);color:#04140b}
+  .big.stop{background:var(--stop);color:#1a0405}
+  .big.idle{background:#232836;color:var(--muted);font-size:26px}
+  .timer{font-variant-numeric:tabular-nums;direction:ltr;text-align:center;font-size:64px;font-weight:800;letter-spacing:1px;margin:6px 0 2px}
+  .timer.result{color:var(--go)}
+  .sub{text-align:center;color:var(--muted);font-size:15px;min-height:22px}
+  .runner{text-align:center;font-size:20px;font-weight:700;min-height:28px}
+  .muted{color:var(--muted);font-size:13px}
+  .hist{list-style:none;margin:0;padding:0}
+  .hist li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .hist li:last-child{border-bottom:none}
+  .hist .t{font-variant-numeric:tabular-nums;direction:ltr;font-weight:800;font-size:20px;min-width:84px;text-align:left}
+  .hist .n{flex:1}
+  .hist .h{color:var(--muted);font-size:12px}
+  .hist .del{padding:6px 10px;font-size:13px;background:transparent}
+  .hist .del.armed{border-color:var(--stop);color:var(--stop)}
+  .links{display:flex;gap:8px;flex-wrap:wrap}
+  .links button{flex:1;font-size:14px;padding:10px}
+  .hidden{display:none!important}
+  .toggle{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text);margin-top:12px}
+  .toggle input{width:22px;height:22px}
+  .note{font-size:13px;color:var(--muted);line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>סטופר זוגי</h1>
+    <div class="row" style="flex:0 0 auto;gap:6px">
+      <span id="netPill" class="pill">מתחבר...</span>
+      <span id="syncPill" class="pill">מסנכרן שעון...</span>
+    </div>
+  </header>
+
+  <!-- Setup screen -->
+  <section id="setup">
+    <div class="panel">
+      <label for="codeIn">קוד מפגש (אותו קוד בשני הטלפונים)</label>
+      <input id="codeIn" class="code-input" inputmode="numeric" maxlength="6" placeholder="0000" autocomplete="off">
+      <div class="row" style="margin-top:10px">
+        <button id="newCodeBtn">צור קוד חדש</button>
+      </div>
+    </div>
+    <div class="panel">
+      <label>מה התפקיד שלך?</label>
+      <div class="row">
+        <button class="role-btn" id="roleStarter">מזניק<small>בקו הזינוק</small></button>
+        <button class="role-btn" id="roleFinisher">סיום<small>בקו הסיום</small></button>
+      </div>
+    </div>
+    <p class="note">פותחים את העמוד בשני הטלפונים, מקלידים אותו קוד, ואחד בוחר "מזניק" והשני "סיום". לא צריך להתקין או להירשם.</p>
+  </section>
+
+  <!-- Main screen -->
+  <section id="main" class="hidden">
+    <div class="row" style="align-items:center;margin-top:4px">
+      <div class="muted" id="whoAmI"></div>
+      <div class="muted" style="text-align:left">קוד <b id="codeShow" style="color:var(--text);direction:ltr;display:inline-block"></b></div>
+    </div>
+
+    <div class="panel" id="runnerPanel">
+      <label for="runnerIn">שם הרץ</label>
+      <input id="runnerIn" list="runnerList" maxlength="40" placeholder="למשל: דני">
+      <datalist id="runnerList"></datalist>
+      <label class="toggle"><input type="checkbox" id="autoStart"> הזנק עם "היכון" (צפצוף, ואחרי 1.5 עד 3 שניות צפצוף יציאה)</label>
+    </div>
+
+    <div class="runner" id="runnerShow"></div>
+    <div class="timer" id="timer">0.00</div>
+    <div class="sub" id="status">&nbsp;</div>
+
+    <button id="bigBtn" class="big idle" disabled>...</button>
+
+    <div class="row" style="margin-top:10px">
+      <button id="cancelBtn" class="hidden">ביטול / הזנקה שגויה</button>
+      <button id="undoStopBtn" class="hidden">בטל עצירה</button>
+    </div>
+
+    <div class="panel">
+      <div class="row" style="align-items:center;margin-bottom:6px">
+        <b>תוצאות</b>
+        <div style="text-align:left"><button id="copyBtn" style="padding:6px 12px;font-size:14px">העתק הכל</button></div>
+      </div>
+      <ul class="hist" id="hist"><li class="muted">אין עדיין תוצאות</li></ul>
+    </div>
+
+    <div class="links">
+      <button id="shareBtn">שלח קישור לטלפון השני</button>
+      <button id="switchBtn">החלף תפקיד / קוד</button>
+    </div>
+    <p class="note" style="margin-top:14px">הזמן נמדד לפי רגע הנגיעה בכל טלפון, לפי שעון משותף. עיכוב באינטרנט לא משנה את התוצאה, רק את מהירות ההופעה שלה.</p>
+  </section>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  if (!location.pathname.endsWith("/")) { location.replace(location.pathname + "/" + location.hash); return; }
+  const $ = (id) => document.getElementById(id);
+
+  // ---------- clock ----------
+  // Monotonic local clock in epoch ms. Server time = local + offset.
+  const localNow = () => performance.timeOrigin + performance.now();
+  const evNow = (e) => (e && e.timeStamp > 0 && e.timeStamp < performance.now() + 50)
+      ? performance.timeOrigin + e.timeStamp : localNow();
+  let samples = [];     // {rtt, offset, at}
+  let offset = null, syncErr = null;
+
+  async function pingOnce() {
+    const ctl = new AbortController();
+    const to = setTimeout(() => ctl.abort(), 4000);
+    try {
+      const t0 = localNow();
+      const r = await fetch("api/time?r=" + Math.random(), { cache: "no-store", signal: ctl.signal });
+      const j = await r.json();
+      const t1 = localNow();
+      return { rtt: t1 - t0, offset: j.t - (t0 + t1) / 2, at: t1 };
+    } catch { return null; } finally { clearTimeout(to); }
+  }
+  function pickBest() {
+    const cutoff = localNow() - 5 * 60 * 1000;
+    samples = samples.filter(s => s.at > cutoff).slice(-60);
+    if (!samples.length) return;
+    let best = samples[0];
+    for (const s of samples) if (s.rtt < best.rtt) best = s;
+    offset = best.offset; syncErr = best.rtt / 2;
+    renderSync();
+  }
+  async function syncClock(n) {
+    for (let i = 0; i < n; i++) {
+      const s = await pingOnce();
+      if (s) { samples.push(s); pickBest(); }
+      await new Promise(r => setTimeout(r, 120));
+    }
+  }
+  function renderSync() {
+    const p = $("syncPill");
+    if (offset === null) { p.textContent = "שעון לא מסונכרן"; p.className = "pill bad"; return; }
+    const e = Math.round(syncErr);
+    p.textContent = "שעון ±" + e + "ms";
+    p.className = "pill " + (e <= 60 ? "ok" : e <= 150 ? "mid" : "bad");
+  }
+  const serverNow = () => localNow() + (offset ?? 0);
+  const toServer = (localT) => localT + (offset ?? 0);
+
+  // ---------- state ----------
+  const LS = window.localStorage;
+  let code = "", role = "";
+  let starter = null, finisher = null;     // last records from server
+  let localStart = null;                    // my own start (starter) before server echoes it
+  let localStop = null;                     // my own stop {runId|null, stopAt}
+  let history = [];
+  let netOk = null;
+  let pendingAuto = null;                   // timer id for auto-start
+  let lastStoppedRunId = null;              // finisher: last run this phone stopped
+
+  const fmt = (ms) => {
+    if (ms == null || !isFinite(ms)) return "0.00";
+    const neg = ms < 0; ms = Math.abs(ms);
+    const s = ms / 1000;
+    if (s < 60) return (neg ? "-" : "") + s.toFixed(2);
+    const m = Math.floor(s / 60); const r = s - m * 60;
+    return (neg ? "-" : "") + m + ":" + (r < 10 ? "0" : "") + r.toFixed(2);
+  };
+  const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+  // ---------- network: outbox with retries ----------
+  let outbox = [];
+  try { outbox = JSON.parse(LS.getItem("sw_outbox") || "[]"); } catch { outbox = []; }
+  const saveOutbox = () => LS.setItem("sw_outbox", JSON.stringify(outbox.slice(-50)));
+  function send(payload) { outbox.push(payload); saveOutbox(); flush(); }
+  let flushing = false;
+  async function flush() {
+    if (flushing) return; flushing = true;
+    try {
+      while (outbox.length) {
+        const p = outbox[0];
+        const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 6000);
+        let ok = false;
+        try {
+          const r = await fetch("api/session", { method: "POST", headers: { "content-type": "application/json" },
+            body: JSON.stringify(p), signal: ctl.signal });
+          ok = r.ok || (r.status >= 400 && r.status < 500); // 4xx: drop, retrying will not help
+        } catch { ok = false; } finally { clearTimeout(to); }
+        if (!ok) { setNet(false); await new Promise(r => setTimeout(r, 1000)); continue; }
+        setNet(true); outbox.shift(); saveOutbox();
+        if (p.role === "result" || p.role === "delete") loadHistory();
+      }
+    } finally { flushing = false; }
+  }
+  function setNet(ok) {
+    if (netOk === ok) return; netOk = ok;
+    const p = $("netPill");
+    p.textContent = ok ? "מחובר" : "אין חיבור, מנסה שוב";
+    p.className = "pill " + (ok ? "ok" : "bad");
+  }
+
+  async function poll() {
+    if (!code) return;
+    const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 5000);
+    try {
+      const r = await fetch("api/session?code=" + code + "&r=" + Math.random(), { cache: "no-store", signal: ctl.signal });
+      if (!r.ok) throw 0;
+      const j = await r.json();
+      setNet(true);
+      const prevStopRun = finisher && finisher.stopAt ? finisher.runId : null;
+      starter = j.starter; finisher = j.finisher;
+      reconcile();
+      const nowStopRun = finisher && finisher.stopAt ? finisher.runId : null;
+      if (nowStopRun !== prevStopRun) { loadHistory(); setTimeout(loadHistory, 1500); }
+    } catch { setNet(false); } finally { clearTimeout(to); }
+    render();
+  }
+  function pollLoop() {
+    const running = currentRun().phase === "running";
+    poll().finally(() => setTimeout(pollLoop, running ? 400 : 1000));
+  }
+  async function loadHistory() {
+    if (!code) return;
+    try {
+      const r = await fetch("api/session?code=" + code + "&history=1&r=" + Math.random(), { cache: "no-store" });
+      if (!r.ok) return;
+      const j = await r.json(); history = j.history || []; renderHistory();
+    } catch {}
+  }
+
+  // ---------- run logic ----------
+  // Merge what the server says with what this phone did locally (local wins for my own presses).
+  function currentRun() {
+    let s = starter;
+    if (role === "starter" && localStart && (!s || s.runId !== localStart.runId || s.state !== localStart.state)) s = localStart;
+    if (!s || s.state === "cancelled" || s.state !== "running" || !s.startAt) {
+      return { phase: "idle", runner: s && s.runner, runId: s && s.runId };
+    }
+    let stopAt = null;
+    if (finisher && finisher.runId === s.runId && finisher.stopAt) stopAt = finisher.stopAt;
+    if (role === "finisher" && localStop && localStop.runId === s.runId) stopAt = localStop.stopAt;
+    if (stopAt) return { phase: "done", runner: s.runner, runId: s.runId, startAt: s.startAt, stopAt };
+    return { phase: "running", runner: s.runner, runId: s.runId, startAt: s.startAt };
+  }
+
+  // Finisher pressed stop before the start reached this phone: attach the stop to the run once it arrives.
+  function reconcile() {
+    if (role === "starter" && localStart && starter && starter.runId === localStart.runId && starter.state === localStart.state) {
+      localStart = null; // server has it
+    }
+    if (role === "finisher" && localStop && !localStop.runId) {
+      if (starter && starter.state === "running" && starter.startAt && starter.startAt < localStop.stopAt
+          && starter.runId !== lastStoppedRunId
+          && !(finisher && finisher.runId === starter.runId && finisher.stopAt)) {
+        localStop.runId = starter.runId; lastStoppedRunId = starter.runId;
+        commitStop(starter);
+      } else if (localNow() - localStop.pressedLocal > 15000) {
+        localStop = null; // no start came, ignore the stray press
+      }
+    }
+  }
+  function commitStop(s) {
+    send({ code, role: "finisher", runId: s.runId, stopAt: localStop.stopAt });
+    send({ code, role: "result", runId: s.runId, runner: s.runner || "", startAt: s.startAt, stopAt: localStop.stopAt });
+  }
+
+  // ---------- sounds / haptics ----------
+  let actx = null;
+  function unlockAudio() {
+    try {
+      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === "suspended") actx.resume();
+      const o = actx.createOscillator(), g = actx.createGain(); g.gain.value = 0.0001;
+      o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + 0.01);
+    } catch {}
+  }
+  function beep(freq, dur, vol = 0.9) {
+    try {
+      if (!actx) unlockAudio();
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = "square"; o.frequency.value = freq;
+      g.gain.setValueAtTime(vol, actx.currentTime);
+      g.gain.setValueAtTime(vol, actx.currentTime + dur - 0.02);
+      g.gain.linearRampToValueAtTime(0.0001, actx.currentTime + dur);
+      o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + dur);
+    } catch {}
+  }
+  const buzz = (ms) => { try { navigator.vibrate && navigator.vibrate(ms); } catch {} };
+
+  let wakeLock = null;
+  async function keepAwake() { try { wakeLock = await navigator.wakeLock.request("screen"); } catch {} }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") { if (role) keepAwake(); syncClock(4); poll(); flush(); }
+  });
+
+  // ---------- actions ----------
+  function runnerName() { return $("runnerIn").value.trim().slice(0, 40); }
+  function rememberName(n) {
+    if (!n) return;
+    let names = []; try { names = JSON.parse(LS.getItem("sw_names") || "[]"); } catch {}
+    names = [n, ...names.filter(x => x !== n)].slice(0, 30);
+    LS.setItem("sw_names", JSON.stringify(names)); fillNames();
+  }
+  function fillNames() {
+    let names = []; try { names = JSON.parse(LS.getItem("sw_names") || "[]"); } catch {}
+    const dl = $("runnerList"); dl.textContent = "";
+    for (const n of names) { const o = document.createElement("option"); o.value = n; dl.appendChild(o); }
+  }
+
+  function startNow(tLocal) {
+    const runner = runnerName();
+    localStart = { runId: rid(), runner, startAt: toServer(tLocal), state: "running" };
+    send({ code, role: "starter", ...localStart });
+    rememberName(runner);
+    render();
+  }
+
+  function onBig(e) {
+    e.preventDefault();
+    const t = evNow(e);
+    unlockAudio();
+    const run = currentRun();
+    if (role === "starter") {
+      if (run.phase === "running" || pendingAuto) return;
+      if ($("autoStart").checked) {
+        beep(600, 0.18); buzz(60);
+        setTimeout(() => beep(600, 0.18), 450);
+        const wait = 1500 + Math.random() * 1500 + 450;
+        $("status").textContent = "היכון...";
+        $("bigBtn").disabled = true;
+        pendingAuto = setTimeout(() => {
+          pendingAuto = null;
+          beep(1200, 0.5); buzz(150);
+          startNow(localNow());
+        }, wait);
+      } else {
+        beep(1200, 0.5); buzz(150);
+        startNow(t);
+      }
+    } else if (role === "finisher") {
+      if (localStop && localNow() - localStop.pressedLocal < 1500) return; // ignore a double tap
+      buzz(80); beep(900, 0.08, 0.5);
+      if (run.phase === "running") {
+        lastStoppedRunId = run.runId;
+        localStop = { runId: run.runId, stopAt: toServer(t), pressedLocal: localNow() };
+        const s = { runId: run.runId, runner: run.runner, startAt: run.startAt };
+        commitStop(s);
+      } else {
+        // start not here yet (slow network): keep the press, attach it when the start arrives
+        localStop = { runId: null, stopAt: toServer(t), pressedLocal: localNow() };
+      }
+      render();
+    }
+  }
+
+  function onCancel() {
+    if (pendingAuto) { clearTimeout(pendingAuto); pendingAuto = null; render(); return; }
+    const run = currentRun();
+    if (!run.runId) return;
+    localStart = { runId: run.runId, runner: run.runner || "", startAt: null, state: "cancelled" };
+    send({ code, role: "starter", ...localStart });
+    if (run.phase === "done") send({ code, role: "delete", runId: run.runId });
+    render();
+  }
+
+  function onUndoStop() {
+    const run = currentRun();
+    if (run.phase !== "done") return;
+    localStop = null;
+    finisher = null;
+    send({ code, role: "finisher", runId: run.runId, stopAt: null });
+    send({ code, role: "delete", runId: run.runId });
+    render();
+  }
+
+  // ---------- render ----------
+  function render() {
+    if (!role) return;
+    const run = currentRun();
+    const big = $("bigBtn"), timer = $("timer"), status = $("status");
+    big.style.opacity = "1";
+    $("runnerShow").textContent = run.runner ? run.runner : "";
+    timer.classList.toggle("result", run.phase === "done");
+    $("cancelBtn").classList.toggle("hidden", !(role === "starter" && (run.phase !== "idle" || pendingAuto)));
+    $("undoStopBtn").classList.toggle("hidden", !(role === "finisher" && run.phase === "done"));
+    $("runnerPanel").classList.toggle("hidden", role !== "starter");
+
+    if (role === "starter") {
+      if (pendingAuto) { big.className = "big idle"; big.textContent = "היכון..."; big.disabled = true; return; }
+      if (run.phase === "running") {
+        big.className = "big idle"; big.textContent = "רץ... מחכה לסיום"; big.disabled = true;
+        status.textContent = "ממתין שהטלפון בקו הסיום יעצור";
+      } else {
+        big.className = "big go"; big.textContent = "הזנק"; big.disabled = offset === null;
+        status.textContent = run.phase === "done" ? "התוצאה נשמרה. אפשר להזניק את הרץ הבא"
+                            : offset === null ? "מחכה לסנכרון שעון..." : "מוכן להזנקה";
+      }
+    } else {
+      if (localStop && !localStop.runId) {
+        big.className = "big idle"; big.textContent = "נעצר, מחכה לנתון ההזנקה"; big.disabled = true;
+        status.textContent = "העצירה נשמרה בטלפון, התוצאה תופיע כשההזנקה תגיע";
+        timer.textContent = "...";
+        return;
+      }
+      if (run.phase === "running") {
+        big.className = "big stop"; big.textContent = "עצור"; big.disabled = false;
+        status.textContent = "רץ! לחץ ברגע שהוא חוצה את קו הסיום";
+      } else if (run.phase === "done") {
+        // still pressable: if the next start is late to arrive, the stop is kept for it
+        big.className = "big stop"; big.style.opacity = ".55"; big.textContent = "נעצר. ממתין לרץ הבא"; big.disabled = false;
+        status.textContent = "התוצאה נשמרה";
+      } else {
+        // still allow a press: if the start message is late, the stop is kept and attached later
+        big.className = "big stop"; big.style.opacity = ".55"; big.textContent = "ממתין להזנקה"; big.disabled = offset === null;
+        status.textContent = offset === null ? "מחכה לסנכרון שעון..." : "ממתין שהמזניק יזניק";
+      }
+    }
+    if (run.phase === "done") timer.textContent = fmt(run.stopAt - run.startAt);
+    else if (run.phase === "idle") timer.textContent = "0.00";
+  }
+
+  function tick() {
+    const run = role ? currentRun() : { phase: "idle" };
+    if (run.phase === "running") $("timer").textContent = fmt(serverNow() - run.startAt);
+    requestAnimationFrame(tick);
+  }
+
+  function renderHistory() {
+    const ul = $("hist"); ul.textContent = "";
+    if (!history.length) { const li = document.createElement("li"); li.className = "muted"; li.textContent = "אין עדיין תוצאות"; ul.appendChild(li); return; }
+    for (const h of history) {
+      const li = document.createElement("li");
+      const t = document.createElement("span"); t.className = "t"; t.textContent = fmt(h.ms);
+      const n = document.createElement("span"); n.className = "n"; n.textContent = h.runner || "ללא שם";
+      const hr = document.createElement("span"); hr.className = "h";
+      hr.textContent = new Date(h.startAt).toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" });
+      const d = document.createElement("button"); d.className = "del"; d.textContent = "מחק";
+      d.addEventListener("click", () => {
+        if (!d.classList.contains("armed")) { d.classList.add("armed"); d.textContent = "בטוח?"; setTimeout(() => { d.classList.remove("armed"); d.textContent = "מחק"; }, 3000); return; }
+        history = history.filter(x => x.runId !== h.runId); renderHistory();
+        send({ code, role: "delete", runId: h.runId });
+      });
+      li.append(t, n, hr, d); ul.appendChild(li);
+    }
+  }
+
+  // ---------- setup ----------
+  function enter(r) {
+    const c = $("codeIn").value.replace(/\D/g, "");
+    if (!/^[0-9]{4,6}$/.test(c)) { $("codeIn").focus(); $("codeIn").style.borderColor = "var(--stop)"; return; }
+    unlockAudio();
+    code = c; role = r;
+    LS.setItem("sw_code", code); LS.setItem("sw_role", role);
+    location.hash = code + "/" + (role === "starter" ? "start" : "finish");
+    $("setup").classList.add("hidden"); $("main").classList.remove("hidden");
+    $("codeShow").textContent = code;
+    $("whoAmI").textContent = role === "starter" ? "אתה המזניק" : "אתה בקו הסיום";
+    keepAwake(); fillNames(); render(); poll(); loadHistory();
+  }
+  $("roleStarter").addEventListener("click", () => enter("starter"));
+  $("roleFinisher").addEventListener("click", () => enter("finisher"));
+  $("newCodeBtn").addEventListener("click", () => { $("codeIn").value = String(Math.floor(1000 + Math.random() * 9000)); });
+  $("codeIn").addEventListener("input", (e) => { e.target.value = e.target.value.replace(/\D/g, ""); e.target.style.borderColor = ""; });
+  $("bigBtn").addEventListener("pointerdown", onBig);
+  $("bigBtn").addEventListener("contextmenu", (e) => e.preventDefault());
+  $("cancelBtn").addEventListener("click", onCancel);
+  $("undoStopBtn").addEventListener("click", onUndoStop);
+  $("switchBtn").addEventListener("click", () => {
+    role = ""; LS.removeItem("sw_role"); location.hash = "";
+    $("main").classList.add("hidden"); $("setup").classList.remove("hidden");
+  });
+  $("shareBtn").addEventListener("click", async () => {
+    const other = role === "starter" ? "finish" : "start";
+    const url = location.origin + location.pathname + "#" + code + "/" + other;
+    const text = "סטופר זוגי, קוד " + code + ": " + url;
+    try { if (navigator.share) { await navigator.share({ title: "סטופר זוגי", text, url }); return; } } catch { return; }
+    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+  });
+  $("copyBtn").addEventListener("click", async () => {
+    const lines = history.slice().reverse().map(h => (h.runner || "ללא שם") + "\t" + fmt(h.ms));
+    try { await navigator.clipboard.writeText(lines.join("\n")); $("copyBtn").textContent = "הועתק"; }
+    catch { $("copyBtn").textContent = "לא הצלחתי להעתיק"; }
+    setTimeout(() => $("copyBtn").textContent = "העתק הכל", 2000);
+  });
+
+  // Open from a shared link: #1234/start or #1234/finish
+  (function boot() {
+    const m = (location.hash || "").match(/^#(\d{4,6})\/(start|finish)$/);
+    if (m) { $("codeIn").value = m[1]; }
+    else if (LS.getItem("sw_code")) { $("codeIn").value = LS.getItem("sw_code"); }
+    if (m) {
+      // highlight the suggested role, but let the person tap it (needed to unlock sound)
+      (m[2] === "start" ? $("roleStarter") : $("roleFinisher")).style.borderColor = "var(--accent)";
+    }
+  })();
+
+  syncClock(12).then(() => { setInterval(() => syncClock(4), 20000); render(); });
+  flush();
+  pollLoop();
+  setInterval(loadHistory, 10000);
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

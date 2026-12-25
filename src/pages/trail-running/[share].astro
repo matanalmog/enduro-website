@@ -52,14 +52,14 @@ export function getStaticPaths() {
 
       <div id="ts-after" class="tr-share-after" hidden>
         <div class="tr-field">
-          <label for="ts-hide">כמה להסתיר בהתחלה ובסוף</label>
+          <label for="ts-hide">להסתיר את ההתחלה והסוף? (לא חובה)</label>
           <select id="ts-hide" aria-describedby="ts-hide-hint">
-            <option value="300" selected>לפחות 300 מטר</option>
+            <option value="0" selected>לא, לשלוח את כל המסלול</option>
+            <option value="300">לפחות 300 מטר</option>
             <option value="500">לפחות 500 מטר</option>
             <option value="1000">לפחות קילומטר</option>
-            <option value="0">לא להסתיר, זה לא ליד הבית</option>
           </select>
-          <p class="tr-hint" id="ts-hide-hint">ככה יש פחות סיכוי שיבינו מהמסלול איפה אתם גרים. מה שמוסתר לא נשלח, גם אם עברתם שם שוב באמצע הריצה.</p>
+          <p class="tr-hint" id="ts-hide-hint">המסלול יישלח ויפורסם בדיוק כמו שהוא בקובץ, כולל ההתחלה והסוף. יצאתם מהבית? אפשר להסתיר אותם כאן. מה שמוסתר לא נשלח, גם אם עברתם שם שוב באמצע הריצה.</p>
           <p class="tr-error" id="ts-hide-err" role="alert" hidden></p>
         </div>
 
