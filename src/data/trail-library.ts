@@ -16,10 +16,10 @@ export const WARNED = true;
 
 /**
  * המתג של "שלחו מסלול": הדף /trail-running/share/, הקישור אליו והסעיף במדיניות הפרטיות.
- * כבוי עד שנדע באיזו תוכנית של Netlify האתר נמצא. בתוכנית הישנה יש 100 הגשות בחודש לכל הטפסים יחד,
- * והצפה של מסלולים תבוא על חשבון פניות של מתאמנים.
+ * פתוח מ-25.12.2026. שום מסלול לא נכנס לספרייה לבד: כל הגשה נבדקת, ורק מה שתומר מאשר מתפרסם.
+ * false מוריד את הדף, את הקישור ואת הסעיף, למשל אם מגיעה הצפה של הגשות שפוגעת בטפסים של המתאמנים.
  */
-export const UPLOADS = false;
+export const UPLOADS = true;
 
 // annotate.py כותב את ההערות אחרי library.ts. בלעדיהן אסור להציג את המסלולים האלה
 if (WARNED && !(warnedData as { notes?: boolean }).notes) throw new Error("trail-warned.json בלי הערות: להריץ את scripts/trail-map/annotate.py");
