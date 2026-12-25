@@ -51,6 +51,9 @@ for (const radius of [300, 500, 1000])
     check(`הבית באמצע הדרך, ${radius}`, d >= radius, d.toFixed(0));
     check("הקו נחתך לשתי לולאות", out.pieces.length === 2, String(out.pieces.length));
   }
+// ברירת המחדל בדף: בלי הסתרה, והקו מתחיל ומסתיים בנקודות של הקובץ (עיגול של כמטר)
+const whole = clean(t, ends(t, 0), bounds).pieces;
+check("בלי הסתרה ההתחלה והסוף הם של הקובץ", dist(whole[0][0], t[0][0]) < 2 && dist(whole.at(-1)!.at(-1)!, t.at(-1)!.at(-1)!) < 2);
 check("בלי הסתרה הקו נשאר שלם", clean(t, ends(t, 0), bounds).pieces.length === 1 && Math.abs(clean(t, ends(t, 0), bounds).length / lengthOf(t) - 1) < 0.01);
 // מרכז העיגול שאפשר לשחזר מקצות הקו הוא לא הבית
 const guess = Array.from({ length: 300 }, () => newShift()).map((s) => 300 * s.by);

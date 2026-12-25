@@ -30,6 +30,7 @@ function init(form: HTMLFormElement) {
   let ready = false;
   let noMap = false;
   let job = 0;
+  // ברירת המחדל היא בלי הסתרה (0), ואז ל"הסתרת עוד מקום" יש 300 מטר משלו
   const around = () => Number(radius.value) || 300;
   let map: Promise<TrailMap | null> | null = null;
 
