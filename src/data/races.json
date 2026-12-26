@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T18:57:10.319Z",
+  "generatedAt": "2026-12-26T19:50:26.953Z",
   "sources": {
     "israel": [
       "realtiming.co.il",
@@ -17,60 +17,6 @@
     ]
   },
   "israel": [
-    {
-      "name": "אולטרה דזרט 8",
-      "region": "צפון מדבר יהודה",
-      "distanceLabel": "10, 21.1, 42.2 ק\"מ",
-      "date": "2026-12-25",
-      "link": "https://www.ultradesert.com/ud8/",
-      "source": "ultradesert.com",
-      "verifiedBy": [
-        "ultradesert.com"
-      ],
-      "discountCode": null,
-      "discountOrganizer": null,
-      "isNew": false
-    },
-    {
-      "name": "מרוץ באר יעקב",
-      "region": "מרכז",
-      "date": "2026-12-25",
-      "link": "https://www.3plus.co.il/b-y",
-      "source": "runpanel.co.il",
-      "distanceLabel": "2, 5, 10 ק\"מ",
-      "verifiedBy": [
-        "3plus.co.il"
-      ],
-      "discountCode": "enduro26",
-      "discountOrganizer": "3plus",
-      "isNew": false
-    },
-    {
-      "name": "מרוץ הגבורה",
-      "region": "",
-      "date": "2026-12-25",
-      "link": "https://ofaqim.shvoong.co.il/?page_id=3114",
-      "source": "runpanel.co.il",
-      "distanceLabel": "1.2, 5, 10, 21 ק\"מ",
-      "verifiedBy": [
-        "ofaqim.shvoong.co.il"
-      ],
-      "discountCode": "ENDURO",
-      "discountOrganizer": "Shvoong (לא כולל מקצי משפחות)",
-      "isNew": false
-    },
-    {
-      "name": "רצים על פתוח",
-      "region": "",
-      "date": "2026-12-25",
-      "link": "https://openrun.gold-fish.co.il/?utm_source=runpanel",
-      "source": "runpanel.co.il",
-      "distanceLabel": "2, 5, 10, 21 ק\"מ",
-      "verifiedBy": [],
-      "discountCode": null,
-      "discountOrganizer": null,
-      "isNew": false
-    },
     {
       "name": "מרתון טבריה",
       "region": "צפון",
@@ -347,9 +293,7 @@
       "link": "https://event.shvoong.co.il/events/%d7%9e%d7%a8%d7%95%d7%a5-%d7%9b%d7%a4%d7%a8-%d7%a1%d7%91%d7%90-2027/",
       "source": "runpanel.co.il",
       "distanceLabel": "2.5, 10 ק\"מ",
-      "verifiedBy": [
-        "event.shvoong.co.il"
-      ],
+      "verifiedBy": [],
       "discountCode": null,
       "discountOrganizer": null,
       "isNew": false
@@ -701,28 +645,6 @@
     }
   ],
   "international": [
-    {
-      "name": "Northern Marathon",
-      "region": "Bangladesh",
-      "date": "2026-12-25",
-      "link": "https://www.saidpurrunners.run",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "42.2 ק\"מ",
-      "discountCode": null,
-      "discountOrganizer": null,
-      "isNew": false
-    },
-    {
-      "name": "Dhaka Winter Half Marathon",
-      "region": "Bangladesh",
-      "date": "2026-12-25",
-      "link": "https://www.merchcommunication.com",
-      "source": "aims-worldrunning.org",
-      "distanceLabel": "21.1 ק\"מ",
-      "discountCode": null,
-      "discountOrganizer": null,
-      "isNew": false
-    },
     {
       "name": "Saquib Rizvi Memorial Cancer Awareness Half Marathon",
       "region": "India",
