@@ -89,8 +89,8 @@ export const trainingPlans: TrainingPlan[] = [
     price: "400 ש״ח",
     priceNote: "לחודש",
     image: {
-      src: "/images/action/trail-race-orchard-pack.jpg",
-      alt: "קבוצת רצים בתחרות חצי מרתון בשביל חקלאי מוצל",
+      src: "/images/gallery/winter-07.jpg",
+      alt: "רצים במרוץ כביש עירוני, קשת בענן ומגדלים ברקע",
     },
     freePlanImages: [
       { src: "/images/free-plans/half-marathon-month-1.png", alt: "תוכנית ריצה גנרית לחצי מרתון, חודש 1" },
