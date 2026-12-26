@@ -3,7 +3,8 @@ title: "הכנה מנטלית למרתון תל אביב 2027: תרגיל דיב
 description: "אימון מנטלי למרתון בלי שום קילומטר נוסף: דמיון קצר, משפט פעולה, תרגול בריצה קיימת ודרך לבדוק אם זה באמת עזר."
 focusKeyword: "הכנה מנטלית למרתון"
 keywords: ["הכנה מנטלית למרתון", "דיבור עצמי בריצה", "תוכנית אם ואז ריצה", "מרתון תל אביב 2027", "חוסן מנטלי למרתון"]
-ogImage: "/images/gallery/podium-02.jpg"
+ogImage: "/images/action/tomer-elite-race-pack.jpg"
+ogImageAlt: "תומר אלמוג רץ בדבוקה במרוץ כביש"
 publishDate: 2027-01-27
 weekNumber: 24
 draft: true

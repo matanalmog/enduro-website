@@ -2,7 +2,8 @@
 title: "הריצה הארוכה בהכנה למרתון תל אביב 2027: מה היא עושה ואיך מאריכים אותה נכון"
 description: "למה הריצה הארוכה היא האימון המרכזי בהכנה למרתון, איך מאריכים אותה בהדרגה, ואיך מתרגלים בה תדלוק ושתייה ליום המרוץ."
 focusKeyword: "ריצה ארוכה למרתון"
-ogImage: "/images/gallery/trail-04.jpg"
+ogImage: "/images/gallery/group-28.jpg"
+ogImageAlt: "חמישה רצים בריצה משותפת על כביש, עם קו צהוב בצד הדרך"
 publishDate: 2026-10-19
 weekNumber: 4
 draft: false

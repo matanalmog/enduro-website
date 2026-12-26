@@ -2,7 +2,8 @@
 title: "תדלוק בריצות הארוכות בהכנה למרתון תל אביב 2027: אימון הקיבה, ג'לים ושתייה"
 description: "כמה פחמימות לשעה צריך בריצה ארוכה, איך מתרגמים את זה לג'לים, איך מאמנים את הקיבה לפני המרוץ, ואיך ניגשים לשתייה ולמלחים בלי להגזים בכיוון השני."
 focusKeyword: "תדלוק בריצה ארוכה"
-ogImage: "/images/gallery/trail-08.jpg"
+ogImage: "/images/gallery/winter-12.jpg"
+ogImageAlt: "רץ ורצה על שביל סלול בעיר בשעת דמדומים"
 publishDate: 2026-11-07
 weekNumber: 10
 draft: false

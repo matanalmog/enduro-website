@@ -2,7 +2,8 @@
 title: "על מה כדאי לחשוב בזמן הריצה? נסו את זה פעמיים"
 description: "מיקוד בתנועה, בתחושות או בסביבה? מה אומר המחקר על קשב בריצה, ואיך בודקים בשתי ריצות קלות מה עובד בשבילכם."
 focusKeyword: "מיקוד קשב בריצה"
-ogImage: "/images/gallery/trail-05.jpg"
+ogImage: "/images/gallery/winter-08.jpg"
+ogImageAlt: "רץ מרוכז במרוץ ברחוב עירוני"
 draft: true
 keywords: ["מיקוד בריצה", "קשב בריצה", "ריצה רגועה", "תחושת מאמץ", "ריצה קלה"]
 publishDate: 2027-02-07
