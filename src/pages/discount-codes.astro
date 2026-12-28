@@ -2,6 +2,8 @@
 // עמוד קודי הנחה: מרוצים קרובים וציוד ריצה. אין כאן תוכן לעדכון ידני:
 // הקודים מ-src/data/discount-codes.json, והמרוצים והתאריכים מהלוח (src/data/races.json).
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { whatsappLink } from "../data/article-cta";
+import { whatsappTextFor } from "../data/whatsapp-messages";
 import { israelRaces, ruleFor } from "../data/race-codes";
 import { mainBenefits, moreBenefits } from "../data/equipment-benefits";
 
@@ -76,7 +78,7 @@ const hebrewDate = (iso: string) => iso.split("-").reverse().join(".");
   <section class="container section dc-help">
     <h2>הקוד לא עבד?</h2>
     <p>מארגנים מחליפים לפעמים קוד באמצע ההרשמה. כתבו לנו לאיזה מרוץ או חנות, ונבדוק.</p>
-    <a href="https://wa.me/972526982993" class="btn btn-primary" target="_blank" rel="noopener noreferrer" data-cta-location="discount-codes">שלחו וואטסאפ</a>
+    <a href={whatsappLink(whatsappTextFor(Astro.url.pathname))} class="btn btn-primary" target="_blank" rel="noopener noreferrer" data-cta-location="discount-codes">שלחו וואטסאפ</a>
   </section>
   <p class="sr-only" role="status" data-copy-status></p>
 </BaseLayout>

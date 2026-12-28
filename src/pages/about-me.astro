@@ -5,6 +5,8 @@
 // מ-wordpress_export.xml. תקנון הפרטיות נוקה מסעיפי "חנות אונליין" שאינם רלוונטיים יותר
 // (הוחלט שהחנות יורדת מהאתר, ראו README) ומפלייסהולדר "שם האתר שלכם" שנשאר לא-מלא במקור.
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { whatsappLink } from "../data/article-cta";
+import { whatsappTextFor } from "../data/whatsapp-messages";
 import TestimonialCard from "../components/TestimonialCard.astro";
 import SectionPhoto from "../components/SectionPhoto.astro";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
@@ -161,7 +163,7 @@ const schema = [
       </div>
       <div class="contact-actions">
         <a href="/free-plan/" class="btn btn-primary">השאירו פרטים</a>
-        <a href="https://wa.me/972526982993" class="btn btn-outline" target="_blank" rel="noopener noreferrer">שלחו וואטסאפ</a>
+        <a href={whatsappLink(whatsappTextFor(Astro.url.pathname))} class="btn btn-outline" target="_blank" rel="noopener noreferrer">שלחו וואטסאפ</a>
       </div>
     </div>
   </section>

@@ -3,6 +3,8 @@
 // כל עמוד מקבל H1/meta/FAQ/מחיר ייחודיים משלו (src/data/training-plans.ts) כדי למנוע
 // Duplicate Content — רק חלקי המבנה הכלליים ("מה כלול", "איך זה עובד") משותפים בכוונה.
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { whatsappLink } from "../../data/article-cta";
+import { whatsappTextFor } from "../../data/whatsapp-messages";
 import FaqItem from "../../components/FaqItem.astro";
 import SectionPhoto from "../../components/SectionPhoto.astro";
 import { trainingPlans, type TrainingPlan } from "../../data/training-plans";
@@ -62,7 +64,7 @@ const schema = plan.faq.length
       {plan.intro.map((p) => <p class="lead">{p}</p>)}
       <div class="hero-actions">
         <a href="/#lead-form" class="btn btn-primary">השאירו פרטים</a>
-        <a href="https://wa.me/972526982993" class="btn btn-outline" target="_blank" rel="noopener noreferrer">שלחו וואטסאפ</a>
+        <a href={whatsappLink(whatsappTextFor(Astro.url.pathname))} class="btn btn-outline" target="_blank" rel="noopener noreferrer">שלחו וואטסאפ</a>
       </div>
     </div>
   </section>
@@ -212,7 +214,7 @@ const schema = plan.faq.length
     <p>השאירו פרטים ונבנה יחד את התוכנית המתאימה לכם.</p>
     <div class="cta-actions">
       <a href="/#lead-form" class="btn btn-primary">השאירו פרטים</a>
-      <a href="https://wa.me/972526982993" class="btn btn-outline" target="_blank" rel="noopener noreferrer">שלחו וואטסאפ</a>
+      <a href={whatsappLink(whatsappTextFor(Astro.url.pathname))} class="btn btn-outline" target="_blank" rel="noopener noreferrer">שלחו וואטסאפ</a>
     </div>
   </section>
 </BaseLayout>

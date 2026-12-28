@@ -2,6 +2,8 @@
 // "אפליקציית אימון": הסבר על מערכת האימונים וסוגי האימונים, עם קישור לכניסה למערכת Final Surge.
 // התוכן נשלט מ-src/data/training-app.ts. הדף לא מיועד לחיפוש (noindex) עד שהטקסטים המפורטים יאושרו.
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { whatsappLink } from "../data/article-cta";
+import { whatsappTextFor } from "../data/whatsapp-messages";
 import AppBlocks from "../components/AppBlocks.astro";
 import { FINAL_SURGE_LOGIN_URL, systemItems, trainingTypes, qualityPrep } from "../data/training-app";
 ---
@@ -96,7 +98,7 @@ import { FINAL_SURGE_LOGIN_URL, systemItems, trainingTypes, qualityPrep } from "
     </section>
 
     <p class="help">
-      שאלה על אימון? <a href="https://wa.me/972526982993" rel="noopener">וואטסאפ 052-6982993</a>
+      שאלה על אימון? <a href={whatsappLink(whatsappTextFor(Astro.url.pathname))} rel="noopener">וואטסאפ 052-6982993</a>
     </p>
   </section>
 </BaseLayout>

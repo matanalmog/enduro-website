@@ -6,7 +6,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import ArticleMeta from "../../components/ArticleMeta.astro";
 import ArticleCta from "../../components/ArticleCta.astro";
 import RelatedArticles from "../../components/RelatedArticles.astro";
-import { articleWhatsappText } from "../../data/article-cta";
+import { articleWhatsappText } from "../../data/whatsapp-messages";
 import { articleSchema } from "../../data/structured-data";
 import { getCollection, render, type CollectionEntry } from "astro:content";
 
@@ -59,7 +59,7 @@ const schema = [
   publishedTime={post.data.publishDate}
   modifiedTime={post.data.updatedDate}
   schema={schema}
-  whatsappText={articleWhatsappText(post.data.title)}
+  whatsappText={articleWhatsappText("tlv", post.id, post.data.title)}
 >
   <article class="container post">
     <nav class="breadcrumb" aria-label="מיקום באתר"><a href="/tel-aviv-marathon/">הכנה למרתון תל אביב 2027</a> / שבוע {post.data.weekNumber}</nav>

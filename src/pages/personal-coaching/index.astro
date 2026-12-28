@@ -1,6 +1,8 @@
 ---
 // עמוד-שער ל"מאמן כושר אישי" — מפנה ל-4 העמודים (3 ערים + גיל שלישי; סעיף 2 באפיון).
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { whatsappLink } from "../../data/article-cta";
+import { whatsappTextFor } from "../../data/whatsapp-messages";
 import { personalCoachingPages } from "../../data/personal-coaching";
 
 const sortedPages = [...personalCoachingPages].sort((a, b) => a.order - b.order);
@@ -47,7 +49,7 @@ function getAudience(page: (typeof sortedPages)[number]) {
     <p>בואו נתחיל עוד היום, השאירו פרטים ונבנה יחד את התוכנית הנכונה.</p>
     <div class="cta-actions">
       <a href="/#lead-form" class="btn btn-primary">השאירו פרטים</a>
-      <a href="https://wa.me/972526982993" class="btn btn-outline" target="_blank" rel="noopener noreferrer">שלחו וואטסאפ</a>
+      <a href={whatsappLink(whatsappTextFor(Astro.url.pathname))} class="btn btn-outline" target="_blank" rel="noopener noreferrer">שלחו וואטסאפ</a>
     </div>
   </section>
 </BaseLayout>
