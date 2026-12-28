@@ -2,7 +2,9 @@ import { getStore } from "@netlify/blobs";
 
 // One session = one code shared by the starter phone and the finish phone.
 // Each phone writes only its own key, so the two never overwrite each other:
-//   <code>/starter   written by the starter  {runId, runner, startAt, state}
+//   <code>/starter   written by the starter  {runId, runner, startAt, state, startedAt, recent}
+//                    startedAt survives a cancel; recent = the runs before this one, newest first,
+//                    so a stop that arrives late can still find its own start
 //   <code>/finisher  written by the finisher {runId, stopAt}
 //   <code>/h/<runId> finished runs           {runId, runner, startAt, stopAt, ms}
 //   <code>/seen-starter, <code>/seen-finisher  presence heartbeat of each phone
@@ -72,11 +74,30 @@ export default async (req) => {
 
     if (body.role === "starter") {
       const state = ["armed", "running", "cancelled"].includes(body.state) ? body.state : "armed";
+      const startAt = state === "running" ? num(body.startAt) : null;
+      const prev = await s.get(`${code}/starter`, { type: "json" });
+      const recent = Array.isArray(prev?.recent) ? prev.recent : [];
+      const slim = (r) => ({ runId: r.runId, runner: r.runner, startedAt: r.startedAt ?? r.startAt ?? null, state: r.state });
+
+      // A late or repeated write about an older run must not replace the current one.
+      const older = prev && prev.runId !== runId ? recent.find((r) => r.runId === runId) : null;
+      if (older) {
+        if (state === "cancelled" && older.state !== "cancelled") {
+          older.state = "cancelled";
+          await s.setJSON(`${code}/starter`, prev);
+        }
+        return json({ ok: true, rec: prev });
+      }
+      if (prev && prev.runId === runId && prev.state === "cancelled") return json({ ok: true, rec: prev });
+
+      const same = prev && prev.runId === runId;
       const rec = {
         runId,
         runner: cleanName(body.runner),
-        startAt: state === "running" ? num(body.startAt) : null,
+        startAt,
         state,
+        startedAt: startAt ?? (same ? slim(prev).startedAt : null),
+        recent: (same || !prev ? recent : [slim(prev), ...recent]).slice(0, 20),
         writtenAt: Date.now(),
       };
       await s.setJSON(`${code}/starter`, rec);
@@ -93,7 +114,19 @@ export default async (req) => {
       const startAt = num(body.startAt);
       const stopAt = num(body.stopAt);
       if (startAt === null || stopAt === null || stopAt <= startAt) return json({ error: "bad times" }, 400);
-      const rec = { runId, runner: cleanName(body.runner), startAt, stopAt, ms: stopAt - startAt };
+      // a name typed in the results list wins over the name sent with the stop
+      const old = await s.get(`${code}/h/${runId}`, { type: "json" });
+      const rec = { runId, runner: old?.named ? old.runner : cleanName(body.runner), startAt, stopAt, ms: stopAt - startAt };
+      if (old?.named) rec.named = true;
+      await s.setJSON(`${code}/h/${runId}`, rec);
+      return json({ ok: true, rec });
+    }
+
+    if (body.role === "rename") {
+      const rec = await s.get(`${code}/h/${runId}`, { type: "json" });
+      if (!rec) return json({ ok: true, rec: null }); // deleted meanwhile, do not bring it back
+      rec.runner = cleanName(body.runner);
+      rec.named = true;
       await s.setJSON(`${code}/h/${runId}`, rec);
       return json({ ok: true, rec });
     }
