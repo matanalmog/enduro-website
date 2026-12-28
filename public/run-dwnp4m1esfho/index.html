@@ -181,7 +181,10 @@
   .hist .rank{width:30px;height:30px;border-radius:10px;background:#eef1f6;display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--ink2);flex:none}
   .hist .t{direction:ltr;font-weight:800;font-size:22px;min-width:84px;text-align:left;font-variant-numeric:tabular-nums}
   .hist .n{flex:1;min-width:0}
-  .hist .n b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hist .n input{display:block;width:100%;min-height:40px;font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:#f7f9fc;
+    border:2px solid var(--line);border-radius:10px;padding:5px 10px;outline:none;text-overflow:ellipsis}
+  .hist .n input::placeholder{color:var(--muted);font-weight:500;opacity:1}
+  .hist .n input:focus{border-color:var(--ink);background:#fff}
   .hist .n small{color:var(--muted);font-size:12px}
   .hist .del{background:none;border:2px solid var(--line);border-radius:10px;padding:5px 10px;font-size:13px;font-weight:700;color:var(--muted)}
   .hist .del.armed{border-color:var(--stop);color:var(--stop)}
@@ -361,6 +364,8 @@
       await new Promise(r => setTimeout(r, 120));
     }
   }
+  let syncing = false;                      // the first sync failed (no network): retry as soon as the server answers
+  function syncSoon() { if (syncing) return; syncing = true; syncClock(4).finally(() => { syncing = false; render(); }); }
   const serverNow = () => localNow() + (offset ?? 0);
   const toServer = (localT) => localT + (offset ?? 0);
 
@@ -370,11 +375,14 @@
   let starter = null, finisher = null;     // last records from server
   let seen = { starter: null, finisher: null }, serverAtPoll = null, localAtPoll = null;
   let localStart = null;                    // my own start (starter) before server echoes it
-  let localStop = null;                     // my own stop {runId|null, stopAt}
+  // Finisher presses live in localStorage per code, so a reload or a killed tab does not lose them.
+  let waiting = [];                         // presses with no start yet: {stopAt (server time) | null, local}
+  let myStops = {};                         // runId -> stopAt, runs this phone stopped
+  let lastPressLocal = -1e9;                // for ignoring a double tap
+  let historyLoaded = false;
   let history = [];
   let netOk = null;
   let pendingAuto = null;                   // timer id for auto-start
-  let lastStoppedRunId = null;              // finisher: last run this phone stopped
   let freshRunId = null;
 
   const fmt = (ms) => {
@@ -414,11 +422,11 @@
         try {
           const r = await fetch("api/session", { method: "POST", headers: { "content-type": "application/json" },
             body: JSON.stringify(p), signal: ctl.signal });
-          ok = r.ok || (r.status >= 400 && r.status < 500); // 4xx: drop, retrying will not help
+          ok = r.ok || (r.status >= 400 && r.status < 500 && ![408, 425, 429].includes(r.status)); // other 4xx: drop, retrying will not help
         } catch { ok = false; } finally { clearTimeout(to); }
         if (!ok) { setNet(false); render(); await new Promise(r => setTimeout(r, 1000)); continue; }
         setNet(true); outbox.shift(); saveOutbox();
-        if (p.role === "result" || p.role === "delete") loadHistory();
+        if (p.role === "result" || p.role === "delete" || p.role === "rename") loadHistory();
         render();
       }
     } finally { flushing = false; }
@@ -449,12 +457,16 @@
 
   async function poll() {
     if (!code) return;
+    const askedCode = code;
     const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 5000);
     try {
       const r = await fetch("api/session?code=" + code + "&r=" + Math.random(), { cache: "no-store", signal: ctl.signal });
       if (!r.ok) throw 0;
       const j = await r.json();
+      if (code !== askedCode) return;
       setNet(true);
+      if (offset === null) syncSoon();
+      if (waiting.length && !historyLoaded) await loadHistory();
       const prevStopRun = finisher && finisher.stopAt ? finisher.runId : null;
       starter = j.starter; finisher = j.finisher;
       seen = j.seen || { starter: null, finisher: null };
@@ -473,10 +485,14 @@
   }
   async function loadHistory() {
     if (!code) return;
+    const askedCode = code;
     try {
       const r = await fetch("api/session?code=" + code + "&history=1&r=" + Math.random(), { cache: "no-store" });
       if (!r.ok) return;
-      const j = await r.json(); history = j.history || []; renderHistory();
+      const j = await r.json(); if (code !== askedCode) return;
+      history = j.history || []; historyLoaded = true;
+      for (const p of outbox) if (p.role === "rename") { const h = history.find(x => x.runId === p.runId); if (h) h.runner = p.runner; }
+      renderHistory();
     } catch {}
   }
 
@@ -490,31 +506,91 @@
     }
     let stopAt = null;
     if (finisher && finisher.runId === s.runId && finisher.stopAt) stopAt = finisher.stopAt;
-    if (role === "finisher" && localStop && localStop.runId === s.runId) stopAt = localStop.stopAt;
+    if (role === "finisher" && myStops[s.runId]) stopAt = myStops[s.runId];
     if (stopAt) return { phase: "done", runner: s.runner, runId: s.runId, startAt: s.startAt, stopAt };
     return { phase: "running", runner: s.runner, runId: s.runId, startAt: s.startAt };
   }
 
-  // Finisher pressed stop before the start reached this phone: attach the stop to the run once it arrives.
+  const stopsKey = () => "sw_stops_" + code;
+  function saveStops() {
+    const ids = Object.keys(myStops); for (const id of ids.slice(0, -40)) delete myStops[id];
+    try { LS.setItem(stopsKey(), JSON.stringify({ waiting, myStops })); } catch {}
+  }
+  function loadStops() {
+    let d = null; try { d = JSON.parse(LS.getItem(stopsKey()) || "null"); } catch {}
+    const old = Date.now() - 12 * 3600 * 1000;
+    waiting = ((d && d.waiting) || []).filter(w => w.local > old);
+    myStops = (d && d.myStops) || {};
+  }
+
+  // Every run the server knows about, oldest first. startedAt is kept for cancelled runs too.
+  function knownRuns() {
+    if (!starter) return [];
+    return [starter, ...(starter.recent || [])]
+      .map(r => ({ runId: r.runId, runner: r.runner || "", startAt: r.startedAt || r.startAt, state: r.state, cancelledAt: r.cancelledAt }))
+      .filter(r => r.startAt).sort((x, y) => x.startAt - y.startAt);
+  }
+  // Was this run still on at that moment? A cancel pressed AFTER the stop (the starter never got the stop and
+  // cancelled just to move on) does not erase a real result. cancelledAt 0 = the result was deleted on purpose.
+  const wasOn = (r, t) => r.state === "running" || (r.state === "cancelled" && (r.cancelledAt == null || r.cancelledAt >= t));
+  const isStopped = (id) => !!myStops[id] || !!(finisher && finisher.runId === id && finisher.stopAt) || history.some(h => h.runId === id);
+
   function reconcile() {
     if (role === "starter" && localStart && starter && starter.runId === localStart.runId && starter.state === localStart.state) {
       localStart = null; // server has it
     }
-    if (role === "finisher" && localStop && !localStop.runId) {
-      if (starter && starter.state === "running" && starter.startAt && starter.startAt < localStop.stopAt
-          && starter.runId !== lastStoppedRunId
-          && !(finisher && finisher.runId === starter.runId && finisher.stopAt)) {
-        localStop.runId = starter.runId; lastStoppedRunId = starter.runId;
-        commitStop(starter);
-      } else if (localNow() - localStop.pressedLocal > 15000) {
-        localStop = null; // no start came, ignore the stray press
-        logEvent("me", "העצירה בוטלה: לא הגיעה הזנקה תוך 15 שניות");
+    if (role !== "finisher") return;
+    // the stop was undone from another phone
+    if (finisher && !finisher.stopAt && myStops[finisher.runId] && !pendingFor(finisher.runId)) { delete myStops[finisher.runId]; saveStops(); }
+    moveWrongStops();
+    matchWaiting();
+  }
+
+  // A stop belongs to the last start before it. While this phone was offline it may have shown an old run:
+  // if that run was cancelled before the stop and a newer one had already started, the stop is the newer run's.
+  function moveWrongStops() {
+    const runs = knownRuns();
+    for (const [id, stopAt] of Object.entries(myStops)) {
+      const mine = runs.find(r => r.runId === id);
+      if (!mine || wasOn(mine, stopAt)) continue;
+      if (history.some(h => h.runId === id) && !pendingFor(id)) { // cancelled before the stop: no result
+        history = history.filter(h => h.runId !== id); renderHistory();
+        send({ code, role: "delete", runId: id });
       }
+      const right = runs.filter(r => r.startAt < stopAt).pop();
+      if (!right || right.runId === id || !wasOn(right, stopAt) || isStopped(right.runId)) continue;
+      delete myStops[id];
+      send({ code, role: "delete", runId: id });
+      attachStop(right, stopAt);
     }
   }
-  function commitStop(s) {
-    send({ code, role: "finisher", runId: s.runId, stopAt: localStop.stopAt });
-    send({ code, role: "result", runId: s.runId, runner: s.runner || "", startAt: s.startAt, stopAt: localStop.stopAt });
+
+  // Presses made before the start reached this phone. Starts arrive in order, so once a start LATER than
+  // the press is here and the press still has no run, it was a stray press. Until then it waits.
+  function matchWaiting() {
+    if (!waiting.length || offset === null || !historyLoaded) return;
+    const runs = knownRuns(), keep = [];
+    for (const w of waiting) {
+      if (w.stopAt === null) w.stopAt = toServer(w.local);
+      const run = runs.filter(r => r.startAt < w.stopAt).pop();
+      if (run && wasOn(run, w.stopAt) && !isStopped(run.runId)) attachStop(run, w.stopAt);
+      else if (runs.some(r => r.startAt > w.stopAt)) logEvent("me", "הלחיצה מ-" + clock(w.stopAt) + " לא נספרה: אין הזנקה שמתאימה לה");
+      else keep.push(w);
+    }
+    waiting = keep; saveStops();
+  }
+  function attachStop(run, stopAt) {
+    commitStop(run, stopAt);
+    const res = fmt(stopAt - run.startAt);
+    flash("done", res, runnerLabel(run.runner) + ": העצירה שלך נקלטה");
+    logEvent("me", "ההזנקה הגיעה. " + runnerLabel(run.runner) + " " + res);
+    freshRunId = run.runId;
+  }
+  function commitStop(run, stopAt) {
+    delete myStops[run.runId]; myStops[run.runId] = stopAt; saveStops();
+    // the finisher record is about the current run only; an older run needs just its result
+    if (starter && starter.runId === run.runId) send({ code, role: "finisher", runId: run.runId, stopAt });
+    send({ code, role: "result", runId: run.runId, runner: run.runner || "", startAt: run.startAt, stopAt });
   }
   const pendingFor = (runId) => outbox.some(p => p.runId === runId);
 
@@ -545,11 +621,11 @@
         flash("info", "יצא לדרך!", runnerLabel(run.runner) + " רץ, היכון לעצור");
         beep(880, 0.12, 0.6); buzz([60, 60, 60]);
       }
-      if (obs.cancelled && !lastObs.cancelled) {
+      const kept = obs.cancelled && myStops[obs.runId] && knownRuns().some(r => r.runId === obs.runId && wasOn(r, myStops[obs.runId]));
+      if (obs.cancelled && !lastObs.cancelled && !kept) {
         logEvent("peer", "המזניק ביטל את ההזנקה");
         flash("bad", "ההזנקה בוטלה", "המזניק ביטל. מחכים להזנקה חדשה");
         buzz([200, 80, 200]);
-        if (localStop && !localStop.runId) localStop = null;
       }
     } else {
       if (obs.phase === "done" && (changedRun || lastObs.phase !== "done") && obs.runId) {
@@ -643,6 +719,7 @@
   function onBig(e) {
     e.preventDefault();
     const t = evNow(e);
+    if ($("hist").contains(document.activeElement)) document.activeElement.blur(); // save a name that is being typed
     unlockAudio();
     const run = currentRun();
     if (role === "starter") {
@@ -666,24 +743,24 @@
         startNow(t);
       }
     } else if (role === "finisher") {
-      if (offset === null) return;
-      if (localStop && localNow() - localStop.pressedLocal < 1500) return; // ignore a double tap
+      if (localNow() - lastPressLocal < 1500) return; // ignore a double tap
+      lastPressLocal = localNow();
       ripple(e);
       buzz([90, 40, 90]); beep(900, 0.1, 0.6);
-      if (run.phase === "running") {
-        lastStoppedRunId = run.runId;
-        localStop = { runId: run.runId, stopAt: toServer(t), pressedLocal: localNow() };
-        commitStop({ runId: run.runId, runner: run.runner, startAt: run.startAt });
-        const res = fmt(localStop.stopAt - run.startAt);
+      if (run.phase === "running" && offset !== null && !waiting.length) {
+        const stopAt = toServer(t);
+        commitStop(run, stopAt);
+        const res = fmt(stopAt - run.startAt);
         flash("stop", res, "עצרת את " + runnerLabel(run.runner));
         logEvent("me", "אתה עצרת: " + runnerLabel(run.runner) + " " + res);
-        lastObs = { runId: run.runId, phase: "done", cancelled: false, stopAt: localStop.stopAt, peer: peerOnline() };
+        lastObs = { runId: run.runId, phase: "done", cancelled: false, stopAt, peer: peerOnline() };
         freshRunId = run.runId;
       } else {
-        // start not here yet (slow network): keep the press, attach it when the start arrives
-        localStop = { runId: null, stopAt: toServer(t), pressedLocal: localNow() };
-        flash("stop", "נעצר", "רגע העצירה נשמר. מחכה להזנקה");
-        logEvent("me", "אתה עצרת לפני שההזנקה הגיעה. מחכה לה");
+        // the start (or the clock sync) is not here yet: keep the press until it can be matched
+        waiting.push({ stopAt: offset === null ? null : toServer(t), local: t });
+        saveStops();
+        flash("stop", "נשמר", "הזמן נשמר. מחכים להזנקה");
+        logEvent("me", "לחצת עצור. הזמן נשמר, מחכים להזנקה");
       }
       heartbeat(true);
       render();
@@ -694,7 +771,8 @@
     if (pendingAuto) { clearTimeout(pendingAuto); pendingAuto = null; logEvent("me", "ביטלת את ההיכון"); render(); return; }
     const run = currentRun();
     if (!run.runId) return;
-    localStart = { runId: run.runId, runner: run.runner || "", startAt: null, state: "cancelled" };
+    localStart = { runId: run.runId, runner: run.runner || "", startAt: null, state: "cancelled",
+      cancelledAt: run.phase === "done" ? 0 : offset === null ? null : serverNow() };
     send({ code, role: "starter", ...localStart });
     if (run.phase === "done") send({ code, role: "delete", runId: run.runId });
     logEvent("me", "ביטלת את ההזנקה של " + runnerLabel(run.runner));
@@ -705,11 +783,17 @@
   }
 
   function onUndoStop() {
+    if (waiting.length) {
+      waiting.pop(); saveStops();
+      logEvent("me", "ביטלת את הלחיצה האחרונה");
+      toast("הלחיצה בוטלה");
+      render(); return;
+    }
     const run = currentRun();
     if (run.phase !== "done") return;
-    localStop = null;
+    delete myStops[run.runId]; saveStops();
+    history = history.filter(h => h.runId !== run.runId);
     finisher = null;
-    lastStoppedRunId = null;
     send({ code, role: "finisher", runId: run.runId, stopAt: null });
     send({ code, role: "delete", runId: run.runId });
     logEvent("me", "ביטלת את העצירה. השעון ממשיך לרוץ");
@@ -747,10 +831,12 @@
     renderConn();
     const run = currentRun();
     const pOn = peerOnline();
-    $("runnerShow").textContent = run.phase !== "idle" && run.runner ? run.runner : (role === "starter" ? "" : "");
+    const saved = run.phase === "done" && history.find(h => h.runId === run.runId);
+    $("runnerShow").textContent = saved ? saved.runner : run.phase !== "idle" && run.runner ? run.runner : "";
     $("cancelBtn").classList.toggle("hidden", !(role === "starter" && (run.phase !== "idle" || pendingAuto)));
     $("cancelBtn").textContent = run.phase === "done" ? "מחק את התוצאה" : pendingAuto ? "בטל היכון" : "הזנקה שגויה, בטל";
-    $("undoStopBtn").classList.toggle("hidden", !(role === "finisher" && run.phase === "done" && !(localStop && !localStop.runId)));
+    $("undoStopBtn").classList.toggle("hidden", !(role === "finisher" && (run.phase === "done" || waiting.length)));
+    $("undoStopBtn").textContent = waiting.length ? "בטל את הלחיצה" : "בטל את העצירה";
     $("runnerPanel").classList.toggle("hidden", role !== "starter" || run.phase === "running" || !!pendingAuto);
     const peerName = role === "starter" ? "קו הסיום" : "המזניק";
     const peerWarn = pOn ? "" : peerName + " עוד לא מחובר";
@@ -775,17 +861,18 @@
         setBig("go", "הזנק", peerWarn || ($("autoStart").checked ? "צפצוף היכון, ואז יציאה אקראית" : "לחץ ברגע היציאה"), false); setTimer("0.00");
       }
     } else {
-      if (offset === null) {
-        setStage("sync", "מתחבר...", "מסנכרן שעון עם השרת");
-        setBig("wait", "רגע...", "מתחבר לשרת", true); setTimer("0.00");
-      } else if (localStop && !localStop.runId) {
-        setStage("pending", "עצרת", "שמרתי את רגע העצירה. התוצאה תופיע כשההזנקה תגיע");
-        setBig("wait", "נעצר", "מחכה לנתון מהמזניק", true); setTimer("...");
+      if (waiting.length) {
+        const w = waiting[waiting.length - 1];
+        setStage("pending", "הלחיצה נשמרה", "לחצת ב-" + clock(w.stopAt === null ? w.local : w.stopAt) + ". התוצאה תופיע כשההזנקה תגיע");
+        setBig("stop soft", "עצור", waiting.length > 1 ? waiting.length + " לחיצות שמורות" : "לחיצה בטעות? בטל למטה", false); setTimer("...");
+      } else if (offset === null) {
+        setStage("sync", "מתחבר...", "אפשר לעצור גם עכשיו, הזמן נשמר בטלפון");
+        setBig("stop soft", "עצור", "מתחבר לשרת", false); setTimer("0.00");
       } else if (run.phase === "running") {
         setStage("running", "רץ", "הוזנק ב-" + clock(run.startAt) + ". לחץ כשהוא חוצה את הקו");
         setBig("stop", "עצור", runnerLabel(run.runner) + " בדרך אליך", false);
       } else if (run.phase === "done") {
-        const mine = localStop && localStop.runId === run.runId;
+        const mine = !!myStops[run.runId];
         setStage("done", "הסתיים", (mine ? "אתה עצרת" : "נעצר") + " ב-" + clock(run.stopAt) + ". התוצאה נשמרה");
         setBig("stop soft", "ממתין לרץ הבא", "אם הרץ הבא כבר יצא, לחץ לעצור", false);
         setTimer(fmt(run.stopAt - run.startAt));
@@ -811,8 +898,8 @@
     // delivery confirmation for my last press
     const ack = $("ack"); const run = currentRun(); const p = peer();
     let txt = "", cls = "";
-    if (role === "finisher" && localStop && !localStop.runId) {
-      txt = "רגע העצירה שמור בטלפון. מחכה להזנקה"; cls = "pend";
+    if (role === "finisher" && waiting.length) {
+      txt = "הזמן שמור בטלפון. מחכים להזנקה"; cls = "pend";
     } else if (role === "starter" && run.runId && (run.phase === "running" || run.phase === "done")) {
       if (pendingFor(run.runId) || localStart) { txt = "שולח לשרת..."; cls = "pend"; }
       else if (p && p.seenRun === run.runId) { txt = "✓ קו הסיום קיבל את ההזנקה"; cls = "ok"; }
@@ -835,13 +922,22 @@
 
   function tick() {
     const run = role ? currentRun() : { phase: "idle" };
-    if (run.phase === "running" && !(localStop && !localStop.runId)) setTimer(fmt(serverNow() - run.startAt));
+    if (run.phase === "running" && offset !== null && !(role === "finisher" && waiting.length)) setTimer(fmt(serverNow() - run.startAt));
     requestAnimationFrame(tick);
   }
   setInterval(() => { if (role) { renderConn(); const on = peerOnline(); if (on !== wasPeerOnline && lastObs) { observe(); render(); } } }, 1000);
 
+  function renameResult(runId, value) {
+    const name = value.trim().slice(0, 40), h = history.find(x => x.runId === runId);
+    if (!h || name === (h.runner || "")) return;
+    h.runner = name;
+    send({ code, role: "rename", runId, runner: name });
+    rememberName(name); render();
+  }
   function renderHistory() {
-    const ul = $("hist"); ul.textContent = "";
+    const ul = $("hist");
+    if (ul.contains(document.activeElement) && document.activeElement.tagName === "INPUT") return; // someone is typing a name; drawn again on blur
+    ul.textContent = "";
     if (!history.length) { const li = document.createElement("li"); li.className = "empty"; li.textContent = "אין עדיין תוצאות"; ul.appendChild(li); return; }
     history.forEach((h, idx) => {
       const li = document.createElement("li");
@@ -849,7 +945,12 @@
       const rk = document.createElement("span"); rk.className = "rank"; rk.textContent = history.length - idx;
       const t = document.createElement("span"); t.className = "t"; t.textContent = fmt(h.ms);
       const n = document.createElement("span"); n.className = "n";
-      const nb = document.createElement("b"); nb.textContent = h.runner || "ללא שם";
+      const nb = document.createElement("input");
+      nb.type = "text"; nb.maxLength = 40; nb.placeholder = "הוסף שם"; nb.autocomplete = "off"; nb.enterKeyHint = "done";
+      nb.setAttribute("list", "runnerList"); nb.setAttribute("aria-label", "שם הרץ לתוצאה " + fmt(h.ms));
+      nb.value = h.runner || "";
+      nb.addEventListener("keydown", (e) => { if (e.key === "Enter") nb.blur(); });
+      nb.addEventListener("blur", () => { renameResult(h.runId, nb.value); setTimeout(renderHistory, 0); });
       const ns = document.createElement("small"); ns.textContent = "יצא ב-" + clock(h.startAt);
       n.append(nb, ns);
       const d = document.createElement("button"); d.className = "del"; d.textContent = "מחק";
@@ -871,6 +972,7 @@
       toast("צריך קוד של 4 ספרות לפחות"); return;
     }
     unlockAudio(); buzz(30);
+    if (c !== code) localStart = null;
     code = c; role = r;
     LS.setItem("sw_code", code); LS.setItem("sw_role", role);
     location.hash = code + "/" + (role === "starter" ? "start" : "finish");
@@ -882,6 +984,7 @@
     $("roleSmall").textContent = role === "starter" ? "התפקיד שלך · קו הזינוק" : "התפקיד שלך · קו הסיום";
     $("roleBig").textContent = role === "starter" ? "אתה המזניק" : "אתה המסיים";
     events = []; lastObs = null;
+    starter = finisher = null; history = []; historyLoaded = false; renderHistory(); loadStops();
     logEvent("sys", "נכנסת כ" + (role === "starter" ? "מזניק" : "מסיים") + " בקוד " + code);
     window.scrollTo(0, 0);
     keepAwake(); fillNames(); heartbeat(true); render(); poll(); loadHistory();
