@@ -39,7 +39,7 @@ const byPath: Record<string, string> = {
   "/kids-coaching/herzliya/": "לשמוע על אימון אישי לילדים ולנוער בהרצליה.",
   "/kids-coaching/tel-aviv/": "לשמוע על אימון אישי לילדים ולנוער בתל אביב.",
   "/kids-coaching/athletics-groups/": "לשמוע על קבוצת אתלטיקה לילדים.",
-  "/kids-coaching/football-conditioning/": "לשמוע על אימון לכדורגלנים צעירים.",
+  "/kids-coaching/football-conditioning/": "לשמוע על פיתוח יכולות אתלטיות לכדורגלנים.",
 
   "/races/": RACE_HELP,
   "/discount-codes/": RACE_HELP,
