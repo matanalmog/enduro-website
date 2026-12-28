@@ -527,9 +527,12 @@
   function knownRuns() {
     if (!starter) return [];
     return [starter, ...(starter.recent || [])]
-      .map(r => ({ runId: r.runId, runner: r.runner || "", startAt: r.startedAt || r.startAt, state: r.state }))
+      .map(r => ({ runId: r.runId, runner: r.runner || "", startAt: r.startedAt || r.startAt, state: r.state, cancelledAt: r.cancelledAt }))
       .filter(r => r.startAt).sort((x, y) => x.startAt - y.startAt);
   }
+  // Was this run still on at that moment? A cancel pressed AFTER the stop (the starter never got the stop and
+  // cancelled just to move on) does not erase a real result. cancelledAt 0 = the result was deleted on purpose.
+  const wasOn = (r, t) => r.state === "running" || (r.state === "cancelled" && (r.cancelledAt == null || r.cancelledAt >= t));
   const isStopped = (id) => !!myStops[id] || !!(finisher && finisher.runId === id && finisher.stopAt) || history.some(h => h.runId === id);
 
   function reconcile() {
@@ -544,18 +547,18 @@
   }
 
   // A stop belongs to the last start before it. While this phone was offline it may have shown an old run:
-  // if that run was cancelled and a newer one had already started, the stop is the newer run's.
+  // if that run was cancelled before the stop and a newer one had already started, the stop is the newer run's.
   function moveWrongStops() {
     const runs = knownRuns();
     for (const [id, stopAt] of Object.entries(myStops)) {
       const mine = runs.find(r => r.runId === id);
-      if (!mine || mine.state !== "cancelled") continue;
-      if (history.some(h => h.runId === id) && !pendingFor(id)) { // a cancelled start has no result
+      if (!mine || wasOn(mine, stopAt)) continue;
+      if (history.some(h => h.runId === id) && !pendingFor(id)) { // cancelled before the stop: no result
         history = history.filter(h => h.runId !== id); renderHistory();
         send({ code, role: "delete", runId: id });
       }
       const right = runs.filter(r => r.startAt < stopAt).pop();
-      if (!right || right.runId === id || right.state !== "running" || isStopped(right.runId)) continue;
+      if (!right || right.runId === id || !wasOn(right, stopAt) || isStopped(right.runId)) continue;
       delete myStops[id];
       send({ code, role: "delete", runId: id });
       attachStop(right, stopAt);
@@ -570,7 +573,7 @@
     for (const w of waiting) {
       if (w.stopAt === null) w.stopAt = toServer(w.local);
       const run = runs.filter(r => r.startAt < w.stopAt).pop();
-      if (run && run.state === "running" && !isStopped(run.runId)) attachStop(run, w.stopAt);
+      if (run && wasOn(run, w.stopAt) && !isStopped(run.runId)) attachStop(run, w.stopAt);
       else if (runs.some(r => r.startAt > w.stopAt)) logEvent("me", "הלחיצה מ-" + clock(w.stopAt) + " לא נספרה: אין הזנקה שמתאימה לה");
       else keep.push(w);
     }
@@ -618,7 +621,8 @@
         flash("info", "יצא לדרך!", runnerLabel(run.runner) + " רץ, היכון לעצור");
         beep(880, 0.12, 0.6); buzz([60, 60, 60]);
       }
-      if (obs.cancelled && !lastObs.cancelled) {
+      const kept = obs.cancelled && myStops[obs.runId] && knownRuns().some(r => r.runId === obs.runId && wasOn(r, myStops[obs.runId]));
+      if (obs.cancelled && !lastObs.cancelled && !kept) {
         logEvent("peer", "המזניק ביטל את ההזנקה");
         flash("bad", "ההזנקה בוטלה", "המזניק ביטל. מחכים להזנקה חדשה");
         buzz([200, 80, 200]);
@@ -767,7 +771,8 @@
     if (pendingAuto) { clearTimeout(pendingAuto); pendingAuto = null; logEvent("me", "ביטלת את ההיכון"); render(); return; }
     const run = currentRun();
     if (!run.runId) return;
-    localStart = { runId: run.runId, runner: run.runner || "", startAt: null, state: "cancelled" };
+    localStart = { runId: run.runId, runner: run.runner || "", startAt: null, state: "cancelled",
+      cancelledAt: run.phase === "done" ? 0 : offset === null ? null : serverNow() };
     send({ code, role: "starter", ...localStart });
     if (run.phase === "done") send({ code, role: "delete", runId: run.runId });
     logEvent("me", "ביטלת את ההזנקה של " + runnerLabel(run.runner));

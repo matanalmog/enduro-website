@@ -2,8 +2,10 @@ import { getStore } from "@netlify/blobs";
 
 // One session = one code shared by the starter phone and the finish phone.
 // Each phone writes only its own key, so the two never overwrite each other:
-//   <code>/starter   written by the starter  {runId, runner, startAt, state, startedAt, recent}
-//                    startedAt survives a cancel; recent = the runs before this one, newest first,
+//   <code>/starter   written by the starter  {runId, runner, startAt, state, startedAt, cancelledAt, recent}
+//                    startedAt survives a cancel; cancelledAt = when cancel was pressed (server clock),
+//                    0 = the result was deleted on purpose. A stop before cancelledAt is a real result.
+//                    recent = the runs before this one, newest first,
 //                    so a stop that arrives late can still find its own start
 //   <code>/finisher  written by the finisher {runId, stopAt}
 //   <code>/h/<runId> finished runs           {runId, runner, startAt, stopAt, ms}
@@ -77,13 +79,15 @@ export default async (req) => {
       const startAt = state === "running" ? num(body.startAt) : null;
       const prev = await s.get(`${code}/starter`, { type: "json" });
       const recent = Array.isArray(prev?.recent) ? prev.recent : [];
-      const slim = (r) => ({ runId: r.runId, runner: r.runner, startedAt: r.startedAt ?? r.startAt ?? null, state: r.state });
+      const slim = (r) => ({ runId: r.runId, runner: r.runner, startedAt: r.startedAt ?? r.startAt ?? null, state: r.state, cancelledAt: r.cancelledAt ?? null });
+      const cancelledAt = state === "cancelled" ? num(body.cancelledAt) ?? Date.now() : null;
 
       // A late or repeated write about an older run must not replace the current one.
       const older = prev && prev.runId !== runId ? recent.find((r) => r.runId === runId) : null;
       if (older) {
         if (state === "cancelled" && older.state !== "cancelled") {
           older.state = "cancelled";
+          older.cancelledAt = cancelledAt;
           await s.setJSON(`${code}/starter`, prev);
         }
         return json({ ok: true, rec: prev });
@@ -96,6 +100,7 @@ export default async (req) => {
         runner: cleanName(body.runner),
         startAt,
         state,
+        cancelledAt,
         startedAt: startAt ?? (same ? slim(prev).startedAt : null),
         recent: (same || !prev ? recent : [slim(prev), ...recent]).slice(0, 20),
         writtenAt: Date.now(),
