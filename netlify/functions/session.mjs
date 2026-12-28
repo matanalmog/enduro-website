@@ -5,6 +5,8 @@ import { getStore } from "@netlify/blobs";
 //   <code>/starter   written by the starter  {runId, runner, startAt, state}
 //   <code>/finisher  written by the finisher {runId, stopAt}
 //   <code>/h/<runId> finished runs           {runId, runner, startAt, stopAt, ms}
+//   <code>/seen-starter, <code>/seen-finisher  presence heartbeat of each phone
+//                                            {at, seenRun, seenStop} (at = server time)
 
 const CODE_RE = /^[0-9]{4,6}$/;
 const ID_RE = /^[A-Za-z0-9_-]{4,40}$/;
@@ -35,11 +37,13 @@ export default async (req) => {
       items.sort((a, b) => (b.stopAt || 0) - (a.stopAt || 0));
       return json({ history: items.slice(0, 200) });
     }
-    const [starter, finisher] = await Promise.all([
+    const [starter, finisher, seenStarter, seenFinisher] = await Promise.all([
       s.get(`${code}/starter`, { type: "json" }),
       s.get(`${code}/finisher`, { type: "json" }),
+      s.get(`${code}/seen-starter`, { type: "json" }),
+      s.get(`${code}/seen-finisher`, { type: "json" }),
     ]);
-    return json({ starter, finisher, now: Date.now() });
+    return json({ starter, finisher, seen: { starter: seenStarter, finisher: seenFinisher }, now: Date.now() });
   }
 
   if (req.method === "POST") {
@@ -51,6 +55,18 @@ export default async (req) => {
     }
     const code = String(body.code || "");
     if (!CODE_RE.test(code)) return json({ error: "bad code" }, 400);
+
+    // Presence: each phone says "I am here" every few seconds, and which run / result it has seen,
+    // so the other phone can show "connected" and "received".
+    if (body.role === "seen") {
+      const who = body.who === "starter" || body.who === "finisher" ? body.who : null;
+      if (!who) return json({ error: "bad who" }, 400);
+      const idOrNull = (v) => (typeof v === "string" && ID_RE.test(v) ? v : null);
+      const rec = { at: Date.now(), seenRun: idOrNull(body.seenRun), seenStop: idOrNull(body.seenStop) };
+      await s.setJSON(`${code}/seen-${who}`, rec);
+      return json({ ok: true, rec });
+    }
+
     const runId = String(body.runId || "");
     if (!ID_RE.test(runId)) return json({ error: "bad runId" }, 400);
 

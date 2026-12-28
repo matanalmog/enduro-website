@@ -3,138 +3,328 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#0f1115">
+<meta name="theme-color" content="#0b1220">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="סטופר זוגי לאימוני ריצה: טלפון אחד בקו הזינוק, טלפון שני בקו הסיום, ותוצאה אחת בשני המסכים.">
 <link rel="canonical" href="https://www.sport4you.co.il/run-dwnp4m1esfho/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>סטופר זוגי - ENDURO</title>
 <style>
+  @font-face{font-family:"Heebo";font-style:normal;font-display:swap;font-weight:100 900;
+    src:url(fonts/heebo-hebrew-wght-normal.woff2) format("woff2");
+    unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+  @font-face{font-family:"Heebo";font-style:normal;font-display:swap;font-weight:100 900;
+    src:url(fonts/heebo-latin-wght-normal.woff2) format("woff2");
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
   :root{
-    --bg:#0f1115; --panel:#181b22; --line:#2a2f3a; --text:#f2f4f8; --muted:#9aa3b2;
-    --go:#1fbf6a; --stop:#e5484d; --warn:#f5a524; --accent:#3b82f6;
+    --bg:#eef1f6; --card:#ffffff; --ink:#0b1220; --ink2:#334055; --muted:#667085; --line:#dfe4ee;
+    --starter:#1d4ed8; --starter-soft:#dbe6ff;
+    --finisher:#7c3aed; --finisher-soft:#ece3ff;
+    --go:#15a34a; --go-dark:#0f7a37; --run:#f59e0b; --run-dark:#b45309; --stop:#dc2626; --stop-dark:#a51b1b;
+    --wait:#94a3b8; --radius:22px;
+    --role:var(--starter); --role-soft:var(--starter-soft);
   }
+  body.finisher{--role:var(--finisher); --role-soft:var(--finisher-soft)}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-  body{min-height:100dvh;padding:env(safe-area-inset-top) 14px calc(env(safe-area-inset-bottom) + 18px)}
-  .wrap{max-width:520px;margin:0 auto}
-  header{display:flex;align-items:center;justify-content:space-between;padding:12px 0 8px}
-  header h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.3px}
-  .pill{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
-  .pill.ok{color:var(--go);border-color:#1fbf6a55}
-  .pill.mid{color:var(--warn);border-color:#f5a52455}
-  .pill.bad{color:var(--stop);border-color:#e5484d55}
-  .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0}
-  label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
-  input{width:100%;font-size:22px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0c0e12;color:var(--text);outline:none}
-  input:focus{border-color:var(--accent)}
-  .code-input{text-align:center;letter-spacing:10px;font-variant-numeric:tabular-nums;direction:ltr}
-  .row{display:flex;gap:10px}
-  .row>*{flex:1}
-  button{font:inherit;color:var(--text);background:#232836;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;cursor:pointer}
-  button:active{transform:scale(.98)}
-  button:disabled{opacity:.4}
-  .role-btn{padding:22px 10px;font-size:20px;font-weight:700}
-  .role-btn small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:4px}
-  .big{width:100%;height:42vh;min-height:220px;max-height:380px;border-radius:24px;font-size:44px;font-weight:800;border:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-  .big.go{background:var(--go);color:#04140b}
-  .big.stop{background:var(--stop);color:#1a0405}
-  .big.idle{background:#232836;color:var(--muted);font-size:26px}
-  .timer{font-variant-numeric:tabular-nums;direction:ltr;text-align:center;font-size:64px;font-weight:800;letter-spacing:1px;margin:6px 0 2px}
-  .timer.result{color:var(--go)}
-  .sub{text-align:center;color:var(--muted);font-size:15px;min-height:22px}
-  .runner{text-align:center;font-size:20px;font-weight:700;min-height:28px}
-  .muted{color:var(--muted);font-size:13px}
-  .hist{list-style:none;margin:0;padding:0}
-  .hist li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
-  .hist li:last-child{border-bottom:none}
-  .hist .t{font-variant-numeric:tabular-nums;direction:ltr;font-weight:800;font-size:20px;min-width:84px;text-align:left}
-  .hist .n{flex:1}
-  .hist .h{color:var(--muted);font-size:12px}
-  .hist .del{padding:6px 10px;font-size:13px;background:transparent}
-  .hist .del.armed{border-color:var(--stop);color:var(--stop)}
-  .links{display:flex;gap:8px;flex-wrap:wrap}
-  .links button{flex:1;font-size:14px;padding:10px}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  body{min-height:100dvh;padding:0 0 calc(env(safe-area-inset-bottom) + 20px)}
+  .wrap{max-width:520px;margin:0 auto;padding:0 14px}
+  button{font:inherit;cursor:pointer;touch-action:manipulation}
   .hidden{display:none!important}
-  .toggle{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text);margin-top:12px}
-  .toggle input{width:22px;height:22px}
-  .note{font-size:13px;color:var(--muted);line-height:1.5}
+  svg{display:block}
+
+  /* ---------- setup ---------- */
+  .hero{background:#0b1220;color:#fff;padding:calc(env(safe-area-inset-top) + 22px) 18px 26px;border-radius:0 0 28px 28px}
+  .hero .brand{font-size:13px;letter-spacing:3px;opacity:.7;font-weight:700}
+  .hero h1{margin:4px 0 6px;font-size:30px;font-weight:800}
+  .hero p{margin:0;opacity:.8;font-size:15px;line-height:1.5}
+  .step{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--ink2);margin:22px 4px 10px}
+  .step .num{width:28px;height:28px;border-radius:50%;background:#0b1220;color:#fff;display:grid;place-items:center;font-size:14px}
+  .card{background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:0 1px 2px #0b122014,0 6px 24px #0b12200d}
+  .code-row{display:flex;gap:10px;align-items:stretch}
+  .code-input{flex:1;min-width:0;font:inherit;font-size:38px;font-weight:800;text-align:center;letter-spacing:12px;direction:ltr;
+    padding:10px 8px;border-radius:16px;border:2px solid var(--line);background:#f7f9fc;color:var(--ink);outline:none;font-variant-numeric:tabular-nums}
+  .code-input:focus{border-color:#0b1220;background:#fff}
+  .code-input.err{border-color:var(--stop);animation:shake .3s}
+  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .ghost{background:#eef1f6;color:var(--ink);border:none;border-radius:16px;padding:0 16px;font-weight:700;font-size:15px}
+  .roles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .role-card{position:relative;border:none;border-radius:var(--radius);padding:20px 12px 18px;color:#fff;text-align:center;
+    display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 8px 22px #0b122026;transition:transform .08s}
+  .role-card:active{transform:scale(.97)}
+  .role-card.s{background:linear-gradient(160deg,#2f6bff,#1d4ed8)}
+  .role-card.f{background:linear-gradient(160deg,#9b5cff,#7c3aed)}
+  .role-card .ic{width:58px;height:58px;border-radius:50%;background:#ffffff26;display:grid;place-items:center}
+  .role-card b{font-size:24px;font-weight:800}
+  .role-card span{font-size:14px;opacity:.9;line-height:1.35}
+  .role-card .tag{position:absolute;top:-10px;inset-inline-start:50%;transform:translateX(50%);background:#fff;color:#0b1220;
+    font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;box-shadow:0 2px 8px #0003;white-space:nowrap}
+  .invite{margin-top:12px;background:#fff8e6;color:#7a4b00;border-radius:14px;padding:10px 12px;font-size:14px;font-weight:600}
+  .how{margin:18px 4px 0;padding:0;list-style:none;color:var(--muted);font-size:14px;line-height:1.6}
+  .how li{display:flex;gap:8px}
+  .how li::before{content:"•";color:var(--ink2)}
+
+  /* ---------- main: role bar ---------- */
+  .rolebar{background:var(--role);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 16px 12px;border-radius:0 0 26px 26px;
+    box-shadow:0 8px 24px #0b122030}
+  .rolebar .top{display:flex;align-items:center;gap:12px;max-width:520px;margin:0 auto}
+  .rolebar .ic{width:44px;height:44px;border-radius:14px;background:#ffffff26;display:grid;place-items:center;flex:none}
+  .rolebar .who{flex:1;min-width:0}
+  .rolebar .who small{display:block;font-size:13px;opacity:.85;font-weight:600}
+  .rolebar .who b{display:block;font-size:25px;font-weight:800;line-height:1.1}
+  .rolebar .side{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+  .chip{background:#ffffff26;color:#fff;border:none;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+  .chip .c{direction:ltr;display:inline-block;letter-spacing:1px}
+
+  /* connection strip */
+  .conn{max-width:520px;margin:10px auto 0;display:flex;gap:8px;padding:0 14px}
+  .dev{flex:1;background:var(--card);border-radius:16px;padding:7px 12px;display:flex;align-items:center;gap:9px;min-width:0;
+    box-shadow:0 1px 2px #0b122014}
+  .dev .dot{width:12px;height:12px;border-radius:50%;background:var(--wait);flex:none;position:relative}
+  .dev.on .dot{background:var(--go)}
+  .dev.on .dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--go);opacity:.5;animation:ping 1.6s infinite}
+  .dev.off .dot{background:var(--stop)}
+  @keyframes ping{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+  .dev .t{min-width:0}
+  .dev .t b{display:block;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dev .t small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dev.off .t small{color:var(--stop);font-weight:700}
+
+  /* ---------- stage ---------- */
+  .stage{margin-top:10px;border-radius:26px;padding:12px 14px 10px;background:var(--card);text-align:center;
+    border:3px solid transparent;transition:background .25s,border-color .25s;box-shadow:0 1px 2px #0b122014,0 10px 30px #0b122012}
+  .state-pill{display:inline-flex;align-items:center;gap:8px;font-size:17px;font-weight:800;padding:6px 16px;border-radius:999px;
+    background:#eef1f6;color:var(--ink2)}
+  .state-pill .sd{width:10px;height:10px;border-radius:50%;background:currentColor}
+  .runner{font-size:21px;font-weight:800;margin-top:4px;color:var(--ink)}
+  .timer{direction:ltr;font-size:clamp(58px,19vw,88px);font-weight:800;line-height:1;margin:4px 0 2px;letter-spacing:-1px;
+    display:flex;justify-content:center;color:var(--ink)}
+  .timer i{font-style:normal;display:inline-block;width:.6em;text-align:center}
+  .timer i.p{width:.28em}
+  .sub{font-size:16px;color:var(--ink2);min-height:24px;font-weight:600;line-height:1.4}
+
+  .stage[data-s="ready"]{border-color:var(--go);background:#f1fbf4}
+  .stage[data-s="ready"] .state-pill{background:var(--go);color:#fff}
+  .stage[data-s="countdown"]{border-color:var(--run);background:#fff8eb}
+  .stage[data-s="countdown"] .state-pill{background:var(--run);color:#3a2300}
+  .stage[data-s="running"]{border-color:var(--run);background:#fff8eb}
+  .stage[data-s="running"] .state-pill{background:var(--run);color:#3a2300}
+  .stage[data-s="running"] .state-pill .sd{animation:blink 1s infinite}
+  .stage[data-s="pending"]{border-color:var(--run);background:#fff8eb}
+  .stage[data-s="pending"] .state-pill{background:var(--run-dark);color:#fff}
+  .stage[data-s="done"]{border-color:var(--go);background:#ecfaf0}
+  .stage[data-s="done"] .state-pill{background:var(--go-dark);color:#fff}
+  .stage[data-s="done"] .timer{color:var(--go-dark)}
+  .stage[data-s="waiting"] .state-pill{background:#e3e8f1;color:var(--ink2)}
+  .stage[data-s="sync"] .state-pill{background:#e3e8f1;color:var(--ink2)}
+  .stage[data-s="cancelled"]{border-color:var(--stop);background:#fff1f1}
+  .stage[data-s="cancelled"] .state-pill{background:var(--stop);color:#fff}
+  @keyframes blink{50%{opacity:.25}}
+
+  /* ---------- big button ---------- */
+  .big{width:100%;margin-top:12px;height:28vh;min-height:150px;max-height:280px;border:none;border-radius:30px;
+    font-size:46px;font-weight:900;color:#fff;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:4px;transition:transform .06s,filter .15s,background .2s;position:relative;overflow:hidden}
+  .big small{font-size:16px;font-weight:700;opacity:.92}
+  .big:active:not(:disabled){transform:scale(.97);filter:brightness(.92)}
+  .big.go{background:linear-gradient(180deg,#22c55e,#15a34a);box-shadow:0 10px 0 var(--go-dark),0 18px 30px #15a34a55}
+  .big.stop{background:linear-gradient(180deg,#ef4444,#dc2626);box-shadow:0 10px 0 var(--stop-dark),0 18px 30px #dc262655}
+  .big.stop.soft{font-size:34px;background:linear-gradient(180deg,#f87171,#e45757);box-shadow:0 10px 0 #b23a3a,0 14px 24px #dc262633}
+  .big.wait{background:#d9dfea;color:#3c475a;box-shadow:none;font-size:26px}
+  .big.go:active:not(:disabled),.big.stop:active:not(:disabled){box-shadow:0 3px 0 #0003}
+  .big:disabled{cursor:default}
+  .big .ripple{position:absolute;border-radius:50%;background:#fff6;transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+  @keyframes rip{to{transform:scale(4);opacity:0}}
+
+  .actions{display:flex;gap:10px;margin-top:20px}
+  .actions button{flex:1;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:14px 10px;font-size:16px;font-weight:800;color:var(--ink)}
+  .actions .danger{border-color:#f5c2c2;color:var(--stop)}
+
+  /* last action */
+  .last{margin-top:14px;display:flex;gap:12px;align-items:flex-start}
+  .last .av{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;color:#fff;background:var(--wait)}
+  .last .av.s{background:var(--starter)} .last .av.f{background:var(--finisher)}
+  .last .tx{flex:1;min-width:0}
+  .last .tx b{display:block;font-size:17px;font-weight:800;line-height:1.3}
+  .last .tx small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+  .ack{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;background:#eef1f6;color:var(--ink2)}
+  .ack.ok{background:#e3f7ea;color:var(--go-dark)}
+  .ack.pend{background:#fff3dc;color:var(--run-dark)}
+  .log{list-style:none;margin:10px 0 0;padding:10px 0 0;border-top:1px dashed var(--line)}
+  .log li{display:flex;gap:10px;align-items:center;font-size:14px;padding:4px 0;color:var(--ink2)}
+  .log li .tm{direction:ltr;color:var(--muted);font-size:12px;min-width:58px;font-variant-numeric:tabular-nums}
+  .log li .wd{width:8px;height:8px;border-radius:50%;background:var(--wait);flex:none}
+  .log li .wd.s{background:var(--starter)} .log li .wd.f{background:var(--finisher)}
+  .linkbtn{background:none;border:none;color:var(--role);font-weight:800;font-size:14px;padding:6px 0}
+
+  .sec-title{display:flex;align-items:center;justify-content:space-between;margin:22px 4px 8px}
+  .sec-title b{font-size:17px;font-weight:800}
+  .small-btn{background:#e6eaf2;border:none;border-radius:12px;padding:7px 12px;font-size:14px;font-weight:700;color:var(--ink)}
+
+  .runner-card{padding:10px 12px}
+  .runner-row{display:flex;gap:10px;align-items:center}
+  .runner-card input[type=text]{flex:1;min-width:0;width:100%;font:inherit;font-size:19px;font-weight:700;padding:9px 12px;border-radius:14px;border:2px solid var(--line);background:#f7f9fc;color:var(--ink);outline:none}
+  .runner-card input[type=text]:focus{border-color:var(--role);background:#fff}
+  .switch{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:var(--ink2);flex:none;white-space:nowrap}
+  .switch input{appearance:none;-webkit-appearance:none;width:50px;height:30px;border-radius:999px;background:#cfd6e2;position:relative;flex:none;transition:background .2s;margin:0}
+  .switch input::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:right .2s}
+  .switch input:checked{background:var(--role)}
+  .switch input:checked::after{right:23px}
+
+  .hist{list-style:none;margin:0;padding:0}
+  .hist li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .hist li:last-child{border-bottom:none}
+  .hist .rank{width:30px;height:30px;border-radius:10px;background:#eef1f6;display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--ink2);flex:none}
+  .hist .t{direction:ltr;font-weight:800;font-size:22px;min-width:84px;text-align:left;font-variant-numeric:tabular-nums}
+  .hist .n{flex:1;min-width:0}
+  .hist .n b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hist .n small{color:var(--muted);font-size:12px}
+  .hist .del{background:none;border:2px solid var(--line);border-radius:10px;padding:5px 10px;font-size:13px;font-weight:700;color:var(--muted)}
+  .hist .del.armed{border-color:var(--stop);color:var(--stop)}
+  .hist .empty{color:var(--muted);font-size:14px;justify-content:center}
+  .hist li.fresh{animation:fresh 1.6s}
+  @keyframes fresh{0%{background:#d6f5e0}100%{background:transparent}}
+
+  .foot{display:flex;gap:10px;margin-top:16px}
+  .foot button{flex:1;border:none;border-radius:16px;padding:14px 10px;font-size:15px;font-weight:800}
+  .foot .share{background:var(--role);color:#fff}
+  .foot .sw{background:#e3e8f1;color:var(--ink)}
+  .note{font-size:13px;color:var(--muted);line-height:1.55;margin:14px 4px 0}
+
+  /* full screen press feedback */
+  .flash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    color:#fff;pointer-events:none;opacity:0}
+  .flash.show{animation:flash 1.1s ease-out forwards}
+  .flash b{font-size:64px;font-weight:900;line-height:1;text-shadow:0 4px 20px #0004}
+  .flash span{font-size:22px;font-weight:700;padding:0 28px;text-align:center;line-height:1.35}
+  .flash.go{background:#15a34ae6} .flash.stop{background:#dc2626e6} .flash.info{background:#1d4ed8e6} .flash.fin{background:#7c3aede6}
+  .flash.done{background:#0f7a37ee} .flash.bad{background:#a51b1bee}
+  @keyframes flash{0%{opacity:0;transform:scale(1.04)}8%{opacity:1;transform:scale(1)}70%{opacity:1}100%{opacity:0}}
+  .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%) translateY(20px);background:#0b1220;color:#fff;
+    padding:12px 18px;border-radius:14px;font-size:15px;font-weight:700;opacity:0;transition:.25s;z-index:60;max-width:90vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>סטופר זוגי</h1>
-    <div class="row" style="flex:0 0 auto;gap:6px">
-      <span id="netPill" class="pill">מתחבר...</span>
-      <span id="syncPill" class="pill">מסנכרן שעון...</span>
-    </div>
-  </header>
 
-  <!-- Setup screen -->
-  <section id="setup">
-    <div class="panel">
-      <label for="codeIn">קוד מפגש (אותו קוד בשני הטלפונים)</label>
-      <input id="codeIn" class="code-input" inputmode="numeric" maxlength="6" placeholder="0000" autocomplete="off">
-      <div class="row" style="margin-top:10px">
-        <button id="newCodeBtn">צור קוד חדש</button>
+<!-- =================== SETUP =================== -->
+<section id="setup">
+  <div class="hero">
+    <div class="wrap" style="padding:0">
+      <div class="brand">ENDURO</div>
+      <h1>סטופר זוגי</h1>
+      <p>טלפון אחד בקו הזינוק, טלפון אחד בקו הסיום. שניהם רואים את אותה תוצאה.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="step"><span class="num">1</span>קוד מפגש, אותו קוד בשני הטלפונים</div>
+    <div class="card">
+      <div class="code-row">
+        <input id="codeIn" class="code-input" inputmode="numeric" maxlength="6" placeholder="0000" autocomplete="off" aria-label="קוד מפגש">
+        <button id="newCodeBtn" class="ghost">קוד חדש</button>
+      </div>
+      <div id="inviteNote" class="invite hidden"></div>
+    </div>
+
+    <div class="step"><span class="num">2</span>איפה אתה עומד?</div>
+    <div class="roles">
+      <button class="role-card s" id="roleStarter">
+        <span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span>
+        <b>מזניק</b><span>אני בקו הזינוק<br>ולוחץ "הזנק"</span>
+      </button>
+      <button class="role-card f" id="roleFinisher">
+        <span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/></svg></span>
+        <b>מסיים</b><span>אני בקו הסיום<br>ולוחץ "עצור"</span>
+      </button>
+    </div>
+    <ul class="how">
+      <li>פותחים את העמוד בשני הטלפונים ומקלידים אותו קוד.</li>
+      <li>אחד בוחר "מזניק" והשני "מסיים". בראש המסך תמיד כתוב מה התפקיד שלך.</li>
+      <li>לא צריך להתקין או להירשם.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- =================== MAIN =================== -->
+<section id="main" class="hidden">
+  <div class="rolebar">
+    <div class="top">
+      <div class="ic" id="roleIcon"></div>
+      <div class="who"><small id="roleSmall"></small><b id="roleBig"></b></div>
+      <div class="side">
+        <span class="chip">קוד <span class="c" id="codeShow"></span></span>
       </div>
     </div>
-    <div class="panel">
-      <label>מה התפקיד שלך?</label>
-      <div class="row">
-        <button class="role-btn" id="roleStarter">מזניק<small>בקו הזינוק</small></button>
-        <button class="role-btn" id="roleFinisher">סיום<small>בקו הסיום</small></button>
+  </div>
+
+  <div class="conn">
+    <div class="dev" id="devMe"><span class="dot"></span><div class="t"><b id="meTitle">הטלפון שלך</b><small id="meSub">מתחבר...</small></div></div>
+    <div class="dev" id="devPeer"><span class="dot"></span><div class="t"><b id="peerTitle"></b><small id="peerSub">מחפש...</small></div></div>
+  </div>
+
+  <div class="wrap">
+    <div class="card runner-card hidden" id="runnerPanel" style="margin-top:10px">
+      <div class="runner-row">
+        <input type="text" id="runnerIn" list="runnerList" maxlength="40" placeholder="שם הרץ (לא חובה)" aria-label="שם הרץ">
+        <label class="switch" title="צפצוף היכון, ואחרי 1.5 עד 3 שניות צפצוף יציאה"><input type="checkbox" id="autoStart"> היכון</label>
       </div>
-    </div>
-    <p class="note">פותחים את העמוד בשני הטלפונים, מקלידים אותו קוד, ואחד בוחר "מזניק" והשני "סיום". לא צריך להתקין או להירשם.</p>
-  </section>
-
-  <!-- Main screen -->
-  <section id="main" class="hidden">
-    <div class="row" style="align-items:center;margin-top:4px">
-      <div class="muted" id="whoAmI"></div>
-      <div class="muted" style="text-align:left">קוד <b id="codeShow" style="color:var(--text);direction:ltr;display:inline-block"></b></div>
-    </div>
-
-    <div class="panel" id="runnerPanel">
-      <label for="runnerIn">שם הרץ</label>
-      <input id="runnerIn" list="runnerList" maxlength="40" placeholder="למשל: דני">
       <datalist id="runnerList"></datalist>
-      <label class="toggle"><input type="checkbox" id="autoStart"> הזנק עם "היכון" (צפצוף, ואחרי 1.5 עד 3 שניות צפצוף יציאה)</label>
     </div>
 
-    <div class="runner" id="runnerShow"></div>
-    <div class="timer" id="timer">0.00</div>
-    <div class="sub" id="status">&nbsp;</div>
-
-    <button id="bigBtn" class="big idle" disabled>...</button>
-
-    <div class="row" style="margin-top:10px">
-      <button id="cancelBtn" class="hidden">ביטול / הזנקה שגויה</button>
-      <button id="undoStopBtn" class="hidden">בטל עצירה</button>
+    <div class="stage" id="stage" data-s="sync">
+      <span class="state-pill"><span class="sd"></span><span id="stateText">מתחבר...</span></span>
+      <div class="runner" id="runnerShow"></div>
+      <div class="timer" id="timer"></div>
+      <div class="sub" id="status">&nbsp;</div>
     </div>
 
-    <div class="panel">
-      <div class="row" style="align-items:center;margin-bottom:6px">
-        <b>תוצאות</b>
-        <div style="text-align:left"><button id="copyBtn" style="padding:6px 12px;font-size:14px">העתק הכל</button></div>
+    <button id="bigBtn" class="big wait" disabled><span id="bigText">...</span><small id="bigHint"></small></button>
+
+    <div class="actions">
+      <button id="cancelBtn" class="danger hidden">הזנקה שגויה, בטל</button>
+      <button id="undoStopBtn" class="danger hidden">בטל את העצירה</button>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="last">
+        <div class="av" id="lastAv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 8v5"/><circle cx="12" cy="16.5" r=".6" fill="#fff"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <div class="tx">
+          <small>פעולה אחרונה</small>
+          <b id="lastText">עוד לא נלחץ כלום</b>
+          <small id="lastTime"></small>
+          <span class="ack hidden" id="ack"></span>
+        </div>
       </div>
-      <ul class="hist" id="hist"><li class="muted">אין עדיין תוצאות</li></ul>
+      <button class="linkbtn" id="logToggle">הצג את כל הפעולות</button>
+      <ul class="log hidden" id="log"></ul>
     </div>
 
-    <div class="links">
-      <button id="shareBtn">שלח קישור לטלפון השני</button>
-      <button id="switchBtn">החלף תפקיד / קוד</button>
+    <div class="sec-title"><b>תוצאות</b><button id="copyBtn" class="small-btn">העתק הכל</button></div>
+    <div class="card" style="padding:4px 16px"><ul class="hist" id="hist"><li class="empty">אין עדיין תוצאות</li></ul></div>
+
+    <div class="foot">
+      <button class="share" id="shareBtn">שלח קישור לטלפון השני</button>
+      <button class="sw" id="switchBtn">החלף תפקיד או קוד</button>
     </div>
-    <p class="note" style="margin-top:14px">הזמן נמדד לפי רגע הנגיעה בכל טלפון, לפי שעון משותף. עיכוב באינטרנט לא משנה את התוצאה, רק את מהירות ההופעה שלה.</p>
-  </section>
-</div>
+    <p class="note">הזמן נמדד לפי רגע הנגיעה בכל טלפון, לפי שעון משותף. אינטרנט איטי משנה רק כמה מהר התוצאה מופיעה, לא את התוצאה עצמה.</p>
+  </div>
+</section>
+
+<div class="flash" id="flash"><b id="flashBig"></b><span id="flashSmall"></span></div>
+<div class="toast" id="toast"></div>
 
 <script>
 (() => {
   "use strict";
   if (!location.pathname.endsWith("/")) { location.replace(location.pathname + "/" + location.hash); return; }
   const $ = (id) => document.getElementById(id);
+  const ICON_S = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>';
+  const ICON_F = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/></svg>';
+  const ICON_OK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
   // ---------- clock ----------
   // Monotonic local clock in epoch ms. Server time = local + offset.
@@ -162,7 +352,7 @@
     let best = samples[0];
     for (const s of samples) if (s.rtt < best.rtt) best = s;
     offset = best.offset; syncErr = best.rtt / 2;
-    renderSync();
+    renderConn();
   }
   async function syncClock(n) {
     for (let i = 0; i < n; i++) {
@@ -171,13 +361,6 @@
       await new Promise(r => setTimeout(r, 120));
     }
   }
-  function renderSync() {
-    const p = $("syncPill");
-    if (offset === null) { p.textContent = "שעון לא מסונכרן"; p.className = "pill bad"; return; }
-    const e = Math.round(syncErr);
-    p.textContent = "שעון ±" + e + "ms";
-    p.className = "pill " + (e <= 60 ? "ok" : e <= 150 ? "mid" : "bad");
-  }
   const serverNow = () => localNow() + (offset ?? 0);
   const toServer = (localT) => localT + (offset ?? 0);
 
@@ -185,12 +368,14 @@
   const LS = window.localStorage;
   let code = "", role = "";
   let starter = null, finisher = null;     // last records from server
+  let seen = { starter: null, finisher: null }, serverAtPoll = null, localAtPoll = null;
   let localStart = null;                    // my own start (starter) before server echoes it
   let localStop = null;                     // my own stop {runId|null, stopAt}
   let history = [];
   let netOk = null;
   let pendingAuto = null;                   // timer id for auto-start
   let lastStoppedRunId = null;              // finisher: last run this phone stopped
+  let freshRunId = null;
 
   const fmt = (ms) => {
     if (ms == null || !isFinite(ms)) return "0.00";
@@ -200,7 +385,18 @@
     const m = Math.floor(s / 60); const r = s - m * 60;
     return (neg ? "-" : "") + m + ":" + (r < 10 ? "0" : "") + r.toFixed(2);
   };
+  const clock = (t) => "\u2066" + new Date(t).toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }) + "\u2069";
   const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const other = () => role === "starter" ? "finisher" : "starter";
+  const roleName = (r) => r === "starter" ? "המזניק" : "המסיים";
+
+  // timer with fixed-width digits so it does not jump
+  let lastTimerText = "";
+  function setTimer(txt) {
+    if (txt === lastTimerText) return; lastTimerText = txt;
+    const el = $("timer"); el.textContent = "";
+    for (const ch of txt) { const i = document.createElement("i"); if (ch === "." || ch === ":") i.className = "p"; i.textContent = ch; el.appendChild(i); }
+  }
 
   // ---------- network: outbox with retries ----------
   let outbox = [];
@@ -220,18 +416,36 @@
             body: JSON.stringify(p), signal: ctl.signal });
           ok = r.ok || (r.status >= 400 && r.status < 500); // 4xx: drop, retrying will not help
         } catch { ok = false; } finally { clearTimeout(to); }
-        if (!ok) { setNet(false); await new Promise(r => setTimeout(r, 1000)); continue; }
+        if (!ok) { setNet(false); render(); await new Promise(r => setTimeout(r, 1000)); continue; }
         setNet(true); outbox.shift(); saveOutbox();
         if (p.role === "result" || p.role === "delete") loadHistory();
+        render();
       }
     } finally { flushing = false; }
   }
-  function setNet(ok) {
-    if (netOk === ok) return; netOk = ok;
-    const p = $("netPill");
-    p.textContent = ok ? "מחובר" : "אין חיבור, מנסה שוב";
-    p.className = "pill " + (ok ? "ok" : "bad");
+  function setNet(ok) { if (netOk === ok) return; netOk = ok; renderConn(); }
+
+  // ---------- presence ----------
+  let lastBeat = 0, lastBeatKey = "";
+  function heartbeat(force) {
+    if (!code || !role) return;
+    const run = currentRun();
+    const seenRun = run.phase !== "idle" ? run.runId : null;
+    const seenStop = run.phase === "done" ? run.runId : null;
+    const key = seenRun + "|" + seenStop;
+    if (!force && key === lastBeatKey && localNow() - lastBeat < 3000) return;
+    lastBeat = localNow(); lastBeatKey = key;
+    fetch("api/session", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ code, role: "seen", who: role, seenRun, seenStop }) }).catch(() => {});
   }
+  function peer() { return seen[other()]; }
+  function peerAge() {
+    const p = peer();
+    if (!p || !p.at || serverAtPoll == null) return null;
+    return Math.max(0, serverAtPoll + (localNow() - localAtPoll) - p.at);
+  }
+  const peerOnline = () => { const a = peerAge(); return a !== null && a < 9000; };
+  let wasPeerOnline = null;
 
   async function poll() {
     if (!code) return;
@@ -243,10 +457,14 @@
       setNet(true);
       const prevStopRun = finisher && finisher.stopAt ? finisher.runId : null;
       starter = j.starter; finisher = j.finisher;
+      seen = j.seen || { starter: null, finisher: null };
+      serverAtPoll = j.now; localAtPoll = localNow();
       reconcile();
       const nowStopRun = finisher && finisher.stopAt ? finisher.runId : null;
       if (nowStopRun !== prevStopRun) { loadHistory(); setTimeout(loadHistory, 1500); }
     } catch { setNet(false); } finally { clearTimeout(to); }
+    observe();
+    heartbeat(false);
     render();
   }
   function pollLoop() {
@@ -268,7 +486,7 @@
     let s = starter;
     if (role === "starter" && localStart && (!s || s.runId !== localStart.runId || s.state !== localStart.state)) s = localStart;
     if (!s || s.state === "cancelled" || s.state !== "running" || !s.startAt) {
-      return { phase: "idle", runner: s && s.runner, runId: s && s.runId };
+      return { phase: "idle", runner: s && s.runner, runId: s && s.runId, cancelled: !!(s && s.state === "cancelled") };
     }
     let stopAt = null;
     if (finisher && finisher.runId === s.runId && finisher.stopAt) stopAt = finisher.stopAt;
@@ -290,6 +508,7 @@
         commitStop(starter);
       } else if (localNow() - localStop.pressedLocal > 15000) {
         localStop = null; // no start came, ignore the stray press
+        logEvent("me", "העצירה בוטלה: לא הגיעה הזנקה תוך 15 שניות");
       }
     }
   }
@@ -297,8 +516,57 @@
     send({ code, role: "finisher", runId: s.runId, stopAt: localStop.stopAt });
     send({ code, role: "result", runId: s.runId, runner: s.runner || "", startAt: s.startAt, stopAt: localStop.stopAt });
   }
+  const pendingFor = (runId) => outbox.some(p => p.runId === runId);
 
-  // ---------- sounds / haptics ----------
+  // ---------- events: who did what ----------
+  let events = [];       // {who: "starter"|"finisher"|"sys", text, at}
+  let lastObs = null;    // what we saw last time
+  function logEvent(whoKey, text) {
+    const who = whoKey === "me" ? role : whoKey === "peer" ? other() : whoKey;
+    events.unshift({ who, text, at: Date.now() });
+    events = events.slice(0, 20);
+    renderLast();
+  }
+  const runnerLabel = (n) => n ? n : "הרץ";
+  // Compare the run as seen now with last time, and say out loud what the OTHER phone did.
+  function observe() {
+    const run = currentRun();
+    const obs = { runId: run.runId || null, phase: run.phase, cancelled: run.cancelled, stopAt: run.stopAt || null, peer: peerOnline() };
+    if (lastObs === null) { lastObs = obs; wasPeerOnline = obs.peer; return; } // first look: no alerts for old state
+    if (obs.peer !== wasPeerOnline) {
+      wasPeerOnline = obs.peer;
+      if (obs.peer) { logEvent("sys", (role === "starter" ? "הטלפון בקו הסיום" : "הטלפון בקו הזינוק") + " התחבר"); toast((role === "starter" ? "קו הסיום" : "קו הזינוק") + " מחובר"); buzz(40); }
+      else { logEvent("sys", "החיבור לטלפון השני נותק"); }
+    }
+    const changedRun = obs.runId !== lastObs.runId;
+    if (role === "finisher") {
+      if (obs.phase === "running" && (changedRun || lastObs.phase !== "running")) {
+        logEvent("peer", "המזניק הזניק את " + runnerLabel(run.runner));
+        flash("info", "יצא לדרך!", runnerLabel(run.runner) + " רץ, היכון לעצור");
+        beep(880, 0.12, 0.6); buzz([60, 60, 60]);
+      }
+      if (obs.cancelled && !lastObs.cancelled) {
+        logEvent("peer", "המזניק ביטל את ההזנקה");
+        flash("bad", "ההזנקה בוטלה", "המזניק ביטל. מחכים להזנקה חדשה");
+        buzz([200, 80, 200]);
+        if (localStop && !localStop.runId) localStop = null;
+      }
+    } else {
+      if (obs.phase === "done" && (changedRun || lastObs.phase !== "done") && obs.runId) {
+        logEvent("peer", "המסיים עצר: " + runnerLabel(run.runner) + " " + fmt(run.stopAt - run.startAt));
+        flash("done", fmt(run.stopAt - run.startAt), runnerLabel(run.runner) + " סיים. המסיים עצר");
+        beep(660, 0.12, 0.6); setTimeout(() => beep(990, 0.2, 0.6), 140); buzz([80, 60, 160]);
+        freshRunId = run.runId;
+      }
+      if (!changedRun && lastObs.phase === "done" && obs.phase === "running") {
+        logEvent("peer", "המסיים ביטל את העצירה, השעון ממשיך");
+        toast("המסיים ביטל את העצירה");
+      }
+    }
+    lastObs = obs;
+  }
+
+  // ---------- sounds / haptics / visual feedback ----------
   let actx = null;
   function unlockAudio() {
     try {
@@ -319,12 +587,32 @@
       o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + dur);
     } catch {}
   }
-  const buzz = (ms) => { try { navigator.vibrate && navigator.vibrate(ms); } catch {} };
+  const buzz = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch {} };
+  let flashTimer = null;
+  function flash(kind, big, small) {
+    const f = $("flash");
+    f.className = "flash " + kind; $("flashBig").textContent = big; $("flashSmall").textContent = small || "";
+    void f.offsetWidth; f.classList.add("show");
+    clearTimeout(flashTimer); flashTimer = setTimeout(() => f.classList.remove("show"), 1150);
+  }
+  let toastTimer = null;
+  function toast(msg) {
+    const t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+  function ripple(e) {
+    const b = $("bigBtn"), r = b.getBoundingClientRect(), d = Math.max(r.width, r.height);
+    const s = document.createElement("span"); s.className = "ripple";
+    s.style.width = s.style.height = d + "px";
+    s.style.left = ((e.clientX || r.left + r.width / 2) - r.left - d / 2) + "px";
+    s.style.top = ((e.clientY || r.top + r.height / 2) - r.top - d / 2) + "px";
+    b.appendChild(s); setTimeout(() => s.remove(), 650);
+  }
 
   let wakeLock = null;
   async function keepAwake() { try { wakeLock = await navigator.wakeLock.request("screen"); } catch {} }
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") { if (role) keepAwake(); syncClock(4); poll(); flush(); }
+    if (document.visibilityState === "visible") { if (role) keepAwake(); syncClock(4); poll(); flush(); heartbeat(true); }
   });
 
   // ---------- actions ----------
@@ -346,6 +634,9 @@
     localStart = { runId: rid(), runner, startAt: toServer(tLocal), state: "running" };
     send({ code, role: "starter", ...localStart });
     rememberName(runner);
+    logEvent("me", "אתה הזנקת את " + runnerLabel(runner));
+    lastObs = { runId: localStart.runId, phase: "running", cancelled: false, stopAt: null, peer: peerOnline() };
+    heartbeat(true);
     render();
   }
 
@@ -355,45 +646,61 @@
     unlockAudio();
     const run = currentRun();
     if (role === "starter") {
-      if (run.phase === "running" || pendingAuto) return;
+      if (run.phase === "running" || pendingAuto || offset === null) return;
+      ripple(e);
       if ($("autoStart").checked) {
         beep(600, 0.18); buzz(60);
         setTimeout(() => beep(600, 0.18), 450);
         const wait = 1500 + Math.random() * 1500 + 450;
-        $("status").textContent = "היכון...";
-        $("bigBtn").disabled = true;
+        logEvent("me", "היכון... ההזנקה תצא עוד רגע");
         pendingAuto = setTimeout(() => {
           pendingAuto = null;
           beep(1200, 0.5); buzz(150);
+          flash("go", "צא!", "הזנקת את " + runnerLabel(runnerName()));
           startNow(localNow());
         }, wait);
+        render();
       } else {
         beep(1200, 0.5); buzz(150);
+        flash("go", "הזנקת!", runnerLabel(runnerName()) + " רץ. השעון התחיל");
         startNow(t);
       }
     } else if (role === "finisher") {
+      if (offset === null) return;
       if (localStop && localNow() - localStop.pressedLocal < 1500) return; // ignore a double tap
-      buzz(80); beep(900, 0.08, 0.5);
+      ripple(e);
+      buzz([90, 40, 90]); beep(900, 0.1, 0.6);
       if (run.phase === "running") {
         lastStoppedRunId = run.runId;
         localStop = { runId: run.runId, stopAt: toServer(t), pressedLocal: localNow() };
-        const s = { runId: run.runId, runner: run.runner, startAt: run.startAt };
-        commitStop(s);
+        commitStop({ runId: run.runId, runner: run.runner, startAt: run.startAt });
+        const res = fmt(localStop.stopAt - run.startAt);
+        flash("stop", res, "עצרת את " + runnerLabel(run.runner));
+        logEvent("me", "אתה עצרת: " + runnerLabel(run.runner) + " " + res);
+        lastObs = { runId: run.runId, phase: "done", cancelled: false, stopAt: localStop.stopAt, peer: peerOnline() };
+        freshRunId = run.runId;
       } else {
         // start not here yet (slow network): keep the press, attach it when the start arrives
         localStop = { runId: null, stopAt: toServer(t), pressedLocal: localNow() };
+        flash("stop", "נעצר", "רגע העצירה נשמר. מחכה להזנקה");
+        logEvent("me", "אתה עצרת לפני שההזנקה הגיעה. מחכה לה");
       }
+      heartbeat(true);
       render();
     }
   }
 
   function onCancel() {
-    if (pendingAuto) { clearTimeout(pendingAuto); pendingAuto = null; render(); return; }
+    if (pendingAuto) { clearTimeout(pendingAuto); pendingAuto = null; logEvent("me", "ביטלת את ההיכון"); render(); return; }
     const run = currentRun();
     if (!run.runId) return;
     localStart = { runId: run.runId, runner: run.runner || "", startAt: null, state: "cancelled" };
     send({ code, role: "starter", ...localStart });
     if (run.phase === "done") send({ code, role: "delete", runId: run.runId });
+    logEvent("me", "ביטלת את ההזנקה של " + runnerLabel(run.runner));
+    flash("bad", "בוטל", "ההזנקה בוטלה בשני הטלפונים");
+    buzz(120);
+    lastObs = { runId: run.runId, phase: "idle", cancelled: true, stopAt: null, peer: peerOnline() };
     render();
   }
 
@@ -402,111 +709,206 @@
     if (run.phase !== "done") return;
     localStop = null;
     finisher = null;
+    lastStoppedRunId = null;
     send({ code, role: "finisher", runId: run.runId, stopAt: null });
     send({ code, role: "delete", runId: run.runId });
+    logEvent("me", "ביטלת את העצירה. השעון ממשיך לרוץ");
+    toast("העצירה בוטלה, אפשר לעצור שוב");
+    lastObs = { runId: run.runId, phase: "running", cancelled: false, stopAt: null, peer: peerOnline() };
     render();
   }
 
   // ---------- render ----------
+  function renderConn() {
+    if (!role) return;
+    const me = $("devMe"), pe = $("devPeer");
+    let meSub, meCls;
+    if (netOk === false) { meSub = "אין אינטרנט, מנסה שוב"; meCls = "off"; }
+    else if (offset === null) { meSub = "מסנכרן שעון..."; meCls = ""; }
+    else { meSub = "מחובר · שעון ±" + Math.round(syncErr) + " אלפיות"; meCls = "on"; }
+    me.className = "dev " + meCls; $("meTitle").textContent = "הטלפון שלך"; $("meSub").textContent = meSub;
+    $("peerTitle").textContent = role === "starter" ? "קו הסיום" : "קו הזינוק";
+    const a = peerAge();
+    if (a === null) { pe.className = "dev off"; $("peerSub").textContent = "עוד לא התחבר"; }
+    else if (a < 9000) { pe.className = "dev on"; $("peerSub").textContent = "מחובר עכשיו"; }
+    else { pe.className = "dev off"; $("peerSub").textContent = "לא מחובר (" + Math.round(a / 1000) + " שנ׳)"; }
+  }
+
+  function setBig(cls, text, hint, disabled) {
+    const b = $("bigBtn");
+    b.className = "big " + cls; $("bigText").textContent = text; $("bigHint").textContent = hint || ""; b.disabled = !!disabled;
+  }
+  function setStage(s, text, sub) {
+    $("stage").dataset.s = s; $("stateText").textContent = text; $("status").textContent = sub || "\u00a0";
+  }
+
   function render() {
     if (!role) return;
+    renderConn();
     const run = currentRun();
-    const big = $("bigBtn"), timer = $("timer"), status = $("status");
-    big.style.opacity = "1";
-    $("runnerShow").textContent = run.runner ? run.runner : "";
-    timer.classList.toggle("result", run.phase === "done");
+    const pOn = peerOnline();
+    $("runnerShow").textContent = run.phase !== "idle" && run.runner ? run.runner : (role === "starter" ? "" : "");
     $("cancelBtn").classList.toggle("hidden", !(role === "starter" && (run.phase !== "idle" || pendingAuto)));
-    $("undoStopBtn").classList.toggle("hidden", !(role === "finisher" && run.phase === "done"));
-    $("runnerPanel").classList.toggle("hidden", role !== "starter");
+    $("cancelBtn").textContent = run.phase === "done" ? "מחק את התוצאה" : pendingAuto ? "בטל היכון" : "הזנקה שגויה, בטל";
+    $("undoStopBtn").classList.toggle("hidden", !(role === "finisher" && run.phase === "done" && !(localStop && !localStop.runId)));
+    $("runnerPanel").classList.toggle("hidden", role !== "starter" || run.phase === "running" || !!pendingAuto);
+    const peerName = role === "starter" ? "קו הסיום" : "המזניק";
+    const peerWarn = pOn ? "" : peerName + " עוד לא מחובר";
 
     if (role === "starter") {
-      if (pendingAuto) { big.className = "big idle"; big.textContent = "היכון..."; big.disabled = true; return; }
-      if (run.phase === "running") {
-        big.className = "big idle"; big.textContent = "רץ... מחכה לסיום"; big.disabled = true;
-        status.textContent = "ממתין שהטלפון בקו הסיום יעצור";
+      if (pendingAuto) {
+        setStage("countdown", "היכון...", "ההזנקה תצא בצפצוף הארוך");
+        setBig("wait", "היכון...", "אל תלחץ, הצפצוף בדרך", true); setTimer("0.00");
+      } else if (offset === null) {
+        setStage("sync", "מתחבר...", "מסנכרן שעון עם השרת");
+        setBig("wait", "רגע...", "מתחבר לשרת", true); setTimer("0.00");
+      } else if (run.phase === "running") {
+        setStage("running", "רץ", "מחכה שהמסיים יעצור בקו הסיום");
+        setBig("wait", "השעון רץ", "העצירה נעשית בקו הסיום", true);
+      } else if (run.phase === "done") {
+        setStage("done", "הסתיים", "המסיים עצר ב-" + clock(run.stopAt) + ". התוצאה נשמרה");
+        setBig("go", "הזנק את הבא", peerWarn || "לחץ כשהרץ הבא יוצא", false);
+        setTimer(fmt(run.stopAt - run.startAt));
       } else {
-        big.className = "big go"; big.textContent = "הזנק"; big.disabled = offset === null;
-        status.textContent = run.phase === "done" ? "התוצאה נשמרה. אפשר להזניק את הרץ הבא"
-                            : offset === null ? "מחכה לסנכרון שעון..." : "מוכן להזנקה";
+        setStage(pOn ? "ready" : "waiting", pOn ? "מוכן להזנקה" : "מחכה לקו הסיום",
+          pOn ? "שני הטלפונים מחוברים" : "אפשר להזניק, אבל עדיף לחכות שקו הסיום יתחבר");
+        setBig("go", "הזנק", peerWarn || ($("autoStart").checked ? "צפצוף היכון, ואז יציאה אקראית" : "לחץ ברגע היציאה"), false); setTimer("0.00");
       }
     } else {
-      if (localStop && !localStop.runId) {
-        big.className = "big idle"; big.textContent = "נעצר, מחכה לנתון ההזנקה"; big.disabled = true;
-        status.textContent = "העצירה נשמרה בטלפון, התוצאה תופיע כשההזנקה תגיע";
-        timer.textContent = "...";
-        return;
-      }
-      if (run.phase === "running") {
-        big.className = "big stop"; big.textContent = "עצור"; big.disabled = false;
-        status.textContent = "רץ! לחץ ברגע שהוא חוצה את קו הסיום";
+      if (offset === null) {
+        setStage("sync", "מתחבר...", "מסנכרן שעון עם השרת");
+        setBig("wait", "רגע...", "מתחבר לשרת", true); setTimer("0.00");
+      } else if (localStop && !localStop.runId) {
+        setStage("pending", "עצרת", "שמרתי את רגע העצירה. התוצאה תופיע כשההזנקה תגיע");
+        setBig("wait", "נעצר", "מחכה לנתון מהמזניק", true); setTimer("...");
+      } else if (run.phase === "running") {
+        setStage("running", "רץ", "הוזנק ב-" + clock(run.startAt) + ". לחץ כשהוא חוצה את הקו");
+        setBig("stop", "עצור", runnerLabel(run.runner) + " בדרך אליך", false);
       } else if (run.phase === "done") {
-        // still pressable: if the next start is late to arrive, the stop is kept for it
-        big.className = "big stop"; big.style.opacity = ".55"; big.textContent = "נעצר. ממתין לרץ הבא"; big.disabled = false;
-        status.textContent = "התוצאה נשמרה";
+        const mine = localStop && localStop.runId === run.runId;
+        setStage("done", "הסתיים", (mine ? "אתה עצרת" : "נעצר") + " ב-" + clock(run.stopAt) + ". התוצאה נשמרה");
+        setBig("stop soft", "ממתין לרץ הבא", "אם הרץ הבא כבר יצא, לחץ לעצור", false);
+        setTimer(fmt(run.stopAt - run.startAt));
       } else {
-        // still allow a press: if the start message is late, the stop is kept and attached later
-        big.className = "big stop"; big.style.opacity = ".55"; big.textContent = "ממתין להזנקה"; big.disabled = offset === null;
-        status.textContent = offset === null ? "מחכה לסנכרון שעון..." : "ממתין שהמזניק יזניק";
+        setStage(pOn ? "waiting" : "waiting", pOn ? "ממתין להזנקה" : "מחכה למזניק",
+          pOn ? "המזניק מחובר. ברגע שיזניק תקבל התראה" : "הטלפון בקו הזינוק עוד לא מחובר");
+        setBig("stop soft", "עצור", "ממתין להזנקה", false); setTimer("0.00");
       }
     }
-    if (run.phase === "done") timer.textContent = fmt(run.stopAt - run.startAt);
-    else if (run.phase === "idle") timer.textContent = "0.00";
+    renderLast();
+  }
+
+  function renderLast() {
+    if (!role) return;
+    const ev = events[0];
+    const av = $("lastAv");
+    if (ev) {
+      av.className = "av " + (ev.who === "starter" ? "s" : ev.who === "finisher" ? "f" : "");
+      av.innerHTML = ev.who === "starter" ? ICON_S : ev.who === "finisher" ? ICON_F : ICON_OK;
+      $("lastText").textContent = ev.text;
+      $("lastTime").textContent = clock(ev.at) + " · " + (ev.who === role ? "לחיצה בטלפון שלך" : ev.who === "sys" ? "מערכת" : "לחיצה בטלפון של " + roleName(ev.who));
+    }
+    // delivery confirmation for my last press
+    const ack = $("ack"); const run = currentRun(); const p = peer();
+    let txt = "", cls = "";
+    if (role === "finisher" && localStop && !localStop.runId) {
+      txt = "רגע העצירה שמור בטלפון. מחכה להזנקה"; cls = "pend";
+    } else if (role === "starter" && run.runId && (run.phase === "running" || run.phase === "done")) {
+      if (pendingFor(run.runId) || localStart) { txt = "שולח לשרת..."; cls = "pend"; }
+      else if (p && p.seenRun === run.runId) { txt = "✓ קו הסיום קיבל את ההזנקה"; cls = "ok"; }
+      else { txt = "✓ נשמר. מחכה שקו הסיום יקבל"; cls = "pend"; }
+    } else if (role === "finisher" && run.phase === "done") {
+      if (pendingFor(run.runId)) { txt = "שולח לשרת..."; cls = "pend"; }
+      else if (p && p.seenStop === run.runId) { txt = "✓ התוצאה נשמרה והמזניק רואה אותה"; cls = "ok"; }
+      else { txt = "✓ התוצאה נשמרה. מחכה שהמזניק יראה"; cls = "pend"; }
+    }
+    ack.textContent = txt; ack.className = "ack " + cls + (txt ? "" : " hidden");
+    const log = $("log"); log.textContent = "";
+    for (const e of events) {
+      const li = document.createElement("li");
+      const tm = document.createElement("span"); tm.className = "tm"; tm.textContent = clock(e.at);
+      const wd = document.createElement("span"); wd.className = "wd " + (e.who === "starter" ? "s" : e.who === "finisher" ? "f" : "");
+      const tx = document.createElement("span"); tx.textContent = e.text;
+      li.append(tm, wd, tx); log.appendChild(li);
+    }
   }
 
   function tick() {
     const run = role ? currentRun() : { phase: "idle" };
-    if (run.phase === "running") $("timer").textContent = fmt(serverNow() - run.startAt);
+    if (run.phase === "running" && !(localStop && !localStop.runId)) setTimer(fmt(serverNow() - run.startAt));
     requestAnimationFrame(tick);
   }
+  setInterval(() => { if (role) { renderConn(); const on = peerOnline(); if (on !== wasPeerOnline && lastObs) { observe(); render(); } } }, 1000);
 
   function renderHistory() {
     const ul = $("hist"); ul.textContent = "";
-    if (!history.length) { const li = document.createElement("li"); li.className = "muted"; li.textContent = "אין עדיין תוצאות"; ul.appendChild(li); return; }
-    for (const h of history) {
+    if (!history.length) { const li = document.createElement("li"); li.className = "empty"; li.textContent = "אין עדיין תוצאות"; ul.appendChild(li); return; }
+    history.forEach((h, idx) => {
       const li = document.createElement("li");
+      if (h.runId === freshRunId) { li.classList.add("fresh"); freshRunId = null; }
+      const rk = document.createElement("span"); rk.className = "rank"; rk.textContent = history.length - idx;
       const t = document.createElement("span"); t.className = "t"; t.textContent = fmt(h.ms);
-      const n = document.createElement("span"); n.className = "n"; n.textContent = h.runner || "ללא שם";
-      const hr = document.createElement("span"); hr.className = "h";
-      hr.textContent = new Date(h.startAt).toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" });
+      const n = document.createElement("span"); n.className = "n";
+      const nb = document.createElement("b"); nb.textContent = h.runner || "ללא שם";
+      const ns = document.createElement("small"); ns.textContent = "יצא ב-" + clock(h.startAt);
+      n.append(nb, ns);
       const d = document.createElement("button"); d.className = "del"; d.textContent = "מחק";
       d.addEventListener("click", () => {
         if (!d.classList.contains("armed")) { d.classList.add("armed"); d.textContent = "בטוח?"; setTimeout(() => { d.classList.remove("armed"); d.textContent = "מחק"; }, 3000); return; }
         history = history.filter(x => x.runId !== h.runId); renderHistory();
         send({ code, role: "delete", runId: h.runId });
+        logEvent("me", "מחקת את התוצאה של " + (h.runner || "ללא שם"));
       });
-      li.append(t, n, hr, d); ul.appendChild(li);
-    }
+      li.append(rk, t, n, d); ul.appendChild(li);
+    });
   }
 
   // ---------- setup ----------
   function enter(r) {
     const c = $("codeIn").value.replace(/\D/g, "");
-    if (!/^[0-9]{4,6}$/.test(c)) { $("codeIn").focus(); $("codeIn").style.borderColor = "var(--stop)"; return; }
-    unlockAudio();
+    if (!/^[0-9]{4,6}$/.test(c)) {
+      const ci = $("codeIn"); ci.classList.remove("err"); void ci.offsetWidth; ci.classList.add("err"); ci.focus();
+      toast("צריך קוד של 4 ספרות לפחות"); return;
+    }
+    unlockAudio(); buzz(30);
     code = c; role = r;
     LS.setItem("sw_code", code); LS.setItem("sw_role", role);
     location.hash = code + "/" + (role === "starter" ? "start" : "finish");
+    document.body.classList.toggle("finisher", role === "finisher");
+    document.querySelector('meta[name="theme-color"]').content = role === "starter" ? "#1d4ed8" : "#7c3aed";
     $("setup").classList.add("hidden"); $("main").classList.remove("hidden");
     $("codeShow").textContent = code;
-    $("whoAmI").textContent = role === "starter" ? "אתה המזניק" : "אתה בקו הסיום";
-    keepAwake(); fillNames(); render(); poll(); loadHistory();
+    $("roleIcon").innerHTML = role === "starter" ? ICON_S : ICON_F;
+    $("roleSmall").textContent = role === "starter" ? "התפקיד שלך · קו הזינוק" : "התפקיד שלך · קו הסיום";
+    $("roleBig").textContent = role === "starter" ? "אתה המזניק" : "אתה המסיים";
+    events = []; lastObs = null;
+    logEvent("sys", "נכנסת כ" + (role === "starter" ? "מזניק" : "מסיים") + " בקוד " + code);
+    window.scrollTo(0, 0);
+    keepAwake(); fillNames(); heartbeat(true); render(); poll(); loadHistory();
   }
   $("roleStarter").addEventListener("click", () => enter("starter"));
   $("roleFinisher").addEventListener("click", () => enter("finisher"));
-  $("newCodeBtn").addEventListener("click", () => { $("codeIn").value = String(Math.floor(1000 + Math.random() * 9000)); });
-  $("codeIn").addEventListener("input", (e) => { e.target.value = e.target.value.replace(/\D/g, ""); e.target.style.borderColor = ""; });
+  $("newCodeBtn").addEventListener("click", () => { $("codeIn").value = String(Math.floor(1000 + Math.random() * 9000)); $("codeIn").classList.remove("err"); });
+  $("codeIn").addEventListener("input", (e) => { e.target.value = e.target.value.replace(/\D/g, ""); e.target.classList.remove("err"); });
   $("bigBtn").addEventListener("pointerdown", onBig);
   $("bigBtn").addEventListener("contextmenu", (e) => e.preventDefault());
   $("cancelBtn").addEventListener("click", onCancel);
+  $("autoStart").addEventListener("change", () => render());
   $("undoStopBtn").addEventListener("click", onUndoStop);
+  $("logToggle").addEventListener("click", () => {
+    const l = $("log"); l.classList.toggle("hidden");
+    $("logToggle").textContent = l.classList.contains("hidden") ? "הצג את כל הפעולות" : "הסתר";
+  });
   $("switchBtn").addEventListener("click", () => {
     role = ""; LS.removeItem("sw_role"); location.hash = "";
+    document.body.classList.remove("finisher");
+    document.querySelector('meta[name="theme-color"]').content = "#0b1220";
     $("main").classList.add("hidden"); $("setup").classList.remove("hidden");
   });
   $("shareBtn").addEventListener("click", async () => {
-    const other = role === "starter" ? "finish" : "start";
-    const url = location.origin + location.pathname + "#" + code + "/" + other;
-    const text = "סטופר זוגי, קוד " + code + ": " + url;
+    const otherRole = role === "starter" ? "finish" : "start";
+    const url = location.origin + location.pathname + "#" + code + "/" + otherRole;
+    const text = "סטופר זוגי, קוד " + code + ". אתה " + (otherRole === "finish" ? "המסיים, בקו הסיום" : "המזניק, בקו הזינוק") + ": " + url;
     try { if (navigator.share) { await navigator.share({ title: "סטופר זוגי", text, url }); return; } } catch { return; }
     window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
   });
@@ -523,15 +925,20 @@
     if (m) { $("codeIn").value = m[1]; }
     else if (LS.getItem("sw_code")) { $("codeIn").value = LS.getItem("sw_code"); }
     if (m) {
-      // highlight the suggested role, but let the person tap it (needed to unlock sound)
-      (m[2] === "start" ? $("roleStarter") : $("roleFinisher")).style.borderColor = "var(--accent)";
+      // suggest the role, but let the person tap it (the tap is needed to unlock sound)
+      const card = m[2] === "start" ? $("roleStarter") : $("roleFinisher");
+      const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = "התפקיד שלך"; card.appendChild(tag);
+      $("inviteNote").textContent = "הוזמנת לקוד " + m[1] + " בתור " + (m[2] === "start" ? "מזניק" : "מסיים") + ". לחץ על הכרטיס המסומן.";
+      $("inviteNote").classList.remove("hidden");
     }
   })();
 
+  setTimer("0.00");
   syncClock(12).then(() => { setInterval(() => syncClock(4), 20000); render(); });
   flush();
   pollLoop();
   setInterval(loadHistory, 10000);
+  setInterval(() => heartbeat(false), 3000);
   requestAnimationFrame(tick);
 })();
 </script>
