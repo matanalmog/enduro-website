@@ -5,6 +5,7 @@
 // 2. currentRef + keywords: בחירה אוטומטית של 3 מאמרים לסוף מאמר בלוג, לפי מילות מפתח משותפות,
 //    אותו נושא קריאה לפעולה, ואחר כך הכי חדשים. כך אף מאמר בלוג לא נשאר נגיש רק מעמוד הבלוג.
 // מאמרים שלא פורסמו (טיוטה או תאריך עתידי) לא מוצגים.
+import { isPublished } from "../data/published";
 import { getCollection } from "astro:content";
 import { ctaTopicFor } from "../data/article-cta";
 import { relatedOverrides } from "../data/related-articles";
@@ -20,9 +21,8 @@ interface Props {
 
 const { heading = "מאמרים שיעזרו לכם", refs, currentRef, keywords = [], limit = 3, muted = false } = Astro.props;
 
-const now = new Date();
-const blog = await getCollection("blog", ({ data }) => !data.draft && data.publishDate <= now);
-const tlv = await getCollection("telAvivMarathon", ({ data }) => !data.draft && data.publishDate <= now);
+const blog = await getCollection("blog", isPublished);
+const tlv = await getCollection("telAvivMarathon", isPublished);
 
 type Item = { ref: string; title: string; description: string; href: string; date: Date; keywords: string[]; topic: string };
 const all: Item[] = [

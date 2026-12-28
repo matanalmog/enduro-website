@@ -1,0 +1,10 @@
+---
+// קטע בשמורה שאין בו שביל במפה (החלטה של תומר, 24.12.2026: משאירים את המסלול, ומפנים לברר). מופיע בראש הדף וליד הורדת הקובץ.
+import type { Entry } from "../../lib/trail/library";
+import { unmarkedText } from "../../lib/trail/library-text";
+import { KKL, PARKS, telHref } from "../../lib/trail/notes";
+interface Props { e: Pick<Entry, "marks" | "nomap"> }
+const text = unmarkedText(Astro.props.e);
+---
+<p><strong>אין כאן שביל מסומן. לפני שיוצאים, בררו עם קק"ל (<a dir="ltr" class="tr-tel num" href={telHref(KKL)}>{KKL}</a>) או עם רשות הטבע והגנים (<a dir="ltr" class="tr-tel num" href={telHref(PARKS)}>{PARKS}</a>).</strong></p>
+<p>{text}</p>

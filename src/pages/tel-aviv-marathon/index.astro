@@ -5,13 +5,14 @@
 // בכוונה עד שתוקפו יאושר (ראו races.astro לקוד 503842 הקיים, לא מיובא לכאן).
 // הועבר לתיקייה (index.astro) כדי לאפשר תת-נתיבים: /tel-aviv-marathon/<slug>/ הם מאמרי
 // סדרת הבלוג הייעודית למרתון (קולקציית תוכן נפרדת מהבלוג הכללי, ראו [slug].astro לידה).
+import { isPublished } from "../../data/published";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import FaqItem from "../../components/FaqItem.astro";
 import { getCollection } from "astro:content";
 
 const ctaHref = "/?src=tlv-marathon#lead-form";
 
-const seriesPosts = (await getCollection("telAvivMarathon", ({ data }) => !data.draft && data.publishDate <= new Date())).sort(
+const seriesPosts = (await getCollection("telAvivMarathon", isPublished)).sort(
   (a, b) => a.data.weekNumber - b.data.weekNumber
 );
 
@@ -114,7 +115,7 @@ const schema = [
       <div class="posts-grid">
         {seriesPosts.map((post) => (
           <a href={`/tel-aviv-marathon/${post.id}/`} class="post-card">
-            {post.data.ogImage && <img src={post.data.ogImage} alt={post.data.title} class="post-thumb" />}
+            {post.data.ogImage && <img src={post.data.ogImage} alt="" class="post-thumb" loading="lazy" sizes="(max-width: 700px) 100vw, 380px" />}
             <div class="post-body">
               <span class="date">שבוע {post.data.weekNumber} &middot; {formatHebrewDate(post.data.publishDate)}</span>
               <h3>{post.data.title}</h3>

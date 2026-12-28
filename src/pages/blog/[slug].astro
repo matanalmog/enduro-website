@@ -1,6 +1,8 @@
 ---
 // תבנית פוסט בודד בבלוג.
+import { isPublished } from "../../data/published";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleMeta from "../../components/ArticleMeta.astro";
 import ArticleCta from "../../components/ArticleCta.astro";
 import RelatedArticles from "../../components/RelatedArticles.astro";
 import { articleWhatsappText } from "../../data/article-cta";
@@ -8,7 +10,7 @@ import { articleSchema, SITE_URL } from "../../data/structured-data";
 import { getCollection, render, type CollectionEntry } from "astro:content";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("blog", ({ data }) => !data.draft && data.publishDate <= new Date());
+  const posts = await getCollection("blog", isPublished);
   return posts.map((post) => ({
     params: { slug: post.id },
     props: { post },
@@ -21,10 +23,6 @@ interface Props {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
-
-function formatHebrewDate(date: Date) {
-  return new Intl.DateTimeFormat("he-IL", { day: "numeric", month: "long", year: "numeric" }).format(date);
-}
 
 const schema = [
   articleSchema(post.data, `/blog/${post.id}/`),
@@ -46,14 +44,17 @@ const schema = [
   canonicalPath={`/blog/${post.id}/`}
   ogType="article"
   ogImage={post.data.ogImage}
+  publishedTime={post.data.publishDate}
+  modifiedTime={post.data.updatedDate}
   schema={schema}
   whatsappText={articleWhatsappText(post.data.title)}
 >
   <article class="container post">
-    <p class="date">{formatHebrewDate(post.data.publishDate)}</p>
+    <nav class="breadcrumb" aria-label="מיקום באתר"><a href="/blog/">בלוג</a></nav>
     <h1>{post.data.title}</h1>
+    <ArticleMeta publishDate={post.data.publishDate} updatedDate={post.data.updatedDate} />
     {post.data.ogImage && (
-      <img class="post-image" src={post.data.ogImage} alt={post.data.ogImageAlt ?? post.data.title} />
+      <img class="post-image" src={post.data.ogImage} alt={post.data.ogImageAlt ?? post.data.title} fetchpriority="high" sizes="(max-width: 720px) calc(100vw - 48px), 672px" />
     )}
     <div class="prose">
       <Content />
@@ -69,10 +70,14 @@ const schema = [
     max-width: 720px;
   }
 
-  .date {
+  .breadcrumb {
+    font-size: 0.85rem;
     color: var(--color-text-muted);
-    font-size: 0.9rem;
-    margin-bottom: var(--space-1);
+    margin-bottom: var(--space-2);
+  }
+
+  .breadcrumb a {
+    color: var(--color-text-muted);
   }
 
   .post-image {
@@ -87,6 +92,8 @@ const schema = [
   .prose {
     margin-top: var(--space-3);
     line-height: 1.75;
+    /* כתובות מקור ארוכות (DOI) לא מרחיבות את העמוד בנייד */
+    overflow-wrap: anywhere;
   }
 
   .prose :global(h2) {
@@ -125,6 +132,7 @@ const schema = [
 
   .prose :global(th),
   .prose :global(td) {
+    overflow-wrap: normal;
     border: 1px solid var(--color-gray-100);
     padding: 0.6rem 0.75rem;
     text-align: start;

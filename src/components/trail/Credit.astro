@@ -1,0 +1,12 @@
+---
+// הקרדיט שהרישיונות של OpenStreetMap ושל Copernicus דורשים. חייב להופיע בכל דף שמציג את הנתונים.
+import regionIndex from "../../../public/trail-data/il/index.json";
+const mapDate = new Intl.DateTimeFormat("he-IL", { day: "numeric", month: "long", year: "numeric" }).format(new Date(regionIndex.osmDate));
+---
+<p class="tr-credit">
+  נתוני הדרכים, השבילים ונקודות המים: © <a href="https://www.openstreetmap.org/copyright">תורמי OpenStreetMap</a>, ברישיון{" "}
+  <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>, נכון ל-{mapDate}.
+  <a href="/trail-data/NOTICE.txt">אפשר להוריד את הקבצים באותו רישיון</a>.
+  טעות במפה? <a href="https://www.openstreetmap.org/fixthemap">אפשר לדווח ולתקן</a>.
+  גובה: <span dir="ltr" lang="en">produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.</span>
+</p>

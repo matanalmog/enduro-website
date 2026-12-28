@@ -2,6 +2,7 @@
 // עמוד הבלוג — רשימת מאמרים (סעיף 2 באפיון: "התוכן מיושן, דרושה אסטרטגיית תוכן מחודשת").
 // רק 3 מתוך 5 הפוסטים המקוריים שסומנו "שמר" עברו לכאן: השאר היו טיוטות ריקות/לורם איפסום
 // שלא פורסמו מעולם בפועל (ראו scripts/update-races.mjs לרעיון דומה של "לא לפרסם תוכן לא אמין").
+import { isPublished } from "../../data/published";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SocialIcon from "../../components/SocialIcon.astro";
 import YouTubeEmbed from "../../components/YouTubeEmbed.astro";
@@ -17,14 +18,14 @@ const youtubeGroups = categoryOrder
   }))
   .filter((group) => group.videos.length > 0);
 
-const posts = (await getCollection("blog", ({ data }) => !data.draft && data.publishDate <= new Date())).sort(
+const posts = (await getCollection("blog", isPublished)).sort(
   (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
 );
 
 // "הפופולרי ביותר": הסרטון שתומר בחר (19 תרגילים לכף הרגל) והמאמר האחרון שפורסם.
 const featuredVideo = youtubeVideos.find((v) => v.videoId === "_nAgyjPzGdg");
 // המאמר האחרון: הכי חדש מבין הבלוג הכללי וסדרת מרתון תל אביב.
-const marathonPosts = (await getCollection("telAvivMarathon", ({ data }) => !data.draft && data.publishDate <= new Date())).map((post) => ({
+const marathonPosts = (await getCollection("telAvivMarathon", isPublished)).map((post) => ({
   post,
   href: `/tel-aviv-marathon/${post.id}/`,
 }));
@@ -112,7 +113,7 @@ const socialCards = [
 
   <section class="container section marathon-teaser-section">
     <a href="/tel-aviv-marathon/" class="marathon-teaser">
-      <img src="/images/action/tel-aviv-marathon-finish.webp" alt="מרתון תל אביב 2027" class="marathon-teaser-img" />
+      <img src="/images/action/tel-aviv-marathon-finish.webp" alt="מרתון תל אביב 2027" class="marathon-teaser-img" fetchpriority="high" />
       <div class="marathon-teaser-body">
         <span class="marathon-teaser-tag">סדרה שבועית</span>
         <h2>מרתון תל אביב 2027</h2>
@@ -137,7 +138,7 @@ const socialCards = [
       )}
       {latestPost && (
         <a href={latestPost.href} class="post-card popular-card">
-          {latestPost.post.data.ogImage && <img src={latestPost.post.data.ogImage} alt={latestPost.post.data.title} class="post-thumb" />}
+          {latestPost.post.data.ogImage && <img src={latestPost.post.data.ogImage} alt="" class="post-thumb" loading="lazy" sizes="(max-width: 700px) 100vw, 380px" />}
           <div class="post-body">
             <span class="popular-tag">המאמר האחרון</span>
             <span class="date">{formatHebrewDate(latestPost.post.data.publishDate)}</span>
@@ -154,7 +155,7 @@ const socialCards = [
     <div class="posts-grid">
       {posts.map((post) => (
         <a href={`/blog/${post.id}/`} class="post-card">
-          {post.data.ogImage && <img src={post.data.ogImage} alt={post.data.title} class="post-thumb" />}
+          {post.data.ogImage && <img src={post.data.ogImage} alt="" class="post-thumb" loading="lazy" sizes="(max-width: 700px) 100vw, 380px" />}
           <div class="post-body">
             <span class="date">{formatHebrewDate(post.data.publishDate)}</span>
             <h2>{post.data.title}</h2>
@@ -171,7 +172,7 @@ const socialCards = [
     <div class="posts-grid">
       {seriesPosts.map(({ post, href }) => (
         <a href={href} class="post-card">
-          {post.data.ogImage && <img src={post.data.ogImage} alt={post.data.title} class="post-thumb" loading="lazy" />}
+          {post.data.ogImage && <img src={post.data.ogImage} alt="" class="post-thumb" loading="lazy" sizes="(max-width: 700px) 100vw, 380px" />}
           <div class="post-body">
             <span class="date">{formatHebrewDate(post.data.publishDate)}</span>
             <h3>{post.data.title}</h3>
@@ -523,7 +524,7 @@ const socialCards = [
     width: fit-content;
     font-size: 0.78rem;
     font-weight: 700;
-    color: var(--color-brand);
+    color: var(--color-brand-hover);
     background: var(--color-gray-50);
     border-radius: 999px;
     padding: 0.15rem 0.7rem;

@@ -1,0 +1,18 @@
+---
+// נקודות מים לאורך המסלול. תמיד עם ההערה שהמידע מהמפה ולא נבדק.
+import { WATER_NOTE, waterLead, waterRow } from "../../lib/trail/notes";
+import type { Entry } from "../../lib/trail/library";
+interface Props { stops?: Entry["water"]; length?: number; h?: "h2" | "h4" }
+const { stops, length, h: H = "h4" } = Astro.props;
+---
+<div class="tr-water" role="group" aria-labelledby="tr-water-title">
+  <H id="tr-water-title">מים בדרך</H>
+  <p id="tr-water-lead" role="status">{stops && waterLead(stops, length!)}</p>
+  <div class="table-wrap" id="tr-water-table" hidden={!stops?.length}>
+    <table>
+      <thead><tr><th scope="col">ק"מ</th><th scope="col">מה יש לפי המפה</th><th scope="col">מרחק</th></tr></thead>
+      <tbody id="tr-water-body">{stops?.map((s) => { const w = waterRow(s); return <tr><td>{w.km}</td><td>{w.what}</td><td>{w.where}</td></tr>; })}</tbody>
+    </table>
+  </div>
+  <p class="tr-hint">{WATER_NOTE}</p>
+</div>

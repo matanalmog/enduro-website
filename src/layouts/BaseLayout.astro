@@ -8,6 +8,8 @@ import CookieConsent from "../components/CookieConsent.astro";
 import A11yWidget from "../components/A11yWidget.astro";
 import LeadTracking from "../components/LeadTracking.astro";
 import MobileActionBar from "../components/MobileActionBar.astro";
+import heeboHebrew from "@fontsource-variable/heebo/files/heebo-hebrew-wght-normal.woff2?url";
+import "../styles/fonts.css";
 import "../styles/global.css";
 
 export interface Props {
@@ -20,6 +22,9 @@ export interface Props {
   /** תמונת שיתוף ל-Open Graph / Twitter */
   ogImage?: string;
   ogType?: "website" | "article";
+  /** למאמרים: תאריכי פרסום ועדכון לתגי article:* */
+  publishedTime?: Date;
+  modifiedTime?: Date;
   /** למניעת אינדוקס (למשל עמודי תודה/טפסים) */
   noindex?: boolean;
   /** אובייקט/מערך JSON-LD אחד או יותר (LocalBusiness, Person, Review, FAQPage...) */
@@ -38,6 +43,8 @@ const {
   canonicalPath = Astro.url.pathname,
   ogImage = "/images/action/tomer-elite-race-pack.jpg",
   ogType = "website",
+  publishedTime,
+  modifiedTime,
   noindex = false,
   schema,
   keywords,
@@ -48,9 +55,11 @@ const {
 const siteName = "Enduro | sport4you.co.il";
 // סיומת הכותרת: "| תומר אלמוג" (אושר על ידי תומר ב-3.12.2026, ביקורת קידום סעיף 5).
 // השם של תומר הוא החיפוש עם הכי הרבה כניסות, והסיומת הקודמת (27 תווים) גרמה לגוגל לחתוך כותרות.
-// כותרת שכבר כוללת את השם לא מקבלת אותו שוב.
+// כותרת שכבר כוללת את השם לא מקבלת אותו שוב. כשהסיומת דוחפת את הכותרת מעבר ל-65 תווים מוותרים עליה,
+// כי גוגל היה חותך את סוף הכותרת עצמה.
 const titleSuffix = "תומר אלמוג";
-const fullTitle = title.includes(titleSuffix) ? title : `${title} | ${titleSuffix}`;
+const withSuffix = `${title} | ${titleSuffix}`;
+const fullTitle = title.includes(titleSuffix) || withSuffix.length > 65 ? title : withSuffix;
 const siteUrl = "https://www.sport4you.co.il";
 const canonicalUrl = new URL(canonicalPath, siteUrl).toString();
 const ogImageUrl = new URL(ogImage, siteUrl).toString();
@@ -96,12 +105,7 @@ const gaMeasurementId = "G-GFM3NPHDKY";
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@400;600;800&family=Heebo:wght@300;400;700;900&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href={heeboHebrew} as="font" type="font/woff2" crossorigin />
 
     <!-- Open Graph -->
     <meta property="og:site_name" content={siteName} />
@@ -111,6 +115,8 @@ const gaMeasurementId = "G-GFM3NPHDKY";
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:locale" content="he_IL" />
+    {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />

@@ -1,0 +1,61 @@
+---
+// ההערות שבראש הדף של מסלול שמוצג שלם. אדום: אסור להיכנס בלי אישור, או סכנת חיים.
+import type { Entry } from "../../lib/trail/library";
+import Unmarked from "./Unmarked.astro";
+import { fireText, isRed, jsText, markTexts, stripText, unmarked } from "../../lib/trail/library-text";
+import { IDF, telHref, type Zone } from "../../lib/trail/notes";
+interface Props { e: Entry; zone: Zone | null }
+const { e, zone } = Astro.props;
+const marks = markTexts(e);
+const bare = unmarked(e).length > 0;
+const red = isRed(e);
+const some = (...why: string[]) => !!e.marks?.some((m) => why.includes(m[2]));
+const title = e.fire
+  ? "שטח אש: לא יוצאים בלי אישור מהצבא"
+  : e.shut?.[1]
+  ? "לפי המפה: המסלול סגור או מסוכן"
+  : some("army", "guard")
+  ? "שטח צבאי: לא נכנסים בלי אישור"
+  : some("access", "closed", "gate", "pit")
+  ? "יש בדרך מקום סגור או פרטי: לא נכנסים בלי רשות"
+  : some("sink")
+  ? "סכנה: בולענים בדרך"
+  : some("highway", "xhighway")
+  ? "סכנה: יש בדרך כביש ראשי מהיר"
+  : some("rail")
+  ? "סכנה: יש בדרך מסילת רכבת"
+  : e.js
+  ? "ביהודה ושומרון: מבררים לפני שיוצאים"
+  : e.strip
+  ? "קרוב לגבול: מבררים לפני שיוצאים"
+  : bare
+  ? "בחלק מהדרך אין שביל מסומן"
+  : "מה יש בדרך לפי המפה";
+// אין מה לכתוב: בלי תיבה, כי כותרת ריקה נראית כמו תקלה
+const any = !!(e.fire || e.shut || e.js || e.strip || bare || marks.length);
+---
+{any && <div class:list={["tr-zone tr-top", { "is-caution": !red }]} role="note" aria-labelledby="tr-top-title">
+  <h2 id="tr-top-title">{title}</h2>
+  {e.shut && <p><strong>{e.shut[0]}.</strong></p>}
+  {bare && !e.fire && <Unmarked e={e} />}
+  {e.fire && (
+    <Fragment>
+      <p><strong>המסלול עובר בשטח אש. מותר לרוץ בו רק בתיאום עם הצבא, בתאריך ובשעות שאושרו.</strong></p>
+      <p>
+        {zone?.fire
+          ? <>לתיאום: מוקד {zone.command}, <a class="tr-tel num" dir="ltr" href={telHref(zone.fire)}>{zone.fire}</a>. מתקשרים לפחות 3 ימים מראש. התקשרתם ועוד אין אישור? לא יוצאים.</>
+          : <>אין לנו טלפון מאומת לתיאום באזור הזה. אפשר להתחיל ב<a href={IDF} target="_blank" rel="noopener">עמוד שטחי האש של צה"ל</a>. עד שיש אישור, לא יוצאים.</>}
+      </p>
+      <p>{fireText(e)}</p>
+    </Fragment>
+  )}
+  {bare && e.fire && <div class="tr-bare"><h3>בחלק מהדרך אין שביל מסומן</h3><Unmarked e={e} /></div>}
+  {e.js && <p>{jsText(e)}</p>}
+  {e.strip && <p>{stripText(e)}</p>}
+  {marks.length > 0 && (
+    <Fragment>
+      <p>{e.fire || bare || e.shut ? "מה עוד יש בדרך לפי המפה:" : "הרשימה היא לפי המפה. לא בדקנו את המסלול בשטח:"}</p>
+      <ul>{marks.map((t) => <li>{t}</li>)}</ul>
+    </Fragment>
+  )}
+</div>}

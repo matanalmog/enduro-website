@@ -13,6 +13,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import FaqItem from "../components/FaqItem.astro";
 import RaceTable from "../components/RaceTable.astro";
 import racesData from "../data/races.json";
+import { israelRaces, featuredRaces } from "../data/race-codes";
 import { mainBenefits, moreBenefits } from "../data/equipment-benefits";
 import { sortRaceGuides } from "../data/race-prep";
 import RelatedArticles from "../components/RelatedArticles.astro";
@@ -26,7 +27,6 @@ const thisYear = Number(todayIso.slice(0, 4));
 const metaTitle = `לוח מרוצים ${thisYear}-${thisYear + 1}: תחרויות ריצה בישראל ובעולם`;
 const guidesSorted = sortRaceGuides(todayIso);
 
-const israelRaces = racesData.israel ?? [];
 const internationalRaces = racesData.international ?? [];
 const utmbRaces = racesData.utmbSeries ?? [];
 const hasAnyRaces = israelRaces.length + internationalRaces.length + utmbRaces.length > 0;
@@ -39,16 +39,9 @@ function formatHebrewDate(iso: string) {
 // קודים מומלצים שביקשת שיוצגו בנפרד ובבולט בראש העמוד.
 // תומר 15.11.2026: הסדר קבוע (גם בנייד): תל אביב, ים המלח, ירושלים. מוצגים עד 4 קודים, ומרוץ
 // שהתאריך שלו עבר יורד לבד: בבנייה, וגם בדפדפן (data-until) כדי שלא יחכה לשחרור הבא.
-// כדי להוסיף מרוץ: שורה עם race, code, note ו-date (יום המרוץ, YYYY-MM-DD). הבא בתור נכנס במקום מרוץ שעבר.
+// כדי להוסיף מרוץ או להחליף קוד: src/data/discount-codes.json (featured, races).
 const FEATURED_MAX = 4;
-const featuredDiscountCodes = [
-  { race: "מרתון תל אביב", code: "503842", note: "קבוצת ENDURO", date: "2027-02-26" },
-  // ים המלח הוסר 30.11.2026: כל המקצים אזלו (in.njuko.com). טבריה במקומו לבקשת תומר ("מה שצריך לתקן").
-  { race: "מרתון טבריה", code: "TIBERIASGROUP", note: "קוד קבוצתי", date: "2027-01-08" },
-  { race: "מרתון ירושלים", code: "f3a48", note: "10% הנחה, לא כולל מקצה משפחות", date: "2027-03-19" },
-  { race: "DMR דימונה", code: "dmr27_enduro", note: "קבוצתי", date: "2027-02-19" },
-].filter((item) => item.date >= todayIso);
-
+const featuredDiscountCodes = featuredRaces.filter((item) => item.date >= todayIso);
 
 const faqs = [
   {
@@ -154,6 +147,8 @@ const schema = [
       ))}
     </div>
   </section>
+
+  <p class="container all-codes"><a href="/discount-codes/">כל קודי ההנחה למרוצים ולציוד &larr;</a></p>
 
   <div class="container quick-jump">
     <a href="#calendar-il" class="quick-jump-card">מרוצים בארץ</a>
@@ -707,6 +702,8 @@ const schema = [
     color: var(--color-text-muted);
     max-width: 70ch;
   }
+
+  .all-codes { font-weight: 700; text-align: center; }
 
   .featured-codes {
     padding-block: var(--space-4);

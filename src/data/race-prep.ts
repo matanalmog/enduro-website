@@ -2,6 +2,8 @@
 // דגשי התזונה למרוץ לילה נכתבו לפי ההנחיות של תומר ב-25.10.2026 (בלי בשר ביום המרוץ, כריך בננה 3 שעות לפני).
 // מבנה השלבים לקוח מהמדריך שתומר הכין למרתון תל אביב (פברואר 2026).
 
+import { ruleFor } from "./race-codes";
+
 export type PrepBlock =
   | { kind: "checks"; title?: string; intro?: string; items: string[]; note?: string }
   | { kind: "steps"; title?: string; intro?: string; items: string[]; note?: string }
@@ -724,7 +726,7 @@ export const sovevEmek = {
 // ---------- מרתון טבריה 2027 ----------
 // כל העובדות מהאתר הרשמי (tiberiasmarathon.gold-fish.co.il, דף המידע למשתתפים ולוח הזמנים), נבדקו ב-17.12.2026.
 // פרטים שלא נמצאו באתר הרשמי מסומנים "יפורסם בהמשך" לפי כלל העבודה, ולא הומצאו.
-// קוד ההנחה (TIBERIASGROUP, מארגן Gold-Fish) מגיע מ-src/data/races.json בלבד.
+// קוד ההנחה (TIBERIASGROUP, מארגן Gold-Fish) מגיע מ-src/data/discount-codes.json בלבד.
 
 export const tiberiasMarathon = {
   name: "מרתון טבריה",
@@ -734,7 +736,7 @@ export const tiberiasMarathon = {
   scheduleLink: "https://tiberiasmarathon.gold-fish.co.il/goldfish/content/19993",
   location: "טיילת טבריה, מתחם הכנרת",
   gatesOpen: "04:30",
-  discountCode: "TIBERIASGROUP",
+  discountCode: ruleFor("מרתון טבריה", "2027-01-08")?.code ?? "",
   discountOrganizer: "Gold-Fish",
   distances: [
     { distance: "42.2 ק״מ", starts: "07:00", cutoff: "6 שעות", pacers: "יפורסם בהמשך" },

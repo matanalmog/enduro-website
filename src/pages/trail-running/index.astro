@@ -1,0 +1,281 @@
+---
+// ספריית מסלולי השטח (לבקשת תומר, 24.12.2026): רשימה, סינון ומפה. הרשימה כתובה בדף, והסינון והמפה רצים בדפדפן (browse.ts).
+// הנתונים נוצרים ב-scripts/trail-map. רק רקע המפה מגיע מבחוץ (OpenFreeMap).
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import OwnRisk from "../../components/trail/OwnRisk.astro";
+import Badge from "../../components/trail/Badge.astro";
+import Credit from "../../components/trail/Credit.astro";
+import { links, routes, UPLOADS, WARNED } from "../../data/trail-library";
+import { upcomingTrailRaces } from "../../data/trail-races";
+import regionIndex from "../../../public/trail-data/il/index.json";
+import { LEVELS, LEVEL_TEXT, REGIONS, SOURCE, type Source } from "../../lib/trail/library";
+import { almostLoop, climbOf, drinks, isPaved, isRed, labelOf, shapeOf, unmarked, warnClass, warnedLabels, waterShort } from "../../lib/trail/library-text";
+import { he } from "../../lib/trail/notes";
+import "../../styles/trail.css";
+
+// המאמר על המעבר לשטח עוד לא פורסם: הקישור מופיע לבד רק אחרי שהוא עולה.
+const [roadToTrail] = await getCollection(
+  "blog",
+  (p) => p.id === "road-to-trail-transition" && !p.data.draft && p.data.publishDate <= new Date()
+);
+const races = upcomingTrailRaces();
+const dayMonth = new Intl.DateTimeFormat("he-IL", { day: "numeric", month: "long", year: "numeric" });
+
+const list = [...routes].sort((a, b) => a.km - b.km);
+const army = list.filter((e) => e.fire).length;
+/** קטע בשמורה בלי שביל במפה */
+const bare = list.filter((e) => unmarked(e).length).length;
+/** אזהרה אדומה בראש הדף, בלי שטח אש */
+const red = list.filter((e) => isRed(e) && !e.fire).length;
+const paved = list.filter(isPaved).length;
+const bikes = list.filter((e) => e.source === "bike").length;
+const stages = list.filter((e) => e.stage).length;
+const count = (f: (e: (typeof list)[0]) => boolean) => list.filter(f).length;
+/** גם מסלולים שלנו וגם קישורים לאתרים אחרים, מהקצר לארוך: כך הרשימה מסודרת גם בלי JavaScript */
+const cards = [...list.map((e) => ({ e, l: undefined, km: e.km, regions: e.regions })), ...links.map((l) => ({ e: undefined, l, km: l.km, regions: l.regions }))].sort((a, b) => a.km - b.km);
+const many = (f: (c: (typeof cards)[0]) => boolean) => cards.filter(f).length;
+const BANDS = [["5-7", 0, 7], ["7-10", 7, 10], ["10-20", 10, 20], ["20-30", 20, 30], ["30-50", 30, 50], ["50-100", 50, 101]] as const;
+const band = (km: number) => (BANDS.find(([, a, b]) => km >= a && km < b) ?? BANDS[BANDS.length - 1])[0];
+const sources = (Object.keys(SOURCE) as Source[]).filter((s) => count((e) => e.source === s));
+/** קו הגובה הקטן שבכרטיס */
+const spark = (z: number[]) => {
+  const [lo, hi] = [Math.min(...z), Math.max(...z)];
+  const span = Math.max(60, hi - lo);
+  return z.map((v, i) => `${((i / (z.length - 1)) * 100).toFixed(1)},${(26 - ((v - lo) / span) * 24).toFixed(1)}`).join(" ");
+};
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "דף הבית", item: "https://www.sport4you.co.il/" },
+      { "@type": "ListItem", position: 2, name: "ריצות שטח", item: "https://www.sport4you.co.il/trail-running/" },
+    ],
+  },
+];
+
+const gear = [
+  { what: "מים", why: "יוצאים עם מספיק מים לכל הדרך. נקודות המים בדפי המסלולים מגיעות מהמפה, ואף אחד לא בדק אותן. בקיץ יוצאים מוקדם, ובחום כבד מוותרים על הריצה." },
+  { what: "טלפון טעון ומפה שעובדת בלי קליטה", why: "מורידים את הקובץ לשעון או לאפליקציית ניווט לפני שיוצאים. בוואדיות הקליטה נעלמת." },
+  { what: "נעלי שטח", why: "סוליה עם אחיזה, בעיקר בירידות ועל סלע רטוב." },
+  { what: "משהו לאכול", why: "בשטח אותו מרחק לוקח יותר זמן מאשר בכביש." },
+  { what: "פנס ראש ושכבה דקה", why: "גם כשמתכננים לחזור באור. טעות אחת בניווט מוסיפה זמן." },
+  { what: "מישהו שיודע", why: "שולחים את המסלול ושעת חזרה משוערת לפני שיוצאים. למסלול חדש עדיף לצאת בשניים." },
+];---
+
+<BaseLayout
+  title="מסלולי ריצת שטח בישראל, 7 עד 100 ק״מ"
+  description="מסלולי ריצת שטח בישראל, 7 עד 100 ק״מ, וגם סינגלים מ-5 ק״מ: סינון לפי אזור, מרחק ומים, מפה, פרופיל גובה וקובץ GPX לשעון. חינם ובלי הרשמה."
+  canonicalPath="/trail-running/"
+  ogImage="/images/og/og-trail-solo.jpg"
+  schema={schema}
+>
+ <div class="tr-page">
+  <section class="tr-hero">
+    <div class="container">
+      <h1>מסלולי ריצת שטח בישראל</h1>
+      <OwnRisk />
+      <p class="lead">
+        {list.length} מסלולים, מ-7 עד {he(Math.floor(Math.max(...list.map((e) => e.km))))} ק"מ, עם מפה, פרופיל גובה, מידע על מים וקובץ לשעון. {bikes} מהם סינגלים ומסלולי אופניים, וסינגלים נכנסים כבר מ-5 ק"מ. יש גם {links.length} קישורים למסלולים באתרים אחרים. לא בדקנו את המסלולים בשטח.{army > 0 && ` ${army} מהם עוברים בשטח אש, ואליהם לא יוצאים בלי אישור מהצבא.`}
+      </p>
+      <p class="tr-hero-links"><a class="btn btn-primary" href="/trail-running/generator/">חישוב מסלול מנקודה שתבחרו</a>{stages > 0 && <> <a class="tr-hero-more" href="/trail-running/israel-trail/">שביל ישראל לפי מקטעים</a></>}</p>
+    </div>
+  </section>
+
+  <section class="container section" id="library" aria-labelledby="lib-title">
+    <h2 id="lib-title">בחירת מסלול</h2>
+    <form class="tl-filters" id="tl-form" role="search" aria-label="סינון מסלולים">
+      <div class="tl-main">
+        <label>אזור
+          <select name="region"><option value="">כל הארץ</option>{REGIONS.filter((r) => many((c) => c.regions.includes(r))).map((r) => <option value={r}>{r} ({many((c) => c.regions.includes(r))})</option>)}</select>
+        </label>
+        <label>מרחק
+          <select name="km"><option value="">כל המרחקים</option>{BANDS.map(([b]) => <option value={b}>{b} ק"מ{b === "5-7" && ", סינגלים"} ({many((c) => band(c.km) === b)})</option>)}</select>
+        </label>
+        <label>סדר
+          <select name="sort">
+            <option value="km">מהקצר לארוך</option><option value="km-">מהארוך לקצר</option>
+            <option value="up">פחות עלייה קודם</option><option value="up-">יותר עלייה קודם</option>
+            <option value="dry">הקטע בלי מים הכי קצר קודם</option>
+          </select>
+        </label>
+      </div>
+      <details class="tl-more" id="tl-more">
+        <summary>עוד סינון <span id="tl-more-n"></span></summary>
+        <div class="tl-main">
+          <label>שם או מקום <input type="text" name="q" autocomplete="off" placeholder="למשל שביל ישראל" enterkeyhint="search" /></label>
+          <label>עלייה לק"מ <select name="climb"><option value="">הכול</option><option value="מתון">מתונה, עד 15 מטר</option><option value="בינוני">בינונית, 15 עד 30 מטר</option><option value="הררי">הררית, מעל 30 מטר</option></select></label>
+          <label>צורה <select name="shape"><option value="">הכול</option><option value="loop">מעגלי</option><option value="oneway">כיוון אחד</option></select></label>
+          <label>רמה <select name="level"><option value="">הכול</option>{LEVELS.map((l) => <option value={l}>{l}</option>)}</select></label>
+          <label>מקור <select name="source"><option value="">הכול</option>{sources.map((s) => <option value={s}>{s === "bike" ? "סינגלים ומסלולי אופניים" : SOURCE[s].label} ({count((e) => e.source === s)})</option>)}{stages > 0 && <option value="israel">שביל ישראל, מצפון לדרום ({stages})</option>}<option value="link">{SOURCE.link.label} ({links.length})</option><option value="own">עם מפה וקובץ אצלנו ({list.length})</option></select></label>
+          {army > 0 && <label>שטחי אש <select name="army"><option value="">הכול</option><option value="1">דורש תיאום עם הצבא ({army})</option><option value="0">בלי שטח אש לפי המפה ({list.length - army})</option></select></label>}
+          {paved > 0 && <label>סוג הדרך <select name="paved"><option value="">הכול</option><option value="0">בלי מסלולים שרובם סלולים ({list.length - paved})</option><option value="1">רק מסלולים שרובם סלולים ({paved})</option></select></label>}
+          <label class="tl-check"><input type="checkbox" name="water" value="1" /> יש מי שתייה לפי המפה</label>
+          <p class="tr-hint tl-wide">בקישורים לאתרים אחרים אין לנו נתונים על צורה, רמה, סוג הדרך, מים ושטחי אש. סינון לפי אחד מהם מסתיר אותם.</p>
+        </div>
+      </details>
+      <div class="tl-bar">
+        <p id="tl-count" role="status">{cards.length} מסלולים</p>
+        <button type="button" class="tr-btn" id="tl-reset" hidden>ניקוי הסינון</button>
+      </div>
+    </form>
+
+    <div class="tl-cols" id="tl" data-base="/trail-data/il/" data-warned={WARNED ? "/trail-running/warned/lines.json" : undefined} data-bounds={JSON.stringify(regionIndex.bounds)}>
+      <div class="tl-side">
+        <div id="tr-map" class="tr-map" dir="ltr" role="region" aria-label="מפת כל המסלולים. אותם מסלולים מופיעים ברשימה." hidden></div>
+        <div class="tr-map-empty" id="tr-map-empty"><p>כל המסלולים על מפה אחת.</p><button type="button" class="tr-btn" id="tr-open">פתיחת המפה</button></div>
+        <p class="tr-error" id="tr-map-msg" role="status" hidden></p>
+        <div id="tl-picked" class="tl-picked" role="status" hidden></div>
+        <ul class="tr-mapkey" id="tl-key" hidden>
+          <li><i class="is-on" aria-hidden="true"></i>שביל מסומן</li>
+          <li><i class="is-off" aria-hidden="true"></i>חושב ממפה</li>
+          {bikes > 0 && <li><i class="is-bike" aria-hidden="true"></i>אופניים</li>}
+          {count((e) => e.source === "site") > 0 && <li><i class="is-site" aria-hidden="true"></i>{SOURCE.site.label}</li>}
+          {army > 0 && <li><i class="is-army" aria-hidden="true"></i>עובר בשטח אש</li>}
+        </ul>
+        {links.length > 0 && <p class="tr-hint">מסלולים עם התווית "{SOURCE.link.label}" מופיעים רק ברשימה, ולא על המפה.</p>}
+      </div>
+      <div>
+        {/* רק הכרטיסים הראשונים מוצגים מההתחלה, כדי שהדף ייפתח מהר בטלפון. בלי ג׳אווהסקריפט רואים את כולם */}
+        <noscript><style is:inline>.tl-list > .tl-card[hidden] { display: list-item !important; }</style></noscript>
+        <ul class="tl-list" id="tl-list">
+          {cards.map(({ e, l }, i) => l ? (
+            <li hidden={i >= 12} class="tl-card is-link" data-region={l.regions.join("|")} data-km={l.km} data-band={band(l.km)} data-up={l.up ?? ""} data-climb={l.up ? climbOf({ km: l.km, up: l.up }) : ""} data-shape="" data-level="" data-source="link" data-water="" data-army="" data-paved="" data-dry="" data-q="">
+              <h3>{l.title}</h3>
+              <p class="tl-figs"><span><b class="num">{he(l.km, l.km % 1 ? 1 : 0)}</b> ק"מ</span>{l.up ? <span><b class="num">{he(l.up)}</b> מ׳ עלייה</span> : <span class="tr-muted">עלייה: אין נתון</span>}</p>
+              <p class="tr-tags"><Badge source="link" /></p>
+              <p class="tl-region">{l.regions.join(", ")}</p>
+              <p class="tl-out"><a class="tr-btn" href={l.url} target="_blank" rel="noopener">לפרטי המסלול<span class="visually-hidden">: {l.title} (נפתח בחלון חדש)</span></a></p>
+              <p class="tl-note">המספרים לפי מסלול שפורסם. לא בדקנו אותו בשטח. {l.js ? "הוא ביהודה ושומרון או ממש לידם. יש באזור שטחי אש, ויש שטחי A שאסור לישראלים להיכנס אליהם. לפני שיוצאים מבררים שמותר ובטוח להיכנס." : "ייתכן שהוא עובר בשטח אש או מחוץ לאזור שהמחולל מכסה."}</p>
+            </li>
+          ) : e && (
+            <li
+              hidden={i >= 12} class="tl-card" data-slug={e.slug} data-region={e.regions.join("|")} data-km={e.km} data-band={band(e.km)} data-up={e.up} data-climb={climbOf(e)} data-shape={almostLoop(e) ? "loop" : e.shape}
+              data-level={e.level} data-source={e.source} data-stage={e.stage} data-water={drinks(e) ? "1" : ""} data-army={e.fire ? "1" : "0"} data-paved={isPaved(e) ? "1" : "0"} data-dry={e.dry[1] - e.dry[0]} data-q={[...new Set([e.trail, ...e.pois.map((p) => p.name)])].join("|")}
+            >
+              <h3><a href={`/trail-running/routes/${e.slug}/`}>{e.title}</a></h3>
+              <p class="tl-figs"><span><b class="num">{he(e.km, 1)}</b> ק"מ</span><span><b class="num">{he(e.up)}</b> מ׳ עלייה</span><span><b class="num">{he(e.down)}</b> מ׳ ירידה</span></p>
+              <svg class="tl-spark" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><polyline points={spark(e.spark)} /></svg>
+              {warnedLabels(e).length > 0 && <p class="tl-army">{warnedLabels(e).map((t) => <span class={`tr-badge ${warnClass(t)}`}>{t}</span>)}</p>}
+              <p class="tr-tags"><Badge source={e.source} label={labelOf(e)} /><span>{shapeOf(e)}</span><span>רמה: {e.level}</span><span>{waterShort(e)}</span></p>
+              <p class="tl-region">{e.regions.join(", ")}</p>
+            </li>
+          ))}
+        </ul>
+        <p id="tl-none" hidden>אין מסלול שמתאים לכל מה שבחרתם. ותרו על אחד הסינונים, או <a href="/trail-running/generator/">חשבו מסלול מנקודה שתבחרו</a>.</p>
+        <button type="button" class="tr-btn tl-next" id="tl-next" hidden>עוד מסלולים</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-muted" aria-labelledby="trust-title">
+    <div class="container tr-two">
+      <div>
+        <h2 id="trust-title">כמה אפשר לסמוך על מסלול?</h2>
+        <p>לכל מסלול יש תווית שאומרת מאיפה הוא הגיע:</p>
+        <ul class="tr-limits">
+          <li><Badge source="marked" /> {SOURCE.marked.text}</li>
+          <li><Badge source="computed" /> {SOURCE.computed.text}</li>
+          <li><Badge source="bike" /> {SOURCE.bike.text}</li>
+          <li><Badge source="site" /> {SOURCE.site.text}</li>
+          <li><Badge source="link" /> {SOURCE.link.text}</li>
+          <li><Badge source="runner" /> {SOURCE.runner.text}{!count((e) => e.source === "runner") && " עדיין אין מסלולים כאלה."}</li>
+        </ul>
+        {UPLOADS && <p>רצתם מסלול שטח ששווה להכיר? <a href="/trail-running/share/">שלחו לנו אותו</a>.</p>}
+        <p>לא בדקנו את המסלולים בשטח. לפני שיוצאים בדקו שהדרך פתוחה ושמותר לעבור בה, גם אם השביל מסומן.</p>
+      </div>
+      <div>
+        {WARNED ? (
+          <Fragment>
+            <h2>מה אומרות האזהרות בראש הדף של המסלול</h2>
+            <p>מסלול שפורסם מופיע כאן שלם, גם אם יש בדרך שטח אש, כביש ראשי או דרך סגורה. בראש הדף כתוב מה יש שם לפי המפה, באיזה ק"מ וכמה מטרים זה נמשך.</p>
+            <ul class="tr-limits">
+              <li><strong>אזהרה אדומה:</strong> סכנת חיים, או מקום שאסור להיכנס אליו בלי אישור. {army} מסלולים עוברים בשטח אש. לא יוצאים אליהם בלי אישור מהצבא. בעוד {red} יש אזהרה אדומה מסיבה אחרת, כמו כביש ראשי מהיר, מסילה, מחצבה או דרך סגורה.</li>
+              <li><strong>הערה חומה:</strong> דברים שצריך לדעת לפני שיוצאים, כמו כביש ראשי, קטע שלא מופיע במפה או מסלול ביהודה ושומרון.</li>
+              {bare > 0 && <li>ב-{bare} מסלולים יש קטע בשמורה בלי שביל מסומן. לפני שיוצאים אליהם מבררים עם קק"ל או עם רשות הטבע והגנים.</li>}
+              <li>המידע במפה לא רשמי ולא מלא, אז יכול להיות שחסרות הערות. שדות מוקשים לא מופיעים במפה שלנו. לא עוברים גדר ולא ממשיכים אחרי שלט אזהרה.</li>
+              <li>יש מסלולים שמופיעים פעמיים: פעם המסלול השלם עם ההערות, ופעם רק הקטעים בלי שטח צבאי ובלי כביש ראשי ארוך.</li>
+              <li><a href="/trail-running/generator/">מחולל המסלולים</a> באתר בוחר את הדרך בעצמו, ולכן הוא עוקף שטחי אש שמסומנים במפה, את יהודה ושומרון ואת אזור הגבול.</li>
+            </ul>
+            <p>רוצים להסתיר מסלולים בשטח אש או כאלה שרובם סלולים? פתחו את "עוד סינון".</p>
+          </Fragment>
+        ) : (
+          <Fragment>
+            <h2>מה לא נכנס לספרייה</h2>
+            <ul class="tr-limits">
+              <li>קטעים שלפי המפה עוברים בשטח צבאי, במחצבה או בשטח סגור. שדות מוקשים לא מופיעים במפה שלנו, ולכן ייתכן שיש כאלה ליד מסלול. לא עוברים גדר או שלט אזהרה.</li>
+              <li>יהודה ושומרון, עזה וטווח של כקילומטר מהגבול.</li>
+              <li>קטעים ארוכים לאורך כביש ראשי, וחציית כביש מהיר או מסילה בלי מעבר שמופיע במפה. חציית כביש ראשי בלי מעבר חציה כן יכולה להופיע. היא כתובה באזהרות של המסלול ומסומנת במפה שלו בסימן קריאה.</li>
+              <li>מסלולים עם פחות מ-60% שבילים ודרכי עפר.</li>
+              <li>סינגלים שלפי המפה סגורים, בבנייה או בנויים לירידות מהירות באופניים.</li>
+              <li>מסלולים קצרים מ-7 ק"מ. בסינגלים הגבול הוא 5 ק"מ.</li>
+            </ul>
+            <p>כששביל עובר באחד המקומות האלה, חתכנו אותו והשארנו רק קטעים רציפים שעברו את הסינון. המידע במפה לא רשמי ולא מלא, ולכן ייתכן שפספסנו שטח סגור.</p>
+          </Fragment>
+        )}
+        <p>מסלולים עם התווית "{SOURCE.link.label}" נמצאים רק באתרים אחרים, ולא בדקנו אותם.</p>
+        <h3>מה אומרת הרמה</h3>
+        <ul class="tr-limits">{LEVELS.map((l) => <li><strong>{l}.</strong> {LEVEL_TEXT[l]}</li>)}</ul>
+        <p>תלול הוא שיפוע ממוצע של 20% ומעלה לאורך כ-120 מטר. אנחנו לא יודעים כמה השביל רחב וכמה אבנים יש בו.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="climb-title">
+    <h2 id="climb-title">איך מחשבים את העלייה?</h2>
+    <p class="tr-text">
+      הגובה מגיע ממפת גבהים שנמדדה מלוויינים, עם נקודה כל 30 מטר בערך. אנחנו בודקים את הגובה כל 40 מטר לאורך המסלול,
+      מחשבים ממוצע על פני כ-120 מטר, וסופרים רק עלייה של 3 מטר ומעלה. ככה פחות טעויות קטנות במפה נספרות כעלייה.
+    </p>
+    <p class="tr-text">
+      השווינו את העלייה ב-9 מסלולים למספרים שפורסמו ברשת. ב-5 מהם הפער היה קטן מ-10%, וב-4 האחרים הוא היה בין 20% ל-35%.
+      ברוב המקרים יצאה אצלנו פחות עלייה, וגם השעון שלכם כנראה יראה מספר אחר.
+      כשאתם מתכננים זמן ומים, קחו בחשבון שאולי תהיה יותר עלייה ממה שכתוב כאן.
+    </p>
+  </section>
+
+  <section class="container section" aria-labelledby="gear-title">
+    <h2 id="gear-title">מה לוקחים לריצת שטח</h2>
+    <dl class="tr-gear">
+      {gear.map((g) => (<div><dt>{g.what}</dt><dd>{g.why}</dd></div>))}
+    </dl>
+  </section>
+
+  <section class="section section-muted" aria-labelledby="races-title">
+    <div class="container">
+      <h2 id="races-title">מרוצי שטח קרובים בישראל</h2>
+      {races.length > 0 ? (
+        <ul class="tr-races">
+          {races.map((r) => (
+            <li>
+              <time datetime={r.date}>{dayMonth.format(new Date(r.date))}</time>
+              <strong>{r.link ? <a href={r.link} target="_blank" rel="noopener">{r.name}<span class="visually-hidden"> (נפתח בחלון חדש)</span></a> : r.name}</strong>
+              <span>{r.distanceLabel}</span>
+              <span class="tr-muted">{r.surface}</span>
+            </li>
+          ))}
+        </ul>
+      ) : <p>אין כרגע מרוצי שטח ברשימה.</p>}
+      <p><a href="/races/">לכל המרוצים בלוח התחרויות</a></p>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="more-title">
+    <h2 id="more-title">עוד באתר</h2>
+    <ul class="tr-links">
+      {roadToTrail && <li><a href="/blog/road-to-trail-transition/">מכביש לשטח: ארבעת השבועות הראשונים</a><span>איך מתחילים לרוץ בשטח בלי להוסיף הכול בבת אחת.</span></li>}
+      <li><a href="/races/sovev-emek/">מדריך סובב עמק</a><span>ההקפה של 25 ק"מ קטע אחרי קטע, כולל תחנות וציוד חובה.</span></li>
+      <li><a href="/groups/trail/">קבוצת ריצות שטח והרים</a><span>אימונים בקבוצה קטנה, עם ליווי וטכניקה.</span></li>
+      <li><a href="/training-plans/">תוכניות אימון אונליין</a><span>מתחילים, חצי מרתון, מרתון ואולטרה.</span></li>
+    </ul>
+  </section>
+
+  <div class="container"><Credit /></div>
+ </div>
+</BaseLayout>
+
+<script>
+  import "../../lib/trail/browse.ts";
+</script>

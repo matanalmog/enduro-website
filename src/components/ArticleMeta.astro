@@ -1,0 +1,23 @@
+---
+// שורת הפרטים מתחת לכותרת המאמר: כותב, תאריך פרסום, ותאריך עדכון אם יש updatedDate בקובץ המאמר.
+interface Props {
+  publishDate: Date;
+  updatedDate?: Date;
+}
+const { publishDate, updatedDate } = Astro.props;
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+const hebrew = (d: Date) =>
+  new Intl.DateTimeFormat("he-IL", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jerusalem" }).format(d);
+---
+
+<p class="article-meta">
+  מאת <a href="/about-me/">תומר אלמוג</a>, <time datetime={iso(publishDate)}>{hebrew(publishDate)}</time>{updatedDate && <span>. עודכן ב־<time datetime={iso(updatedDate)}>{hebrew(updatedDate)}</time></span>}
+</p>
+
+<style>
+  .article-meta {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    margin-bottom: var(--space-1);
+  }
+</style>

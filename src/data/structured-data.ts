@@ -23,6 +23,7 @@ interface ArticleInput {
   title: string;
   description: string;
   publishDate: Date;
+  updatedDate?: Date;
   ogImage?: string;
   keywords?: string[];
 }
@@ -36,7 +37,7 @@ export function articleSchema(data: ArticleInput, path: string) {
     "description": data.description,
     "image": [abs(data.ogImage ?? DEFAULT_IMAGE)],
     "datePublished": data.publishDate.toISOString(),
-    "dateModified": data.publishDate.toISOString(),
+    "dateModified": (data.updatedDate ?? data.publishDate).toISOString(),
     "author": author,
     "publisher": publisher,
     "mainEntityOfPage": { "@type": "WebPage", "@id": url },

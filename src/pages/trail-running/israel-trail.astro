@@ -1,0 +1,84 @@
+---
+// שביל ישראל מצפון לדרום, לפי 56 המקטעים המקובלים. לכל מקטע יש דף רגיל בספרייה.
+// מקטע שמופיע רק עם אזהרה נעלם מהרשימה כשהמתג WARNED כבוי, והדף אומר כמה חסרים.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import OwnRisk from "../../components/trail/OwnRisk.astro";
+import Credit from "../../components/trail/Credit.astro";
+import { routes } from "../../data/trail-library";
+import { drinks, warnClass, warnedLabels } from "../../lib/trail/library-text";
+import { STAGES } from "../../lib/trail/library";
+import { he } from "../../lib/trail/notes";
+import "../../styles/trail.css";
+
+const list = routes.filter((e) => e.stage).sort((a, b) => a.stage! - b.stage!);
+const sum = (f: (e: (typeof list)[0]) => number) => list.reduce((s, e) => s + f(e), 0);
+const missing = STAGES - list.length;
+const fire = list.filter((e) => e.fire).length;
+const dry = list.filter((e) => !drinks(e)).length;
+const name = (t: string) => t.replace(/^שביל ישראל, מקטע \d+: /, "");
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "דף הבית", item: "https://www.sport4you.co.il/" },
+      { "@type": "ListItem", position: 2, name: "ריצות שטח", item: "https://www.sport4you.co.il/trail-running/" },
+      { "@type": "ListItem", position: 3, name: "שביל ישראל", item: "https://www.sport4you.co.il/trail-running/israel-trail/" },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="שביל ישראל לפי מקטעים, מהחרמון לאילת"
+  description={`כל מקטעי שביל ישראל מצפון לדרום: מאיפה לאיפה, ק"מ, עלייה וירידה, מי שתייה לפי המפה, אזהרות וקובץ GPX לשעון לכל מקטע.`}
+  canonicalPath="/trail-running/israel-trail/"
+  ogImage="/images/og/og-trail-solo.jpg"
+  schema={schema}
+>
+  <div class="tr-page">
+    <section class="tr-hero">
+      <div class="container">
+        <p class="tr-crumb"><a href="/trail-running/">מסלולי ריצת שטח</a></p>
+        <h1>שביל ישראל: מקטעים מצפון לדרום</h1>
+        <OwnRisk />
+        <p class="lead">
+          {list.length} מקטעים, {he(sum((e) => e.km))} ק"מ, {he(sum((e) => e.up))} מטר עלייה. בכל דף יש מפה, פרופיל גובה, מידע על מים וקובץ לשעון. הכול לפי מפות. לא בדקנו את השביל בשטח.
+        </p>
+        <p class="tr-hero-links"><a class="btn btn-primary" href="/trail-running/?source=israel#library">המקטעים על המפה</a></p>
+      </div>
+    </section>
+
+    <section class="container section">
+      <div class="tr-text">
+        <p>חילקנו לפי {STAGES} המקטעים המקובלים. הקו והמרחק לקוחים מ-OpenStreetMap ויכולים להיות שונים ממפות אחרות. השביל משתנה מדי פעם. אם הסימון בשטח שונה מהקובץ, הולכים לפי הסימון.</p>
+        {missing > 0 && <p><strong>{missing === 1 ? "מקטע אחד לא מופיע כאן." : `${missing} מקטעים לא מופיעים כאן.`}</strong> לפי המפה יש {missing === 1 ? "בו" : "בהם"} שטח צבאי, קרבה לגבול או קטע בעייתי אחר. גם את המקטעים שכן מופיעים לא בדקנו בשטח.</p>}
+        {fire > 0 && <p><strong>לפי המפה, {fire === 1 ? "מקטע אחד עובר" : `${fire} מקטעים עוברים`} בשטח אש.</strong> לא יוצאים {fire === 1 ? "אליו" : "אליהם"} בלי אישור מהצבא. האזהרה מופיעה ברשימה ובראש דף המקטע.</p>}
+        <p>ב-{dry} מקטעים לא מסומנים במפה מי שתייה. מתכננים מראש איפה ממלאים או מטמינים מים.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="tr-table tr-stages">
+          <thead><tr><th scope="col">מקטע</th><th scope="col">מאיפה לאיפה</th><th scope="col">ק"מ</th><th scope="col">עלייה</th><th scope="col">ירידה</th></tr></thead>
+          <tbody>
+            {list.map((e) => (
+              <tr>
+                <td class="num">{e.stage}</td>
+                <td>
+                  <a href={`/trail-running/routes/${e.slug}/`}>{name(e.title)}</a>
+                  <span class="tr-muted">{drinks(e) ? "מסומנים במפה מי שתייה" : "לא מסומנים במפה מי שתייה"}</span>
+                  {warnedLabels(e).map((t) => <span class={`tr-stage-warn ${warnClass(t)}`}>{t}</span>)}
+                </td>
+                <td class="num">{he(e.km, 1)}</td>
+                <td class="num">{he(e.up)}</td>
+                <td class="num">{he(e.down)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="tr-hint">עלייה וירידה במטרים, בכיוון מצפון לדרום.</p>
+      <p><a href="/trail-running/">כל מסלולי ריצת השטח</a></p>
+      <Credit />
+    </section>
+  </div>
+</BaseLayout>
