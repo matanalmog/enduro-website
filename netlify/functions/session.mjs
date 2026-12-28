@@ -7,8 +7,13 @@ import { getStore } from "@netlify/blobs";
 //                    0 = the result was deleted on purpose. A stop before cancelledAt is a real result.
 //                    recent = the runs before this one, newest first,
 //                    so a stop that arrives late can still find its own start
+//                    count = how many runners left together (1 = the single mode). state "closed" = the starter
+//                    ended a group round before everyone arrived; what was already stopped stays
 //   <code>/finisher  written by the finisher {runId, stopAt}
+//                    group round: also {stops:[{id, at}], count, closed}; stopAt is set once the round is over
 //   <code>/h/<runId> finished runs           {runId, runner, startAt, stopAt, ms}
+//                    group round: one per arrival, runId = its own id, heat = runId of the start.
+//                    The place is not stored: it is the order of stopAt inside the heat
 //   <code>/seen-starter, <code>/seen-finisher  presence heartbeat of each phone
 //                                            {at, seenRun, seenStop} (at = server time)
 
@@ -25,6 +30,8 @@ const store = () => getStore({ name: "stopwatch-sessions", consistency: "strong"
 
 const cleanName = (s) => String(s ?? "").replace(/[\u0000-\u001f]/g, "").trim().slice(0, 40);
 const num = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null);
+const MAX_GROUP = 40;
+const cleanCount = (v) => (Number.isInteger(v) && v >= 1 ? Math.min(v, MAX_GROUP) : null);
 
 export default async (req) => {
   const url = new URL(req.url);
@@ -75,11 +82,11 @@ export default async (req) => {
     if (!ID_RE.test(runId)) return json({ error: "bad runId" }, 400);
 
     if (body.role === "starter") {
-      const state = ["armed", "running", "cancelled"].includes(body.state) ? body.state : "armed";
-      const startAt = state === "running" ? num(body.startAt) : null;
+      const state = ["armed", "running", "cancelled", "closed"].includes(body.state) ? body.state : "armed";
+      const startAt = state === "running" || state === "closed" ? num(body.startAt) : null;
       const prev = await s.get(`${code}/starter`, { type: "json" });
       const recent = Array.isArray(prev?.recent) ? prev.recent : [];
-      const slim = (r) => ({ runId: r.runId, runner: r.runner, startedAt: r.startedAt ?? r.startAt ?? null, state: r.state, cancelledAt: r.cancelledAt ?? null });
+      const slim = (r) => ({ runId: r.runId, runner: r.runner, startedAt: r.startedAt ?? r.startAt ?? null, state: r.state, cancelledAt: r.cancelledAt ?? null, count: r.count ?? 1 });
       const cancelledAt = state === "cancelled" ? num(body.cancelledAt) ?? Date.now() : null;
 
       // A late or repeated write about an older run must not replace the current one.
@@ -89,18 +96,23 @@ export default async (req) => {
           older.state = "cancelled";
           older.cancelledAt = cancelledAt;
           await s.setJSON(`${code}/starter`, prev);
+        } else if (state === "closed" && older.state === "running") {
+          older.state = "closed";
+          await s.setJSON(`${code}/starter`, prev);
         }
         return json({ ok: true, rec: prev });
       }
       if (prev && prev.runId === runId && prev.state === "cancelled") return json({ ok: true, rec: prev });
 
       const same = prev && prev.runId === runId;
+      if (same && prev.state === "closed" && state === "running") return json({ ok: true, rec: prev });
       const rec = {
         runId,
         runner: cleanName(body.runner),
         startAt,
         state,
         cancelledAt,
+        count: cleanCount(body.count) ?? (same ? prev.count ?? 1 : 1),
         startedAt: startAt ?? (same ? slim(prev).startedAt : null),
         recent: (same || !prev ? recent : [slim(prev), ...recent]).slice(0, 20),
         writtenAt: Date.now(),
@@ -111,6 +123,14 @@ export default async (req) => {
 
     if (body.role === "finisher") {
       const rec = { runId, stopAt: num(body.stopAt), writtenAt: Date.now() };
+      if (Array.isArray(body.stops)) {
+        rec.stops = body.stops
+          .filter((x) => x && ID_RE.test(String(x.id)) && num(x.at) !== null)
+          .slice(0, MAX_GROUP)
+          .map((x) => ({ id: String(x.id), at: x.at }));
+        rec.count = cleanCount(body.count) ?? 1;
+        rec.closed = body.closed === true;
+      }
       await s.setJSON(`${code}/finisher`, rec);
       return json({ ok: true, rec });
     }
@@ -123,6 +143,7 @@ export default async (req) => {
       const old = await s.get(`${code}/h/${runId}`, { type: "json" });
       const rec = { runId, runner: old?.named ? old.runner : cleanName(body.runner), startAt, stopAt, ms: stopAt - startAt };
       if (old?.named) rec.named = true;
+      if (typeof body.heat === "string" && ID_RE.test(body.heat)) rec.heat = body.heat;
       await s.setJSON(`${code}/h/${runId}`, rec);
       return json({ ok: true, rec });
     }
