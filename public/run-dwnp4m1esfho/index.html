@@ -1164,6 +1164,7 @@
     list.forEach((r, i) => { r.no = list.length - i; });
     return list;
   }
+  let armedDel = null;                      // {id, until}: "מחק" was tapped once
   function renderHistory() {
     const ul = $("hist");
     if (ul.contains(document.activeElement) && document.activeElement.tagName === "INPUT") return; // someone is typing a name; drawn again on blur
@@ -1192,9 +1193,14 @@
       nb.addEventListener("blur", () => { renameResult(h.runId, nb.value); setTimeout(renderHistory, 0); });
       const ns = document.createElement("small"); ns.textContent = r.heat ? "מקום " + (idx + 1) : "יצא ב-" + clock(h.startAt);
       n.append(nb, ns);
-      const d = document.createElement("button"); d.className = "del"; d.textContent = "מחק";
+      const d = document.createElement("button"); 
+      // kept outside the button, so a redraw between the two taps does not cancel the first one
+      const isArmed = () => !!armedDel && armedDel.id === h.runId && Date.now() < armedDel.until;
+      const paint = () => { d.className = "del" + (isArmed() ? " armed" : ""); d.textContent = isArmed() ? "בטוח?" : "מחק"; };
+      paint();
       d.addEventListener("click", () => {
-        if (!d.classList.contains("armed")) { d.classList.add("armed"); d.textContent = "בטוח?"; setTimeout(() => { d.classList.remove("armed"); d.textContent = "מחק"; }, 3000); return; }
+        if (!isArmed()) { armedDel = { id: h.runId, until: Date.now() + 3000 }; paint(); setTimeout(renderHistory, 3050); return; }
+        armedDel = null;
         if (h.heat && myHeats[h.heat]) { dropArrival(h.heat, h.runId); saveHeat(h.heat); renderHistory(); render(); }
         else {
           if (h.heat && role === "starter" && starter && starter.runId === h.heat) {
