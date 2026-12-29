@@ -46,7 +46,7 @@
   .step .num{width:28px;height:28px;border-radius:50%;background:#0b1220;color:#fff;display:grid;place-items:center;font-size:14px}
   .card{background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:0 1px 2px #0b122014,0 6px 24px #0b12200d}
   .code-row{display:flex;gap:10px;align-items:stretch}
-  .code-input{flex:1;min-width:0;font:inherit;font-size:38px;font-weight:800;text-align:center;letter-spacing:12px;direction:ltr;
+  .code-input{flex:1;min-width:0;font:inherit;font-size:30px;font-weight:800;text-align:center;letter-spacing:4px;direction:ltr;
     padding:10px 8px;border-radius:16px;border:2px solid var(--line);background:#f7f9fc;color:var(--ink);outline:none;font-variant-numeric:tabular-nums}
   .code-input:focus{border-color:#0b1220;background:#fff}
   .code-input.err{border-color:var(--stop);animation:shake .3s}
@@ -175,6 +175,18 @@
   .switch input:checked{background:var(--role)}
   .switch input:checked::after{right:23px}
 
+  .mode{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#e6eaf2;border-radius:14px;padding:4px;margin-bottom:10px}
+  .mode button{border:none;border-radius:11px;background:none;color:var(--ink2);font-size:16px;font-weight:800;min-height:44px}
+  .mode button[aria-pressed="true"]{background:var(--role);color:#fff}
+  .count{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
+  .count button{width:48px;height:48px;flex:none;border:2px solid var(--line);border-radius:14px;background:#f7f9fc;color:var(--ink);font-size:26px;font-weight:800;line-height:1}
+  .count button:disabled{opacity:.35}
+  .count output{min-width:72px;text-align:center;font-size:19px;font-weight:800;white-space:nowrap}
+  .arrivals{list-style:none;margin:20px 0 0;padding:4px 16px;background:var(--card);border-radius:var(--radius)}
+  .arrivals li{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:17px;font-weight:700}
+  .arrivals li:last-child{border-bottom:none}
+  .arrivals b{direction:ltr;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+
   .hist{list-style:none;margin:0;padding:0}
   .hist li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
   .hist li:last-child{border-bottom:none}
@@ -188,6 +200,9 @@
   .hist .n small{color:var(--muted);font-size:12px}
   .hist .del{background:none;border:2px solid var(--line);border-radius:10px;padding:5px 10px;font-size:13px;font-weight:700;color:var(--muted)}
   .hist .del.armed{border-color:var(--stop);color:var(--stop)}
+  .hist .round{padding-bottom:4px;border-bottom:none;font-size:15px;font-weight:800;color:var(--ink2)}
+  .hist .round small{color:var(--muted);font-size:12px;font-weight:500}
+  .hist .place .rank{background:var(--role-soft);color:var(--ink)}
   .hist .empty{color:var(--muted);font-size:14px;justify-content:center}
   .hist li.fresh{animation:fresh 1.6s}
   @keyframes fresh{0%{background:#d6f5e0}100%{background:transparent}}
@@ -227,7 +242,7 @@
     <div class="step"><span class="num">1</span>קוד מפגש, אותו קוד בשני הטלפונים</div>
     <div class="card">
       <div class="code-row">
-        <input id="codeIn" class="code-input" inputmode="numeric" maxlength="6" placeholder="0000" autocomplete="off" aria-label="קוד מפגש">
+        <input id="codeIn" class="code-input" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off" aria-label="קוד מפגש">
         <button id="newCodeBtn" class="ghost">קוד חדש</button>
       </div>
       <div id="inviteNote" class="invite hidden"></div>
@@ -241,12 +256,13 @@
       </button>
       <button class="role-card f" id="roleFinisher">
         <span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/></svg></span>
-        <b>מסיים</b><span>אני בקו הסיום<br>ולוחץ "עצור"</span>
+        <b>מסיים</b><span>אני בקו הסיום<br>ולוחץ כשמגיעים</span>
       </button>
     </div>
     <ul class="how">
       <li>פותחים את העמוד בשני הטלפונים ומקלידים אותו קוד.</li>
       <li>אחד בוחר "מזניק" והשני "מסיים". בראש המסך תמיד כתוב מה התפקיד שלך.</li>
+      <li>כמה רצים יוצאים יחד? המזניק בוחר "כמה רצים" אחרי הכניסה.</li>
       <li>לא צריך להתקין או להירשם.</li>
     </ul>
   </div>
@@ -271,7 +287,16 @@
 
   <div class="wrap">
     <div class="card runner-card hidden" id="runnerPanel" style="margin-top:10px">
+      <div class="mode" role="group" aria-label="כמה רצים יוצאים">
+        <button id="modeOne" aria-pressed="true">רץ אחד</button>
+        <button id="modeMany" aria-pressed="false">כמה רצים</button>
+      </div>
       <div class="runner-row">
+        <div class="count hidden" id="countBox">
+          <button id="countLess" aria-label="פחות רצים">−</button>
+          <output id="countOut"></output>
+          <button id="countMore" aria-label="עוד רצים">+</button>
+        </div>
         <input type="text" id="runnerIn" list="runnerList" maxlength="40" placeholder="שם הרץ (לא חובה)" aria-label="שם הרץ">
         <label class="switch" title="צפצוף היכון, ואחרי 1.5 עד 3 שניות צפצוף יציאה"><input type="checkbox" id="autoStart"> היכון</label>
       </div>
@@ -290,7 +315,9 @@
     <div class="actions">
       <button id="cancelBtn" class="danger hidden">הזנקה שגויה, בטל</button>
       <button id="undoStopBtn" class="danger hidden">בטל את העצירה</button>
+      <button id="closeBtn" class="hidden">סיים סבב</button>
     </div>
+    <ol class="arrivals hidden" id="arrivals"></ol>
 
     <div class="card" style="margin-top:14px">
       <div class="last">
@@ -313,7 +340,7 @@
       <button class="share" id="shareBtn">שלח קישור לטלפון השני</button>
       <button class="sw" id="switchBtn">החלף תפקיד או קוד</button>
     </div>
-    <p class="note">הזמן נמדד לפי רגע הנגיעה בכל טלפון, לפי שעון משותף. אינטרנט איטי משנה רק כמה מהר התוצאה מופיעה, לא את התוצאה עצמה.</p>
+    <p class="note">הזמן נמדד לפי רגע הנגיעה בכל טלפון, לפי שעון משותף. אינטרנט איטי עלול להקטין את הדיוק. הסטייה המשוערת כתובה למעלה, מתחת ל"הטלפון שלך".<br>השמות והזמנים נשמרים בשרת ומוצגים 24 שעות לכל מי שיש לו את הקוד. כדי לשמור אותם אצלך, לחץ "העתק הכל".</p>
   </div>
 </section>
 
@@ -378,6 +405,7 @@
   // Finisher presses live in localStorage per code, so a reload or a killed tab does not lose them.
   let waiting = [];                         // presses with no start yet: {stopAt (server time) | null, local}
   let myStops = {};                         // runId -> stopAt, runs this phone stopped
+  let myHeats = {};                         // runId -> {count, seq, closed, stops:[{id, at}]}, group rounds this phone stopped
   let lastPressLocal = -1e9;                // for ignoring a double tap
   let historyLoaded = false;
   let history = [];
@@ -396,6 +424,9 @@
   const clock = (t) => "\u2066" + new Date(t).toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }) + "\u2069";
   const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
   const other = () => role === "starter" ? "finisher" : "starter";
+  const isMany = (r) => (r && r.count || 1) > 1;
+  const MAX_GROUP = 40;
+  const byTime = (x, y) => x.at - y.at || (x.id < y.id ? -1 : 1);
   const roleName = (r) => r === "starter" ? "המזניק" : "המסיים";
 
   // timer with fixed-width digits so it does not jump
@@ -409,8 +440,11 @@
   // ---------- network: outbox with retries ----------
   let outbox = [];
   try { outbox = JSON.parse(LS.getItem("sw_outbox") || "[]"); } catch { outbox = []; }
-  const saveOutbox = () => LS.setItem("sw_outbox", JSON.stringify(outbox.slice(-50)));
-  function send(payload) { outbox.push(payload); saveOutbox(); flush(); }
+  const saveOutbox = () => LS.setItem("sw_outbox", JSON.stringify(outbox.slice(-300)));
+  function send(payload) {
+    // the finisher record of a group round is the whole list, so only the newest one has to go out
+    if (payload.stops) outbox = outbox.filter((p, i) => i === 0 || !(p.stops && p.runId === payload.runId));
+    outbox.push(payload); saveOutbox(); flush(); }
   let flushing = false;
   async function flush() {
     if (flushing) return; flushing = true;
@@ -467,12 +501,13 @@
       setNet(true);
       if (offset === null) syncSoon();
       if (waiting.length && !historyLoaded) await loadHistory();
-      const prevStopRun = finisher && finisher.stopAt ? finisher.runId : null;
+      const stopKey = () => finisher ? finisher.runId + "|" + (finisher.stopAt || "") + "|" + (finisher.stops || []).map(x => x.id).join() : "";
+      const prevStopRun = stopKey();
       starter = j.starter; finisher = j.finisher;
       seen = j.seen || { starter: null, finisher: null };
       serverAtPoll = j.now; localAtPoll = localNow();
       reconcile();
-      const nowStopRun = finisher && finisher.stopAt ? finisher.runId : null;
+      const nowStopRun = stopKey();
       if (nowStopRun !== prevStopRun) { loadHistory(); setTimeout(loadHistory, 1500); }
     } catch { setNet(false); } finally { clearTimeout(to); }
     observe();
@@ -486,14 +521,15 @@
   async function loadHistory() {
     if (!code) return;
     const askedCode = code;
+    const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 6000); // poll may wait for this
     try {
-      const r = await fetch("api/session?code=" + code + "&history=1&r=" + Math.random(), { cache: "no-store" });
+      const r = await fetch("api/session?code=" + code + "&history=1&r=" + Math.random(), { cache: "no-store", signal: ctl.signal });
       if (!r.ok) return;
       const j = await r.json(); if (code !== askedCode) return;
       history = j.history || []; historyLoaded = true;
       for (const p of outbox) if (p.role === "rename") { const h = history.find(x => x.runId === p.runId); if (h) h.runner = p.runner; }
       renderHistory();
-    } catch {}
+    } catch {} finally { clearTimeout(to); }
   }
 
   // ---------- run logic ----------
@@ -501,8 +537,14 @@
   function currentRun() {
     let s = starter;
     if (role === "starter" && localStart && (!s || s.runId !== localStart.runId || s.state !== localStart.state)) s = localStart;
-    if (!s || s.state === "cancelled" || s.state !== "running" || !s.startAt) {
+    if (!s || (s.state !== "running" && s.state !== "closed") || !s.startAt) {
       return { phase: "idle", runner: s && s.runner, runId: s && s.runId, cancelled: !!(s && s.state === "cancelled") };
+    }
+    if (isMany(s)) {
+      const h = heatOf(s), last = h.stops[h.stops.length - 1];
+      const run = { runner: "", runId: s.runId, startAt: s.startAt, count: Math.max(s.count, h.stops.length), stops: h.stops, closed: h.closed };
+      const over = (h.all || h.stops.length) >= s.count || h.closed || s.state === "closed" || (h.stopAt && !h.stops.length);
+      return over ? { ...run, phase: "done", stopAt: last ? last.at : h.stopAt || s.startAt } : { ...run, phase: "running" };
     }
     let stopAt = null;
     if (finisher && finisher.runId === s.runId && finisher.stopAt) stopAt = finisher.stopAt;
@@ -511,29 +553,74 @@
     return { phase: "running", runner: s.runner, runId: s.runId, startAt: s.startAt };
   }
 
+  let myRemoved = [];                       // starter: arrivals deleted here, until the server says so too
+  const removedIds = () => [...myRemoved, ...((starter && starter.removed) || [])];
+  // The arrivals of a group round. This phone's own presses win over the server copy.
+  function heatOf(run) {
+    if (role === "finisher" && myHeats[run.runId]) return myHeats[run.runId];
+    if (finisher && finisher.runId === run.runId) {
+      const all = (finisher.stops || []).slice().sort(byTime), gone = removedIds(); // all: a full round stays over when the starter deletes one
+      return { closed: !!finisher.closed, stopAt: finisher.stopAt, stops: all.filter(x => !gone.includes(x.id)), all: all.length };
+    }
+    return { closed: false, stops: [] };
+  }
+  function myHeat(run) {
+    if (!myHeats[run.runId]) {
+      const h = heatOf(run); // after a cleared browser, go on from the server copy
+      myHeats[run.runId] = { count: run.count, closed: h.closed, closedN: h.stops.length, stops: h.stops, seq: Math.max(0, ...h.stops.map(x => +x.id.split("_").pop() || 0)) };
+    }
+    return myHeats[run.runId];
+  }
+  function saveHeat(runId) {
+    const h = myHeats[runId]; saveStops();
+    if (!starter || starter.runId !== runId) return;
+    const last = h.stops[h.stops.length - 1];
+    send({ code, role: "finisher", runId, stops: h.stops, count: h.count, closed: h.closed, stopAt: last && (h.closed || h.stops.length >= h.count) ? last.at : null });
+  }
+  function addArrival(run, stopAt) {
+    const h = myHeat(run), id = run.runId + "_" + String(++h.seq).padStart(3, "0");
+    h.stops.push({ id, at: stopAt }); h.stops.sort(byTime);
+    send({ code, role: "result", runId: id, heat: run.runId, runner: "", startAt: run.startAt, stopAt });
+    saveHeat(run.runId);
+    freshRunId = id;
+    return h.stops.findIndex(x => x.id === id) + 1;
+  }
+  function dropArrival(runId, id) {
+    const h = myHeats[runId];
+    h.stops = h.stops.filter(x => x.id !== id);
+    history = history.filter(x => x.runId !== id);
+    send({ code, role: "delete", who: role, runId: id });
+  }
+
   const stopsKey = () => "sw_stops_" + code;
   function saveStops() {
     const ids = Object.keys(myStops); for (const id of ids.slice(0, -40)) delete myStops[id];
-    try { LS.setItem(stopsKey(), JSON.stringify({ waiting, myStops })); } catch {}
+    for (const id of Object.keys(myHeats).slice(0, -20)) delete myHeats[id];
+    try { LS.setItem(stopsKey(), JSON.stringify({ waiting, myStops, myHeats })); } catch {}
   }
   function loadStops() {
     let d = null; try { d = JSON.parse(LS.getItem(stopsKey()) || "null"); } catch {}
     const old = Date.now() - 12 * 3600 * 1000;
     waiting = ((d && d.waiting) || []).filter(w => w.local > old);
     myStops = (d && d.myStops) || {};
+    myHeats = (d && d.myHeats) || {};
   }
 
   // Every run the server knows about, oldest first. startedAt is kept for cancelled runs too.
   function knownRuns() {
     if (!starter) return [];
     return [starter, ...(starter.recent || [])]
-      .map(r => ({ runId: r.runId, runner: r.runner || "", startAt: r.startedAt || r.startAt, state: r.state, cancelledAt: r.cancelledAt }))
+      .map(r => ({ runId: r.runId, runner: r.runner || "", startAt: r.startedAt || r.startAt, state: r.state, cancelledAt: r.cancelledAt, count: r.count || 1 }))
       .filter(r => r.startAt).sort((x, y) => x.startAt - y.startAt);
   }
   // Was this run still on at that moment? A cancel pressed AFTER the stop (the starter never got the stop and
   // cancelled just to move on) does not erase a real result. cancelledAt 0 = the result was deleted on purpose.
-  const wasOn = (r, t) => r.state === "running" || (r.state === "cancelled" && (r.cancelledAt == null || r.cancelledAt >= t));
+  const wasOn = (r, t) => r.state === "running" || r.state === "closed" || (r.state === "cancelled" && (r.cancelledAt == null || r.cancelledAt >= t));
   const isStopped = (id) => !!myStops[id] || !!(finisher && finisher.runId === id && finisher.stopAt) || history.some(h => h.runId === id);
+
+  // A group round always takes one more: if the press belongs to a later start, moveWrongStops moves it there.
+  const MAX_STOPS = 100;
+  const isFull = (run) => isMany(run) ? heatOf(run).stops.length >= MAX_STOPS : isStopped(run.runId);
 
   function reconcile() {
     if (role === "starter" && localStart && starter && starter.runId === localStart.runId && starter.state === localStart.state) {
@@ -542,6 +629,14 @@
     if (role !== "finisher") return;
     // the stop was undone from another phone
     if (finisher && !finisher.stopAt && myStops[finisher.runId] && !pendingFor(finisher.runId)) { delete myStops[finisher.runId]; saveStops(); }
+    if (starter && starter.removed && myHeats[starter.runId]) {
+      const id = starter.runId, h = myHeats[id], hit = h.stops.filter(x => starter.removed.includes(x.id));
+      if (hit.length) {
+        if (h.stops.length >= h.count && !h.closed) { h.closed = true; h.closedN = h.stops.length - hit.length; } // the round was over and stays over
+        for (const x of hit) dropArrival(id, x.id);
+        saveHeat(id); renderHistory(); logEvent("peer", "המזניק מחק תוצאה מהסבב");
+      }
+    }
     moveWrongStops();
     matchWaiting();
   }
@@ -555,13 +650,25 @@
       if (!mine || wasOn(mine, stopAt)) continue;
       if (history.some(h => h.runId === id) && !pendingFor(id)) { // cancelled before the stop: no result
         history = history.filter(h => h.runId !== id); renderHistory();
-        send({ code, role: "delete", runId: id });
+        send({ code, role: "delete", who: role, runId: id });
       }
       const right = runs.filter(r => r.startAt < stopAt).pop();
-      if (!right || right.runId === id || !wasOn(right, stopAt) || isStopped(right.runId)) continue;
+      if (!right || right.runId === id || !wasOn(right, stopAt) || isFull(right)) continue;
       delete myStops[id];
-      send({ code, role: "delete", runId: id });
+      send({ code, role: "delete", who: role, runId: id });
       attachStop(right, stopAt);
+    }
+    for (const id of Object.keys(myHeats)) {
+      const mine = runs.find(r => r.runId === id);
+      if (!mine) continue;
+      const wrong = myHeats[id].stops.map(x => ({ ...x, run: runs.filter(r => r.startAt < x.at).pop() })).filter(x => !wasOn(mine, x.at) || (x.run && x.run.runId !== id));
+      if (!wrong.length) continue;
+      for (const x of wrong) {
+        dropArrival(id, x.id);
+        if (x.run && x.run.runId !== id && wasOn(x.run, x.at)) waiting.push({ stopAt: x.at, local: Date.now() });
+      }
+      waiting.sort((x, y) => x.stopAt - y.stopAt);
+      saveHeat(id); renderHistory();
     }
   }
 
@@ -573,13 +680,19 @@
     for (const w of waiting) {
       if (w.stopAt === null) w.stopAt = toServer(w.local);
       const run = runs.filter(r => r.startAt < w.stopAt).pop();
-      if (run && wasOn(run, w.stopAt) && !isStopped(run.runId)) attachStop(run, w.stopAt);
+      if (run && wasOn(run, w.stopAt) && !isFull(run)) attachStop(run, w.stopAt);
+      else if (run && w.quick && !isMany(run)) continue; // a double tap, and it turned out to be a single runner
       else if (runs.some(r => r.startAt > w.stopAt)) logEvent("me", "הלחיצה מ-" + clock(w.stopAt) + " לא נספרה: אין הזנקה שמתאימה לה");
       else keep.push(w);
     }
     waiting = keep; saveStops();
   }
   function attachStop(run, stopAt) {
+    if (isMany(run)) {
+      const place = addArrival(run, stopAt);
+      logEvent("me", "ההזנקה הגיעה. מקום " + place + ": " + fmt(stopAt - run.startAt));
+      return;
+    }
     commitStop(run, stopAt);
     const res = fmt(stopAt - run.startAt);
     flash("done", res, runnerLabel(run.runner) + ": העצירה שלך נקלטה");
@@ -589,10 +702,10 @@
   function commitStop(run, stopAt) {
     delete myStops[run.runId]; myStops[run.runId] = stopAt; saveStops();
     // the finisher record is about the current run only; an older run needs just its result
-    if (starter && starter.runId === run.runId) send({ code, role: "finisher", runId: run.runId, stopAt });
     send({ code, role: "result", runId: run.runId, runner: run.runner || "", startAt: run.startAt, stopAt });
+    if (starter && starter.runId === run.runId) send({ code, role: "finisher", runId: run.runId, stopAt });
   }
-  const pendingFor = (runId) => outbox.some(p => p.runId === runId);
+  const pendingFor = (runId) => outbox.some(p => p.runId === runId || p.heat === runId);
 
   // ---------- events: who did what ----------
   let events = [];       // {who: "starter"|"finisher"|"sys", text, at}
@@ -604,10 +717,11 @@
     renderLast();
   }
   const runnerLabel = (n) => n ? n : "הרץ";
+  const runLabel = (run) => isMany(run) ? run.count + " רצים" : runnerLabel(run.runner);
   // Compare the run as seen now with last time, and say out loud what the OTHER phone did.
   function observe() {
     const run = currentRun();
-    const obs = { runId: run.runId || null, phase: run.phase, cancelled: run.cancelled, stopAt: run.stopAt || null, peer: peerOnline() };
+    const obs = { runId: run.runId || null, phase: run.phase, cancelled: run.cancelled, stopAt: run.stopAt || null, peer: peerOnline(), arrived: (run.stops || []).length };
     if (lastObs === null) { lastObs = obs; wasPeerOnline = obs.peer; return; } // first look: no alerts for old state
     if (obs.peer !== wasPeerOnline) {
       wasPeerOnline = obs.peer;
@@ -617,15 +731,29 @@
     const changedRun = obs.runId !== lastObs.runId;
     if (role === "finisher") {
       if (obs.phase === "running" && (changedRun || lastObs.phase !== "running")) {
-        logEvent("peer", "המזניק הזניק את " + runnerLabel(run.runner));
-        flash("info", "יצא לדרך!", runnerLabel(run.runner) + " רץ, היכון לעצור");
+        logEvent("peer", "המזניק הזניק " + (isMany(run) ? "" : "את ") + runLabel(run));
+        if (isMany(run)) flash("info", "יצאו לדרך!", runLabel(run) + ". לחיצה אחת על כל רץ שמגיע");
+        else flash("info", "יצא לדרך!", runnerLabel(run.runner) + " רץ, היכון לעצור");
         beep(880, 0.12, 0.6); buzz([60, 60, 60]);
       }
-      const kept = obs.cancelled && myStops[obs.runId] && knownRuns().some(r => r.runId === obs.runId && wasOn(r, myStops[obs.runId]));
+      if (isMany(run) && !changedRun && lastObs.phase === "running" && obs.phase === "done") { logEvent("peer", "המזניק סיים את הסבב"); toast("המזניק סיים את הסבב"); }
+      const keptHeat = obs.cancelled && myHeats[obs.runId] && myHeats[obs.runId].stops.length > 0;
+      const kept = keptHeat || obs.cancelled && myStops[obs.runId] && knownRuns().some(r => r.runId === obs.runId && wasOn(r, myStops[obs.runId]));
       if (obs.cancelled && !lastObs.cancelled && !kept) {
         logEvent("peer", "המזניק ביטל את ההזנקה");
         flash("bad", "ההזנקה בוטלה", "המזניק ביטל. מחכים להזנקה חדשה");
         buzz([200, 80, 200]);
+      }
+    } else if (isMany(run)) {
+      const before = changedRun ? 0 : lastObs.arrived || 0;
+      if (obs.arrived > before) {
+        const last = run.stops[run.stops.length - 1];
+        logEvent("peer", "הגיעו " + obs.arrived + " מתוך " + run.count + ". האחרון: " + fmt(last.at - run.startAt));
+        beep(660, 0.12, 0.6); buzz(80);
+      } else if (obs.arrived < before) logEvent("peer", "המסיים ביטל לחיצה");
+      if (obs.phase === "done" && (changedRun || lastObs.phase !== "done")) {
+        flash("done", "הסבב הסתיים", obs.arrived + " מתוך " + run.count + " הגיעו");
+        setTimeout(() => beep(990, 0.2, 0.6), 140); buzz([80, 60, 160]);
       }
     } else {
       if (obs.phase === "done" && (changedRun || lastObs.phase !== "done") && obs.runId) {
@@ -706,14 +834,29 @@
   }
 
   function startNow(tLocal) {
-    const runner = runnerName();
-    localStart = { runId: rid(), runner, startAt: toServer(tLocal), state: "running" };
+    const runner = many ? "" : runnerName();
+    localStart = { runId: rid(), runner, startAt: toServer(tLocal), state: "running", count: many ? groupSize : 1 };
     send({ code, role: "starter", ...localStart });
     rememberName(runner);
-    logEvent("me", "אתה הזנקת את " + runnerLabel(runner));
-    lastObs = { runId: localStart.runId, phase: "running", cancelled: false, stopAt: null, peer: peerOnline() };
+    logEvent("me", "אתה הזנקת " + (many ? "" : "את ") + startLabel());
+    lastObs = { runId: localStart.runId, phase: "running", cancelled: false, stopAt: null, peer: peerOnline(), arrived: 0 };
     heartbeat(true);
     render();
+  }
+  // starter: one runner or a group that leaves together
+  let many = LS.getItem("sw_many") === "1";
+  let groupSize = Math.min(MAX_GROUP, Math.max(2, parseInt(LS.getItem("sw_group"), 10) || 4));
+  const startLabel = () => many ? groupSize + " רצים" : runnerLabel(runnerName());
+  function setMode(m, n) {
+    many = m; groupSize = Math.min(MAX_GROUP, Math.max(2, n));
+    try { LS.setItem("sw_many", many ? "1" : "0"); LS.setItem("sw_group", String(groupSize)); } catch {}
+    renderMode(); render();
+  }
+  function renderMode() {
+    $("modeOne").setAttribute("aria-pressed", String(!many)); $("modeMany").setAttribute("aria-pressed", String(many));
+    $("runnerIn").classList.toggle("hidden", many); $("countBox").classList.toggle("hidden", !many);
+    $("countOut").textContent = groupSize + " רצים";
+    $("countLess").disabled = groupSize <= 2; $("countMore").disabled = groupSize >= MAX_GROUP;
   }
 
   function onBig(e) {
@@ -733,21 +876,32 @@
         pendingAuto = setTimeout(() => {
           pendingAuto = null;
           beep(1200, 0.5); buzz(150);
-          flash("go", "צא!", "הזנקת את " + runnerLabel(runnerName()));
+          flash("go", many ? "צאו!" : "צא!", "הזנקת " + (many ? "" : "את ") + startLabel());
           startNow(localNow());
         }, wait);
         render();
       } else {
         beep(1200, 0.5); buzz(150);
-        flash("go", "הזנקת!", runnerLabel(runnerName()) + " רץ. השעון התחיל");
+        flash("go", "הזנקת!", many ? startLabel() + " בדרך. השעון התחיל" : startLabel() + " רץ. השעון התחיל");
         startNow(t);
       }
     } else if (role === "finisher") {
-      if (localNow() - lastPressLocal < 1500) return; // ignore a double tap
+      // Two close taps on a single runner are a double tap. In a group they are two runners. When the start
+      // is not here yet we cannot tell, so the second one is kept and marked.
+      const quick = localNow() - lastPressLocal < 1500, can = offset !== null && !waiting.length;
+      const live = can && run.phase === "running", group = can && isMany(run) && run.stops.length < MAX_STOPS;
+      if (quick && !waiting.length && run.phase !== "idle" && !isMany(run)) return;
       lastPressLocal = localNow();
       ripple(e);
       buzz([90, 40, 90]); beep(900, 0.1, 0.6);
-      if (run.phase === "running" && offset !== null && !waiting.length) {
+      if (group) {
+        const stopAt = toServer(t), place = addArrival(run, stopAt);
+        logEvent("me", "מקום " + place + ": " + fmt(stopAt - run.startAt));
+        const now = currentRun();
+        if (run.phase === "done") flash("done", "מקום " + place, "נוסף לסבב: " + fmt(stopAt - run.startAt));
+        else if (now.phase === "done") flash("done", "כולם הגיעו", now.stops.length + " רצים. הזמנים נשמרו");
+        lastObs = { runId: run.runId, phase: now.phase, cancelled: false, stopAt: now.stopAt || null, peer: peerOnline(), arrived: now.stops.length };
+      } else if (live) {
         const stopAt = toServer(t);
         commitStop(run, stopAt);
         const res = fmt(stopAt - run.startAt);
@@ -757,7 +911,7 @@
         freshRunId = run.runId;
       } else {
         // the start (or the clock sync) is not here yet: keep the press until it can be matched
-        waiting.push({ stopAt: offset === null ? null : toServer(t), local: t });
+        waiting.push({ stopAt: offset === null ? null : toServer(t), local: t, quick });
         saveStops();
         flash("stop", "נשמר", "הזמן נשמר. מחכים להזנקה");
         logEvent("me", "לחצת עצור. הזמן נשמר, מחכים להזנקה");
@@ -771,11 +925,20 @@
     if (pendingAuto) { clearTimeout(pendingAuto); pendingAuto = null; logEvent("me", "ביטלת את ההיכון"); render(); return; }
     const run = currentRun();
     if (!run.runId) return;
-    localStart = { runId: run.runId, runner: run.runner || "", startAt: null, state: "cancelled",
+    const b = $("cancelBtn");
+    if (isMany(run) && run.phase === "done" && !b.dataset.armed) { // several results at once: ask first
+      b.dataset.armed = "1"; render(); setTimeout(() => { delete b.dataset.armed; render(); }, 3000); return;
+    }
+    delete b.dataset.armed;
+    localStart = { runId: run.runId, runner: run.runner || "", startAt: null, state: "cancelled", count: run.count || 1,
       cancelledAt: run.phase === "done" ? 0 : offset === null ? null : serverNow() };
     send({ code, role: "starter", ...localStart });
-    if (run.phase === "done") send({ code, role: "delete", runId: run.runId });
-    logEvent("me", "ביטלת את ההזנקה של " + runnerLabel(run.runner));
+    if (run.phase === "done") {
+      const ids = isMany(run) ? [...new Set([...run.stops.map(x => x.id), ...history.filter(h => h.heat === run.runId).map(h => h.runId)])] : [run.runId];
+      for (const id of ids) send({ code, role: "delete", who: role, runId: id });
+      history = history.filter(h => !ids.includes(h.runId)); renderHistory();
+    }
+    logEvent("me", run.phase === "done" && isMany(run) ? "מחקת את הסבב" : "ביטלת את ההזנקה של " + runLabel(run));
     flash("bad", "בוטל", "ההזנקה בוטלה בשני הטלפונים");
     buzz(120);
     lastObs = { runId: run.runId, phase: "idle", cancelled: true, stopAt: null, peer: peerOnline() };
@@ -790,15 +953,46 @@
       render(); return;
     }
     const run = currentRun();
+    if (isMany(run)) {
+      if (!run.stops || !run.stops.length) return;
+      const h = myHeat(run);
+      if (canReopen(run)) { h.closed = false; toast("הסבב פתוח שוב"); logEvent("me", "פתחת את הסבב שוב"); }
+      else {
+        const last = h.stops[h.stops.length - 1];
+        dropArrival(run.runId, last.id);
+        toast("הלחיצה בוטלה"); logEvent("me", "ביטלת את מקום " + (h.stops.length + 1));
+      }
+      heatChanged(run.runId); return;
+    }
     if (run.phase !== "done") return;
     delete myStops[run.runId]; saveStops();
     history = history.filter(h => h.runId !== run.runId);
     finisher = null;
     send({ code, role: "finisher", runId: run.runId, stopAt: null });
-    send({ code, role: "delete", runId: run.runId });
+    send({ code, role: "delete", who: role, undo: true, runId: run.runId });
     logEvent("me", "ביטלת את העצירה. השעון ממשיך לרוץ");
     toast("העצירה בוטלה, אפשר לעצור שוב");
     lastObs = { runId: run.runId, phase: "running", cancelled: false, stopAt: null, peer: peerOnline() };
+    render();
+  }
+
+  function heatChanged(runId) {
+    saveHeat(runId); renderHistory();
+    const r = currentRun();
+    lastObs = { runId, phase: r.phase, cancelled: false, stopAt: r.stopAt || null, peer: peerOnline(), arrived: (r.stops || []).length };
+    render();
+  }
+  // nothing was added since this phone ended the round early, so undo means "open it again"
+  const canReopen = (run) => { const h = heatOf(run); return h.closed && h.stops.length < run.count && h.stops.length <= (h.closedN ?? 0) && starter && starter.state === "running"; };
+  // "סיים סבב": not everyone arrived. On either phone; what was stopped stays.
+  function onClose() {
+    const run = currentRun();
+    if (!isMany(run) || run.phase !== "running" || !run.stops.length) return;
+    logEvent("me", "סיימת את הסבב. הגיעו " + run.stops.length + " מתוך " + run.count);
+    if (role === "finisher") { const h = myHeat(run); h.closed = true; h.closedN = h.stops.length; heatChanged(run.runId); return; }
+    localStart = { runId: run.runId, runner: "", startAt: run.startAt, state: "closed", count: run.count };
+    send({ code, role: "starter", ...localStart });
+    lastObs = { runId: run.runId, phase: "done", cancelled: false, stopAt: run.stopAt || null, peer: peerOnline(), arrived: run.stops.length };
     render();
   }
 
@@ -831,12 +1025,15 @@
     renderConn();
     const run = currentRun();
     const pOn = peerOnline();
+    const group = isMany(run) && run.phase !== "idle", got = group ? run.stops.length : 0;
     const saved = run.phase === "done" && history.find(h => h.runId === run.runId);
-    $("runnerShow").textContent = saved ? saved.runner : run.phase !== "idle" && run.runner ? run.runner : "";
-    $("cancelBtn").classList.toggle("hidden", !(role === "starter" && (run.phase !== "idle" || pendingAuto)));
-    $("cancelBtn").textContent = run.phase === "done" ? "מחק את התוצאה" : pendingAuto ? "בטל היכון" : "הזנקה שגויה, בטל";
-    $("undoStopBtn").classList.toggle("hidden", !(role === "finisher" && (run.phase === "done" || waiting.length)));
-    $("undoStopBtn").textContent = waiting.length ? "בטל את הלחיצה" : "בטל את העצירה";
+    $("runnerShow").textContent = group ? "הגיעו " + got + " מתוך " + run.count : saved ? saved.runner : run.phase !== "idle" && run.runner ? run.runner : "";
+    $("cancelBtn").classList.toggle("hidden", !(role === "starter" && (run.phase !== "idle" || pendingAuto) && !(group && run.phase === "running" && got)));
+    $("cancelBtn").textContent = run.phase === "done" ? (!group ? "מחק את התוצאה" : $("cancelBtn").dataset.armed ? "בטוח? יימחקו " + got + " תוצאות" : "מחק את הסבב") : pendingAuto ? "בטל היכון" : "הזנקה שגויה, בטל";
+    $("undoStopBtn").classList.toggle("hidden", !(role === "finisher" && (run.phase === "done" && (!group || got) || group && got || waiting.length)));
+    $("undoStopBtn").textContent = waiting.length ? "בטל את הלחיצה" : !group ? "בטל את העצירה" : canReopen(run) ? "פתח את הסבב שוב" : "בטל לחיצה אחרונה";
+    $("closeBtn").classList.toggle("hidden", !(group && run.phase === "running" && got && !waiting.length));
+    renderArrivals(group && run.phase === "running" ? run : null); // once it is over the times are in the results
     $("runnerPanel").classList.toggle("hidden", role !== "starter" || run.phase === "running" || !!pendingAuto);
     const peerName = role === "starter" ? "קו הסיום" : "המזניק";
     const peerWarn = pOn ? "" : peerName + " עוד לא מחובר";
@@ -849,8 +1046,13 @@
         setStage("sync", "מתחבר...", "מסנכרן שעון עם השרת");
         setBig("wait", "רגע...", "מתחבר לשרת", true); setTimer("0.00");
       } else if (run.phase === "running") {
-        setStage("running", "רץ", "מחכה שהמסיים יעצור בקו הסיום");
+        if (group) setStage("running", "רצים", "המסיים לוחץ על כל רץ שמגיע");
+        else setStage("running", "רץ", "מחכה שהמסיים יעצור בקו הסיום");
         setBig("wait", "השעון רץ", "העצירה נעשית בקו הסיום", true);
+      } else if (run.phase === "done" && group) {
+        setStage("done", "הסבב הסתיים", got ? "הזמן למעלה הוא של מקום 1" : "אין זמנים בסבב הזה");
+        setBig("go", "הזנק את הבאים", peerWarn || "לחץ כשהרצים הבאים יוצאים", false);
+        setTimer(fmt(got ? run.stops[0].at - run.startAt : 0));
       } else if (run.phase === "done") {
         setStage("done", "הסתיים", "המסיים עצר ב-" + clock(run.stopAt) + ". התוצאה נשמרה");
         setBig("go", "הזנק את הבא", peerWarn || "לחץ כשהרץ הבא יוצא", false);
@@ -868,6 +1070,13 @@
       } else if (offset === null) {
         setStage("sync", "מתחבר...", "אפשר לעצור גם עכשיו, הזמן נשמר בטלפון");
         setBig("stop soft", "עצור", "מתחבר לשרת", false); setTimer("0.00");
+      } else if (group && run.phase === "running") {
+        setStage("running", "רצים", "לחיצה אחת על כל רץ שמגיע");
+        setBig("stop", "הגיע", "עכשיו: מקום " + (got + 1) + " מתוך " + run.count, false);
+      } else if (group) {
+        setStage("done", "הסבב הסתיים", got ? "הזמן למעלה הוא של מקום 1" : "אין זמנים בסבב הזה");
+        setBig("stop soft", "הוסף כמקום " + (got + 1), "הגיע עוד רץ? לחץ, גם אם הוא מהסבב הבא", false);
+        setTimer(fmt(got ? run.stops[0].at - run.startAt : 0));
       } else if (run.phase === "running") {
         setStage("running", "רץ", "הוזנק ב-" + clock(run.startAt) + ". לחץ כשהוא חוצה את הקו");
         setBig("stop", "עצור", runnerLabel(run.runner) + " בדרך אליך", false);
@@ -883,6 +1092,15 @@
       }
     }
     renderLast();
+  }
+
+  function renderArrivals(run) {
+    const ol = $("arrivals"), show = !!(run && run.stops.length);
+    ol.classList.toggle("hidden", !show); ol.textContent = "";
+    if (show) run.stops.forEach((x, i) => {
+      const li = document.createElement("li"), p = document.createElement("span"), t = document.createElement("b");
+      p.textContent = "מקום " + (i + 1); t.textContent = fmt(x.at - run.startAt); li.append(p, t); ol.prepend(li);
+    });
   }
 
   function renderLast() {
@@ -934,15 +1152,37 @@
     send({ code, role: "rename", runId, runner: name });
     rememberName(name); render();
   }
+  // Newest first. A group round is one entry with its arrivals in order.
+  function rounds() {
+    const list = [], heats = {};
+    for (const h of history) {
+      if (!h.heat) { list.push({ rows: [h] }); continue; }
+      if (!heats[h.heat]) list.push(heats[h.heat] = { heat: h.heat, rows: [] });
+      heats[h.heat].rows.push(h);
+    }
+    for (const r of list) r.rows.sort((x, y) => x.stopAt - y.stopAt || (x.runId < y.runId ? -1 : 1));
+    list.forEach((r, i) => { r.no = list.length - i; });
+    return list;
+  }
+  let armedDel = null;                      // {id, until}: "מחק" was tapped once
   function renderHistory() {
     const ul = $("hist");
     if (ul.contains(document.activeElement) && document.activeElement.tagName === "INPUT") return; // someone is typing a name; drawn again on blur
     ul.textContent = "";
     if (!history.length) { const li = document.createElement("li"); li.className = "empty"; li.textContent = "אין עדיין תוצאות"; ul.appendChild(li); return; }
-    history.forEach((h, idx) => {
-      const li = document.createElement("li");
+    const now = role ? currentRun() : {};
+    for (const r of rounds()) {
+      if (r.heat) {
+        const li = document.createElement("li"); li.className = "round";
+        const rk = document.createElement("span"); rk.className = "rank"; rk.textContent = r.no;
+        const tx = document.createElement("span"); tx.textContent = "סבב, " + (r.rows.length === 1 ? "רץ אחד" : r.rows.length + " רצים") + " ";
+        const sm = document.createElement("small"); sm.textContent = "יצאו ב-" + clock(r.rows[0].startAt);
+        tx.appendChild(sm); li.append(rk, tx); ul.appendChild(li);
+      }
+      r.rows.forEach((h, idx) => {
+      const li = document.createElement("li"); if (r.heat) li.className = "place";
       if (h.runId === freshRunId) { li.classList.add("fresh"); freshRunId = null; }
-      const rk = document.createElement("span"); rk.className = "rank"; rk.textContent = history.length - idx;
+      const rk = document.createElement("span"); rk.className = "rank"; rk.textContent = r.heat ? idx + 1 : r.no;
       const t = document.createElement("span"); t.className = "t"; t.textContent = fmt(h.ms);
       const n = document.createElement("span"); n.className = "n";
       const nb = document.createElement("input");
@@ -951,25 +1191,41 @@
       nb.value = h.runner || "";
       nb.addEventListener("keydown", (e) => { if (e.key === "Enter") nb.blur(); });
       nb.addEventListener("blur", () => { renameResult(h.runId, nb.value); setTimeout(renderHistory, 0); });
-      const ns = document.createElement("small"); ns.textContent = "יצא ב-" + clock(h.startAt);
+      const ns = document.createElement("small"); ns.textContent = r.heat ? "מקום " + (idx + 1) : "יצא ב-" + clock(h.startAt);
       n.append(nb, ns);
-      const d = document.createElement("button"); d.className = "del"; d.textContent = "מחק";
+      const d = document.createElement("button"); 
+      // kept outside the button, so a redraw between the two taps does not cancel the first one
+      const isArmed = () => !!armedDel && armedDel.id === h.runId && Date.now() < armedDel.until;
+      const paint = () => { d.className = "del" + (isArmed() ? " armed" : ""); d.textContent = isArmed() ? "בטוח?" : "מחק"; };
+      paint();
       d.addEventListener("click", () => {
-        if (!d.classList.contains("armed")) { d.classList.add("armed"); d.textContent = "בטוח?"; setTimeout(() => { d.classList.remove("armed"); d.textContent = "מחק"; }, 3000); return; }
-        history = history.filter(x => x.runId !== h.runId); renderHistory();
-        send({ code, role: "delete", runId: h.runId });
+        if (!isArmed()) { armedDel = { id: h.runId, until: Date.now() + 3000 }; paint(); setTimeout(renderHistory, 3050); return; }
+        armedDel = null;
+        if (h.heat && myHeats[h.heat]) { dropArrival(h.heat, h.runId); saveHeat(h.heat); renderHistory(); render(); }
+        else {
+          if (h.heat && role === "starter" && starter && starter.runId === h.heat) {
+            myRemoved = [...myRemoved, h.runId].slice(-100);
+            send({ code, role: "remove", runId: h.heat, id: h.runId });
+            const r = currentRun(); if (lastObs) lastObs.arrived = (r.stops || []).length;
+            render();
+          }
+          history = history.filter(x => x.runId !== h.runId); renderHistory(); send({ code, role: "delete", who: role, runId: h.runId }); }
         logEvent("me", "מחקת את התוצאה של " + (h.runner || "ללא שם"));
       });
-      li.append(rk, t, n, d); ul.appendChild(li);
-    });
+      li.append(rk, t, n);
+      // while the round is on, only the finisher may delete: that phone counts the places
+      if (!(role === "starter" && h.heat && h.heat === now.runId && now.phase === "running")) li.append(d);
+      ul.appendChild(li);
+      });
+    }
   }
 
   // ---------- setup ----------
   function enter(r) {
     const c = $("codeIn").value.replace(/\D/g, "");
-    if (!/^[0-9]{4,6}$/.test(c)) {
+    if (!/^[0-9]{6}$/.test(c)) {
       const ci = $("codeIn"); ci.classList.remove("err"); void ci.offsetWidth; ci.classList.add("err"); ci.focus();
-      toast("צריך קוד של 4 ספרות לפחות"); return;
+      toast("צריך קוד של 6 ספרות. אפשר ללחוץ על קוד חדש"); return;
     }
     unlockAudio(); buzz(30);
     if (c !== code) localStart = null;
@@ -991,13 +1247,19 @@
   }
   $("roleStarter").addEventListener("click", () => enter("starter"));
   $("roleFinisher").addEventListener("click", () => enter("finisher"));
-  $("newCodeBtn").addEventListener("click", () => { $("codeIn").value = String(Math.floor(1000 + Math.random() * 9000)); $("codeIn").classList.remove("err"); });
+  $("newCodeBtn").addEventListener("click", () => { $("codeIn").value = String(100000 + crypto.getRandomValues(new Uint32Array(1))[0] % 900000); $("codeIn").classList.remove("err"); });
   $("codeIn").addEventListener("input", (e) => { e.target.value = e.target.value.replace(/\D/g, ""); e.target.classList.remove("err"); });
   $("bigBtn").addEventListener("pointerdown", onBig);
   $("bigBtn").addEventListener("contextmenu", (e) => e.preventDefault());
   $("cancelBtn").addEventListener("click", onCancel);
   $("autoStart").addEventListener("change", () => render());
   $("undoStopBtn").addEventListener("click", onUndoStop);
+  $("closeBtn").addEventListener("click", onClose);
+  $("modeOne").addEventListener("click", () => setMode(false, groupSize));
+  $("modeMany").addEventListener("click", () => setMode(true, groupSize));
+  $("countLess").addEventListener("click", () => setMode(true, groupSize - 1));
+  $("countMore").addEventListener("click", () => setMode(true, groupSize + 1));
+  renderMode();
   $("logToggle").addEventListener("click", () => {
     const l = $("log"); l.classList.toggle("hidden");
     $("logToggle").textContent = l.classList.contains("hidden") ? "הצג את כל הפעולות" : "הסתר";
@@ -1016,7 +1278,7 @@
     window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
   });
   $("copyBtn").addEventListener("click", async () => {
-    const lines = history.slice().reverse().map(h => (h.runner || "ללא שם") + "\t" + fmt(h.ms));
+    const lines = rounds().reverse().flatMap(r => r.rows.map((h, i) => (h.runner || "ללא שם") + "\t" + fmt(h.ms) + (r.heat ? "\tסבב " + r.no + ", מקום " + (i + 1) : "")));
     try { await navigator.clipboard.writeText(lines.join("\n")); $("copyBtn").textContent = "הועתק"; }
     catch { $("copyBtn").textContent = "לא הצלחתי להעתיק"; }
     setTimeout(() => $("copyBtn").textContent = "העתק הכל", 2000);
@@ -1026,7 +1288,7 @@
   (function boot() {
     const m = (location.hash || "").match(/^#(\d{4,6})\/(start|finish)$/);
     if (m) { $("codeIn").value = m[1]; }
-    else if (LS.getItem("sw_code")) { $("codeIn").value = LS.getItem("sw_code"); }
+    else if ((LS.getItem("sw_code") || "").length === 6) { $("codeIn").value = LS.getItem("sw_code"); }
     if (m) {
       // suggest the role, but let the person tap it (the tap is needed to unlock sound)
       const card = m[2] === "start" ? $("roleStarter") : $("roleFinisher");
