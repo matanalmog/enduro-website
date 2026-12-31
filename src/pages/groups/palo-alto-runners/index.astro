@@ -2,6 +2,8 @@
 // Palo Alto Runners: עמוד הנחיתה להכנה למרוץ הלילה. מקושר מהכותרת "PALO ALTO RUNNERS" בתפריט.
 // התוכן נשלט מ-src/data/palo-alto-night-run.ts.
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { whatsappLink } from "../../../data/article-cta";
+import { whatsappTextFor } from "../../../data/whatsapp-messages";
 import YouTubeEmbed from "../../../components/YouTubeEmbed.astro";
 import {
   race,
@@ -201,7 +203,7 @@ const heroText = `הכול במקום אחד: ${heroParts.slice(0, -1).join(", "
     <h2>נשארים בקשר</h2>
     <div class="pa-join-btns">
       {stravaGroupUrl && <a class="btn btn-primary" href={stravaGroupUrl} target="_blank" rel="noopener">הצטרפות לקבוצת הסטרבה</a>}
-      <a class="btn btn-outline" href="https://wa.me/972526982993" target="_blank" rel="noopener">שאלה? וואטסאפ אליי</a>
+      <a class="btn btn-outline" href={whatsappLink(whatsappTextFor(Astro.url.pathname))} target="_blank" rel="noopener">שאלה? וואטסאפ אליי</a>
     </div>
   </section>
 </BaseLayout>

@@ -4,6 +4,8 @@
 // ולא תלוי ב-iframe שביר (בניגוד לטופס המקורי באתר הישן, ראו סעיף 5 באפיון).
 // עיצוב מפוצל: תמונה אנרגטית מלאה בצד אחד, טופס בצד השני — פחות "טופס יבש", יותר הזמנה.
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { whatsappLink } from "../data/article-cta";
+import { whatsappTextFor } from "../data/whatsapp-messages";
 ---
 
 <BaseLayout
@@ -93,7 +95,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <p>מעדיפים לדבר ישירות?</p>
           <div class="alt-actions">
             <a href="tel:+972526982993" class="btn btn-outline">צלצלו אליי</a>
-            <a href="https://wa.me/972526982993" class="btn btn-outline" target="_blank" rel="noopener noreferrer">שלחו וואטסאפ</a>
+            <a href={whatsappLink(whatsappTextFor(Astro.url.pathname))} class="btn btn-outline" target="_blank" rel="noopener noreferrer">שלחו וואטסאפ</a>
           </div>
         </div>
       </div>

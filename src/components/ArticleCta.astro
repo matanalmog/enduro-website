@@ -7,8 +7,8 @@ import {
   ctaByTopic,
   ctaTopicFor,
   whatsappLink,
-  articleWhatsappText,
 } from "../data/article-cta";
+import { articleWhatsappText } from "../data/whatsapp-messages";
 
 interface Props {
   collection: "blog" | "tlv";
@@ -22,7 +22,7 @@ const cta = ctaByTopic[topic];
 const src = `${collection}-${slug}`;
 const formHref = `/?src=${encodeURIComponent(src)}#lead-form`;
 const midHref = cta.midHref === "/#lead-form" ? formHref : cta.midHref;
-const waHref = whatsappLink(articleWhatsappText(title));
+const waHref = whatsappLink(articleWhatsappText(collection, slug, title));
 const primary = cta.endPrimary ?? { label: "בדקו התאמה לתוכנית אישית", href: formHref };
 ---
 

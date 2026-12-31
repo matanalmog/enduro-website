@@ -1,6 +1,8 @@
 ---
 // תבנית משותפת ל-6 עמודי קבוצות הריצה (סעיף 2 באפיון).
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { whatsappLink } from "../../data/article-cta";
+import { whatsappTextFor } from "../../data/whatsapp-messages";
 import FaqItem from "../../components/FaqItem.astro";
 import TestimonialCard from "../../components/TestimonialCard.astro";
 import SectionPhoto from "../../components/SectionPhoto.astro";
@@ -56,7 +58,7 @@ const schema = group.faq.length
         ) : (
           <a href="/#lead-form" class="btn btn-primary">אימון ניסיון / השאירו פרטים</a>
         )}
-        <a href="https://wa.me/972526982993" class="btn btn-outline" target="_blank" rel="noopener noreferrer">שלחו וואטסאפ</a>
+        <a href={whatsappLink(whatsappTextFor(Astro.url.pathname))} class="btn btn-outline" target="_blank" rel="noopener noreferrer">שלחו וואטסאפ</a>
       </div>
     </div>
   </section>
@@ -219,7 +221,7 @@ const schema = group.faq.length
         <p>השאירו פרטים ונעדכן אתכם ברגע שהקבוצה תיפתח.</p>
         <div class="cta-actions">
           <a href="#interest-form" class="btn btn-primary">עדכנו אותי</a>
-          <a href="https://wa.me/972526982993" class="btn btn-outline" target="_blank" rel="noopener noreferrer">שלחו וואטסאפ</a>
+          <a href={whatsappLink(whatsappTextFor(Astro.url.pathname))} class="btn btn-outline" target="_blank" rel="noopener noreferrer">שלחו וואטסאפ</a>
         </div>
       </>
     ) : (
@@ -228,7 +230,7 @@ const schema = group.faq.length
         <p>אימון ניסיון ראשון, ללא התחייבות.</p>
         <div class="cta-actions">
           <a href="/#lead-form" class="btn btn-primary">השאירו פרטים</a>
-          <a href="https://wa.me/972526982993" class="btn btn-outline" target="_blank" rel="noopener noreferrer">שלחו וואטסאפ</a>
+          <a href={whatsappLink(whatsappTextFor(Astro.url.pathname))} class="btn btn-outline" target="_blank" rel="noopener noreferrer">שלחו וואטסאפ</a>
         </div>
       </>
     )}

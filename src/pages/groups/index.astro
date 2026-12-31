@@ -1,6 +1,8 @@
 ---
 // עמוד-שער לקבוצות הריצה — מפנה לששת התתי-עמודים (סעיף 2 באפיון).
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { whatsappLink } from "../../data/article-cta";
+import { whatsappTextFor } from "../../data/whatsapp-messages";
 import { runningGroups } from "../../data/running-groups";
 
 const sortedGroups = [...runningGroups].sort((a, b) => a.order - b.order);
@@ -37,7 +39,7 @@ const sortedGroups = [...runningGroups].sort((a, b) => a.order - b.order);
     <p>בואו נתחיל עוד היום, השאירו פרטים ונמליץ על הקבוצה הנכונה לכם.</p>
     <div class="cta-actions">
       <a href="/#lead-form" class="btn btn-primary">השאירו פרטים</a>
-      <a href="https://wa.me/972526982993" class="btn btn-outline" target="_blank" rel="noopener noreferrer">שלחו וואטסאפ</a>
+      <a href={whatsappLink(whatsappTextFor(Astro.url.pathname))} class="btn btn-outline" target="_blank" rel="noopener noreferrer">שלחו וואטסאפ</a>
     </div>
   </section>
 </BaseLayout>

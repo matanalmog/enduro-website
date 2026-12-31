@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import responsiveImages from './scripts/responsive-images.mjs';
+import articleWhatsapp from './scripts/article-whatsapp.mjs';
 
 // https://astro.build/config
 // lastmod אמיתי למאמרים בלבד (updatedDate, ואם אין אז publishDate). לשאר העמודים אין תאריך אמין, אז לא ממציאים.
@@ -30,5 +31,5 @@ export default defineConfig({
         const date = dates.get(new URL(item.url).pathname);
         return date ? { ...item, lastmod: new Date(date).toISOString() } : item;
       },
-    }), responsiveImages()],
+    }), responsiveImages(), articleWhatsapp()],
 });

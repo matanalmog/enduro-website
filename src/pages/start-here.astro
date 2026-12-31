@@ -3,6 +3,8 @@
 // בלוק לכל נושא (חיבור האפליקציה, Garmin, Apple, Strava, אחרים), ולכל נושא ריבוע לסרטון יוטיוב.
 // התוכן נשלט מ-src/data/onboarding.ts. הדף לא מיועד לחיפוש (noindex).
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { whatsappLink } from "../data/article-cta";
+import { whatsappTextFor } from "../data/whatsapp-messages";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 import OnboardingStep from "../components/OnboardingStep.astro";
 import { onboardingSteps, onboardingTopics } from "../data/onboarding";
@@ -120,7 +122,7 @@ const topics = onboardingTopics
     </noscript>
 
     <p class="help">
-      צריך עזרה? <a href="https://wa.me/972526982993" rel="noopener">וואטסאפ 052-6982993</a>
+      צריך עזרה? <a href={whatsappLink(whatsappTextFor(Astro.url.pathname))} rel="noopener">וואטסאפ 052-6982993</a>
     </p>
   </section>
 </BaseLayout>

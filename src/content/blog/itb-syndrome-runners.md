@@ -2,7 +2,8 @@
 title: "כאב בצד החיצוני של הברך: מה המחקר אומר על סינדרום ה-ITB אצל רצים"
 description: "כמה נפוץ באמת סינדרום הטרקט האילאוטיביאלי (ITB) אצל רצים, האם חולשה בשרירי הירך באמת גורמת לו, ומה המחקר אומר שעוזר - כולל תרגילי חיזוק, התאמת עומס וחזרה הדרגתית לריצה."
 focusKeyword: "סינדרום ITB רצים"
-ogImage: "/images/action/trail-group-mountain-lookout.jpg"
+ogImage: "/images/gallery/group-12.jpg"
+ogImageAlt: "נשים בתרגיל הרמת רגל על מזרנים, באימון כוח בלילה"
 publishDate: 2026-10-16
 draft: false
 ---

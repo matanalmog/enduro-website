@@ -2,6 +2,8 @@
 // תבנית משותפת ל-4 עמודי "מאמן כושר אישי" (3 ערים + גיל שלישי) — כפילות עירונית מכוונת
 // עם תוכן ייחודי לכל עמוד (סעיף 2 באפיון).
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { whatsappLink } from "../../data/article-cta";
+import { whatsappTextFor } from "../../data/whatsapp-messages";
 import FaqItem from "../../components/FaqItem.astro";
 import TestimonialCard from "../../components/TestimonialCard.astro";
 import SectionPhoto from "../../components/SectionPhoto.astro";
@@ -54,7 +56,7 @@ const schema = page.faq.length
       {page.intro.map((p) => <p class="lead">{p}</p>)}
       <div class="hero-actions">
         <a href="/#lead-form" class="btn btn-primary">השאירו פרטים</a>
-        <a href="https://wa.me/972526982993" class="btn btn-outline" target="_blank" rel="noopener noreferrer">שלחו וואטסאפ</a>
+        <a href={whatsappLink(whatsappTextFor(Astro.url.pathname))} class="btn btn-outline" target="_blank" rel="noopener noreferrer">שלחו וואטסאפ</a>
       </div>
     </div>
   </section>
@@ -137,7 +139,7 @@ const schema = page.faq.length
     <p>השאירו פרטים ונחזור אליכם עם התוכנית המתאימה.</p>
     <div class="cta-actions">
       <a href="/#lead-form" class="btn btn-primary">השאירו פרטים</a>
-      <a href="https://wa.me/972526982993" class="btn btn-outline" target="_blank" rel="noopener noreferrer">שלחו וואטסאפ</a>
+      <a href={whatsappLink(whatsappTextFor(Astro.url.pathname))} class="btn btn-outline" target="_blank" rel="noopener noreferrer">שלחו וואטסאפ</a>
     </div>
   </section>
 </BaseLayout>

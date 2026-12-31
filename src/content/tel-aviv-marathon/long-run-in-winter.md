@@ -3,7 +3,8 @@ title: "הריצה הארוכה בחורף בהכנה למרתון תל אביב
 description: "איך מתאימים ריצה ארוכה לחורף? בחירת שכבות, שתייה כשהצמא נחלש בקור ותכנון תדלוק לפי משך ועצימות הריצה."
 focusKeyword: "ריצה ארוכה בחורף"
 keywords: ["ריצה ארוכה בחורף", "שתייה בריצה", "תדלוק בריצה ארוכה", "ג'לים לריצה", "מרתון תל אביב 2027"]
-ogImage: "/images/gallery/winter-03.jpg"
+ogImage: "/images/gallery/winter-01.jpg"
+ogImageAlt: "רץ מחייך ומרים אגודל על כביש רטוב מגשם"
 publishDate: 2026-11-21
 weekNumber: 14
 draft: false

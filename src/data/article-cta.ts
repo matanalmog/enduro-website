@@ -92,7 +92,3 @@ export function ctaTopicFor(collection: "blog" | "tlv", slug: string): CtaTopic 
 export function whatsappLink(text: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
-
-export function articleWhatsappText(title: string): string {
-  return `היי תומר, קראתי באתר את המאמר "${title}" ורציתי לשאול: `;
-}

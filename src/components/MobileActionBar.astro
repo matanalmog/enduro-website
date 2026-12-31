@@ -3,13 +3,14 @@
 // עד 3.12.2026 הופיע רק בעמוד הבית; לפי ביקורת הקידום וההמרות הוא נטען עכשיו בכל העמודים
 // דרך BaseLayout (חוץ מעמודים חסומים לאינדקס, כמו עמוד התודה וההסכם).
 import { whatsappLink } from "../data/article-cta";
+import { whatsappTextFor } from "../data/whatsapp-messages";
 
 interface Props {
-  /** הודעה מוכנה לוואטסאפ. ברירת מחדל: הודעה כללית מהאתר */
+  /** הודעה מוכנה לוואטסאפ. ברירת מחדל: לפי העמוד */
   whatsappText?: string;
 }
 
-const { whatsappText = "היי תומר, הגעתי מהאתר ורציתי לשאול: " } = Astro.props;
+const { whatsappText = whatsappTextFor(Astro.url.pathname) } = Astro.props;
 ---
 
 <div class="mobile-bar" aria-label="פעולות מהירות">

@@ -2,7 +2,8 @@
 title: "השפעת מוזיקה על פעילות גופנית עצימה"
 description: "מחקרים מראים שמוזיקה מגבירה הנאה, מוטיבציה והתמדה באימון. פלייליסט מומלץ לפי BPM לחימום, לאימון עיקרי ולהתאוששות."
 focusKeyword: "מוזיקה לאימון ריצה"
-ogImage: "/images/gallery/trail-13.jpg"
+ogImage: "/images/gallery/track-04.jpg"
+ogImageAlt: "רצים מכינים בלוקי זינוק על מסלול אתלטיקה באצטדיון"
 publishDate: 2024-11-03
 draft: false
 ---

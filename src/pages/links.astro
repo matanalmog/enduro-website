@@ -3,6 +3,8 @@
 // ומתחתיו את הדפים הקבועים. הסטורי היומי האוטומטי מפנה לכאן ("הקישור בביו").
 // כל הקישורים נושאים ?src=ig_bio למדידה. הדף לא מיועד לחיפוש (noindex, ולא במפת האתר).
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { whatsappLink } from "../data/article-cta";
+import { whatsappTextFor } from "../data/whatsapp-messages";
 import { getCollection } from "astro:content";
 import { isPublished } from "../data/published";
 
@@ -81,7 +83,7 @@ function formatHebrewDate(date: Date) {
         </li>
       ))}
       <li>
-        <a href="https://wa.me/972526982993" target="_blank" rel="noopener noreferrer" class="whatsapp">
+        <a href={whatsappLink(whatsappTextFor(Astro.url.pathname))} target="_blank" rel="noopener noreferrer" class="whatsapp">
           <span class="label">דברו איתי בוואטסאפ</span>
           <span class="note">שאלות על אימונים ותוכניות</span>
         </a>
