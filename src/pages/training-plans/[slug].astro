@@ -423,6 +423,9 @@ const schema = plan.faq.length
     color: var(--color-text-muted);
   }
 
+  /* הכותרת לא תוסתר מתחת לתפריט הדביק כשמגיעים מקישור ישיר */
+  #free-plan { scroll-margin-top: var(--header-height); }
+
   .free-plan-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, 110px);
