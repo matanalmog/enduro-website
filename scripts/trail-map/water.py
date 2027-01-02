@@ -23,12 +23,15 @@ HE = re.compile(r"[א-ת]")
 def water_kind(t):
     if t.get("access") in CLOSED or t.get("indoor") not in (None, "no") or t.get("disused") == "yes" or t.get("abandoned") == "yes":
         return None
+    # מעיין נשאר מעיין גם כשכתוב במפה שהמים שלו לשתייה: אף אחד לא בדק אותם (תומר, 2.1.2027)
+    if t.get("natural") == "spring":
+        return 2
     ok = t.get("drinking_water")
     if t.get("amenity") == "drinking_water" or t.get("man_made") == "water_tap":
         if ok == "no":
             return None
         return 0 if t.get("amenity") == "drinking_water" or ok == "yes" else 1
-    return 2 if t.get("natural") == "spring" else None
+    return None
 
 
 def area_of(folder):

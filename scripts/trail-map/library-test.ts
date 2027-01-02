@@ -123,10 +123,26 @@ for (const e of all) {
     must(bare === unmarkedText(e).includes("בלי שביל במפה") && bare === warnedLabels(e).some((t) => t.includes("בלי שביל מסומן")) && (!bare || ackText(z!).includes("קק\"ל")), "קטע בשמורה בלי שביל: חסרה ההערה בדף, בכרטיס או באישור");
     must(unmarked(e).every(([a, b]) => r.nomap?.some((x) => x[0] === a && x[1] === b)), "הק\"מ של הקטע בלי שביל שונה מזה שבמפה");
     must(!e.fire || (!!z?.army && metaText(e).includes("לא יוצאים בלי אישור מהצבא")), "חסרה אזהרה על שטח אש");
-    // ברמת הגולן פיקוד הצפון, בנגב ובמדבר יהודה פיקוד הדרום. במקום אחר אין לנו טלפון בדוק, ולא כותבים מספר
-    const hit = (f: (x: number, y: number) => boolean) => r.line.some((p) => f(p[0], p[1]));
-    const tel = e.js ? undefined : hit((x, y) => x > 35.6 && y > 32.68) ? "073-348-3007" : hit((x, y) => y < 31.4 || (y < 31.6 && x > 35.1)) ? "08-9902926" : undefined;
-    must(!e.fire || (z?.fire === tel && !!z?.command === !!tel), `טלפון לתיאום: ${z?.fire}`);
+    // לכל קטע אש: ברמת הגולן פיקוד הצפון, בנגב ובמדבר יהודה פיקוד הדרום. ביהודה ושומרון ובמקום אחר אין לנו טלפון בדוק, ולא כותבים מספר
+    if (e.fire) {
+      const TEL = { "פיקוד הצפון": "073-348-3007", "פיקוד הדרום": "08-9902926" } as Record<string, string>;
+      const sum = (l: [number, number, ...unknown[]][]) => l.reduce((s, [a, b]) => s + b - a, 0);
+      const calls = z?.calls ?? [];
+      must(Math.abs(sum(calls.flatMap((c) => c.where)) - sum(e.fire)) < 1, "קטע אש בלי תשובה על תיאום");
+      for (const c of calls) {
+        must(c.command ? TEL[c.command] === c.fire : !c.fire, `טלפון לתיאום: ${c.command} ${c.fire}`);
+        for (const [a, b] of c.where)
+          for (const p of r.line) {
+            if (p[3] < a || p[3] > b) continue;
+            const js = !!e.js?.some(([u, v]) => p[3] > u && p[3] < v);
+            const who = p[0] > 35.6 && p[1] > 32.68 ? "פיקוד הצפון" : p[1] < 31.4 || (p[1] < 31.6 && p[0] > 35.1) ? "פיקוד הדרום" : undefined;
+            if (c.fire) must(!js && who === c.command, `ק"מ ${p[3]}: טלפון של ${c.command} במקום הלא נכון`);
+          }
+      }
+      must(!z?.fire === !calls.some((c) => c.fire), "יש טלפון לחלק מהקטעים, והוא לא מוצג");
+    }
+    must(!e.js || warnedLabels(e).some((t) => t.includes("ביהודה ושומרון")), "בכרטיס לא כתוב יהודה ושומרון");
+    must(!e.strip || warnedLabels(e).some((t) => t.includes("קרוב לגבול")), "בכרטיס לא כתוב קרוב לגבול");
     must(!e.js || e.regions.includes("יהודה ושומרון"), "חסר האזור יהודה ושומרון");
     must(!routes.some((x) => x.slug === e.slug), "גם ברשימה הרגילה");
     continue;

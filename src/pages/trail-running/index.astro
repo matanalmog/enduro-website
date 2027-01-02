@@ -33,7 +33,7 @@ const bikes = list.filter((e) => e.source === "bike").length;
 const stages = list.filter((e) => e.stage).length;
 /** מסלולי מעיינות: כמה יש בכל אזור. הרשימה המלאה בדף נפרד */
 const springs = list.filter((e) => springsOf(e).length);
-const springRegions = REGIONS.map((r, i) => ({ r, i, n: springs.filter((e) => e.regions[0] === r).length })).filter((x) => x.n);
+const springRegions = REGIONS.map((r, i) => ({ r, i, n: springs.filter((e) => e.regions.includes(r)).length })).filter((x) => x.n);
 const count = (f: (e: (typeof list)[0]) => boolean) => list.filter(f).length;
 /** גם מסלולים שלנו וגם קישורים לאתרים אחרים, מהקצר לארוך: כך הרשימה מסודרת גם בלי JavaScript */
 const cards = [...list.map((e) => ({ e, l: undefined, km: e.km, regions: e.regions })), ...links.map((l) => ({ e: undefined, l, km: l.km, regions: l.regions }))].sort((a, b) => a.km - b.km);
@@ -82,7 +82,7 @@ const gear = [
       <h1>מסלולי ריצת שטח בישראל</h1>
       <OwnRisk />
       <p class="lead">
-        {list.length} מסלולים, מ-5 ק"מ ועד שביל ישראל לכל אורכו, עם מפה, פרופיל גובה, מידע על מים וקובץ לשעון. {bikes} מהם סינגלים ומסלולי אופניים. יש גם {links.length} קישורים למסלולים באתרים אחרים. לא בדקנו את המסלולים בשטח.{army > 0 && ` ${army} מהם עוברים בשטח אש, ואליהם לא יוצאים בלי אישור מהצבא.`}
+        {list.length} מסלולים, מ-5 ק"מ ועד שביל ישראל המלא. לכל מסלול יש מפה וקובץ לשעון. לא בדקנו אותם בשטח.{army > 0 && ` ${army} מהם עוברים בשטח אש, ואליהם לא יוצאים בלי אישור מהצבא.`}
       </p>
       <p class="tr-hero-links"><a class="btn btn-primary" href="/trail-running/generator/">חישוב מסלול מנקודה שתבחרו</a>{stages > 0 && <> <a class="tr-hero-more" href="/trail-running/israel-trail/">שביל ישראל לפי מקטעים</a></>} <a class="tr-hero-more" href="#springs">מסלולי מעיינות</a></p>
     </div>
@@ -122,7 +122,7 @@ const gear = [
         </div>
       </details>
       <div class="tl-bar">
-        <p id="tl-count" role="status">{cards.length} מסלולים</p>
+        <p id="tl-count" role="status">{list.length} מסלולים{links.length > 0 && ` ו-${links.length} קישורים לאתרים אחרים`}</p>
         <button type="button" class="tr-btn" id="tl-reset" hidden>ניקוי הסינון</button>
       </div>
     </form>

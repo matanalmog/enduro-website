@@ -37,40 +37,74 @@ export interface Zone {
   ask?: boolean;
   /** יש הערות על הדרך, במקום שאין לו אזהרה משלו */
   rough?: boolean;
-  /** המסלול עצמו עובר בשטח אש. בלי fire: אין לנו טלפון בדוק */
+  /** המסלול עצמו עובר בשטח אש: למי מתקשרים לכל קטע */
   army?: boolean;
+  calls?: Call[];
 }
+/** קטעים בשטח אש, ומי אחראי עליהם. בלי fire: אין לנו טלפון מאומת */
+export interface Call { fire?: string; command?: string; where: [number, number][] }
+const golan = (lon: number, lat: number) => lon > 35.6 && lat > 32.68;
+const south = (lon: number, lat: number) => lat < 31.4 || (lat < 31.6 && lon > 35.1);
+const NORTHERN = { fire: NORTH_FIRE, command: "פיקוד הצפון" };
+const SOUTHERN = { fire: "08-9902926", command: "פיקוד הדרום" };
 /** אזורים שבהם צריך לקרוא אזהרה ולאשר לפני הורדת הקובץ. בודקים את כל המסלול, לא רק את ההתחלה. */
 export function zone(r: Pick<Route, "line" | "minEle">): Zone | null {
+  const all = zones(r);
+  if (all.length < 2) return all[0] ?? null;
+  // מסלול ארוך שעובר בכמה אזורים מקבל את האזהרות של כולם
+  const { fire, command } = all.find((z) => z.fire) ?? {};
+  return { title: all.map((z) => z.title).join(". "), fire, command, mines: all.flatMap((z) => z.mines ?? []).join(" "), sink: all.some((z) => z.sink) };
+}
+function zones(r: Pick<Route, "line" | "minEle">): Zone[] {
+  const out: Zone[] = [];
   const some = (f: (lon: number, lat: number) => boolean) => r.line.some(([lon, lat]) => f(lon, lat));
-  if (some((lon, lat) => lon > 35.6 && lat > 32.68))
-    return { title: "רמת הגולן: שטחי אש ומוקשים", fire: NORTH_FIRE, command: "פיקוד הצפון", mines: "ברמת הגולן יש שדות מוקשים, וחלקם ליד שבילים מוכרים." };
-  if (some((lon, lat) => lat < 31.4 || (lat < 31.6 && lon > 35.1))) {
+  if (some(golan)) out.push({ title: "רמת הגולן: שטחי אש ומוקשים", ...NORTHERN, mines: "ברמת הגולן יש שדות מוקשים, וחלקם ליד שבילים מוכרים." });
+  if (some(south)) {
     const sink = r.minEle < -370;
     // לפי תיאור של מסלול ב-OpenStreetMap. התיבה מקיפה את כל נחל עמיעז
     const amiaz = some((lon, lat) => lon > 35.245 && lon < 35.361 && lat > 31.048 && lat < 31.1145);
-    return {
+    out.push({
       title: sink ? "מדבר יהודה וים המלח: שטחי אש ובולענים" : "הנגב, הערבה ומדבר יהודה: שטחי אש ומוקשים",
-      fire: "08-9902926",
-      command: "פיקוד הדרום",
+      ...SOUTHERN,
       mines: `${amiaz ? "נחל עמיעז חשוד במוקשים, לפי OpenStreetMap. " : ""}בערבה ולאורך הגבולות יש שדות מוקשים.`,
       sink,
-    };
+    });
   }
-  if (some((lon, lat) => lon > 35.5 && lat > 32.3 && lat < 32.68)) return { title: "עמק הירדן ועמק בית שאן: מוקשים ליד הגבול", mines: "לאורך הגבול עם ירדן יש שדות מוקשים." };
-  return null;
+  if (some((lon, lat) => lon > 35.5 && lat > 32.3 && lat < 32.68)) out.push({ title: "עמק הירדן ועמק בית שאן: מוקשים ליד הגבול", mines: "לאורך הגבול עם ירדן יש שדות מוקשים." });
+  return out;
+}
+/** לכל קטע בשטח אש: הפיקוד לפי המקום שלו. ביהודה ושומרון אחראי פיקוד אחר, ואין לנו מקור לטלפון שלו. גם במקום אחר בלי מקור לא כותבים מספר */
+export function fireCalls(line: Route["line"], fire: [number, number][], js: [number, number][] = []): Call[] {
+  const by = new Map<string, Call>();
+  for (const [a, b] of fire) {
+    const cuts = [a, ...js.flat().filter((d) => d > a && d < b).sort((x, y) => x - y), b];
+    for (let i = 1; i < cuts.length; i++) {
+      const [from, to] = [cuts[i - 1], cuts[i]];
+      const mid = (from + to) / 2;
+      const inside = line.filter((p) => p[3] >= from && p[3] <= to);
+      // בקטע קצר אין תמיד נקודה של הקו: לוקחים את שתי הנקודות שסביבו
+      const k = Math.max(1, line.findIndex((p) => p[3] >= mid));
+      const pts = inside.length ? inside : [line[k - 1], line[k]];
+      const all = (f: (lon: number, lat: number) => boolean) => pts.every((p) => f(p[0], p[1]));
+      const who = js.some(([u, v]) => mid >= u && mid <= v) ? {} : all(golan) ? NORTHERN : all(south) ? SOUTHERN : {};
+      const key = "fire" in who ? who.fire : "";
+      const call = by.get(key) ?? by.set(key, { ...who, where: [] }).get(key)!;
+      call.where.push([from, to]);
+    }
+  }
+  // קודם מי שיש לו טלפון
+  return [...by.values()].sort((x, y) => Number(!x.fire) - Number(!y.fire));
 }
 /** האזהרה לדף של מסלול בספרייה: מסלול שעובר בשטח אש מקבל תמיד אזהרה עם אישור קריאה */
-export function routeZone(r: Pick<Route, "line" | "minEle">, e: { fire?: unknown; js?: unknown; strip?: unknown; shut?: unknown; marks?: [number, number, string, string?][] }): Zone | null {
+export function routeZone(r: Pick<Route, "line" | "minEle">, e: { fire?: [number, number][]; js?: [number, number][]; strip?: unknown; shut?: unknown; marks?: [number, number, string, string?][] }): Zone | null {
   const z = zone(r);
   const unmarked = !!e.marks?.some((m) => m[2] === "reserve");
   const ask = !e.fire && !!(e.js || e.strip);
   if (ask) return { ...z, title: e.js ? "ביהודה ושומרון: מבררים לפני שיוצאים" : "קרוב לגבול: מבררים לפני שיוצאים", unmarked, ask };
   if (!e.fire && !z && !unmarked && (e.shut || e.marks?.some((m) => !["xsafe", "railsafe", "under"].includes(m[2])))) return { title: "יש הערות על המסלול. קוראים לפני שיוצאים", rough: true };
   if (!e.fire) return unmarked ? { title: "בחלק מהדרך אין שביל מסומן", ...z, unmarked } : z;
-  // ביהודה ושומרון אחראי פיקוד אחר, ואין לנו מקור לטלפון שלו
-  const { fire, command } = e.js ? {} : (z ?? {});
-  return { title: "שטח אש: לא יוצאים בלי אישור מהצבא", army: true, fire, command, mines: z?.mines, sink: z?.sink, unmarked };
+  const calls = fireCalls(r.line, e.fire, e.js);
+  return { title: "שטח אש: לא יוצאים בלי אישור מהצבא", army: true, calls, fire: calls[0].fire, command: calls[0].command, mines: z?.mines, sink: z?.sink, unmarked };
 }
 export const ackText = (z: Zone) => `${ackBase(z)}${z.unmarked ? ". אברר מראש עם קק\"ל או עם רשות הטבע והגנים לגבי הקטעים שאין בהם שביל מסומן" : ""}`;
 const ackBase = (z: Zone) => z.rough ? "קראתי את ההערות על המסלול, ולא אכנס לשטח צבאי או למקום סגור בלי אישור" : z.ask ? "קראתי את האזהרות. לפני שאצא אבדוק שמותר ובטוח להיכנס לאזור" : (z.army ? "קראתי והבנתי שהמסלול עובר בשטח אש. אצא רק אם הצבא אישר לי, ורק במועד שאושר" : z.fire ? "קראתי את האזהרות, ואבדוק שמותר להיכנס לשטח לפני שאצא" : "קראתי את האזהרה, ולא ארד מהדרך או מהשביל");
@@ -90,11 +124,12 @@ export function warnings(r: Facts): Part[][] {
   if (r.busy > 60) out.push([`כ-${he(Math.max(100, Math.round(r.busy / 100) * 100))} מטר מהמסלול הם לאורך כביש ראשי או בחצייה שלו. אין מדרכה או שוליים רחבים? בחרו מסלול אחר.`]);
   const half = r.shape === "outback" ? r.length / 2 : r.length;
   const open = r.crossings.filter((c) => c.type === CROSS.ROAD && c.at <= half);
+  const openAt = [...new Set(open.map((c) => kmAt(c.at)))];
   const other = r.crossings.length - r.crossings.filter((c) => c.type === CROSS.ROAD).length;
   if (open.length)
     out.push([
       { strong: "חציית כביש: " },
-      `לא מסומן במפה מעבר חציה בק"מ ${open.map((c) => kmAt(c.at)).join(", ")}${half < r.length ? ", בהלוך ובחזור" : ""}. ${open.length === 1 ? "המקום מסומן" : "המקומות מסומנים"} על המפה בסימן קריאה. לא רואים רחוק לשני הכיוונים? לא חוצים שם. אפשר לבחור מראש מסלול אחר.`,
+      `לא מסומן במפה מעבר חציה בק"מ ${openAt.join(", ")}${half < r.length ? ", בהלוך ובחזור" : ""}. ${openAt.length === 1 ? "המקום מסומן" : "המקומות מסומנים"} על המפה בסימן קריאה. לא רואים רחוק לשני הכיוונים? לא חוצים שם. אפשר לבחור מראש מסלול אחר.`,
     ]);
   if (other) out.push([{ strong: "מעברים שמסומנים במפה: " }, `המסלול חוצה כביש ראשי או מסילה ${other === 1 ? "פעם אחת" : other === 2 ? "פעמיים" : `${other} פעמים`}, במעבר שמסומן במפה.`]);
   if (r.tech > 30 || r.steep.pct > 30)

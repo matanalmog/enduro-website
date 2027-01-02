@@ -2,10 +2,14 @@
 // ההערות שבראש הדף של מסלול שמוצג שלם. אדום: אסור להיכנס בלי אישור, או סכנת חיים.
 import type { Entry } from "../../lib/trail/library";
 import Unmarked from "./Unmarked.astro";
-import { fireText, isRed, jsText, markTexts, stripText, unmarked } from "../../lib/trail/library-text";
+import { fireText, isRed, joined, jsText, MANY, markTexts, span, stripText, unmarked } from "../../lib/trail/library-text";
 import { IDF, telHref, type Zone } from "../../lib/trail/notes";
 interface Props { e: Entry; zone: Zone | null }
 const { e, zone } = Astro.props;
+const calls = zone?.calls ?? [];
+/** חלק מהקטעים עם טלפון וחלק בלי: כותבים לכל קבוצה את הקטעים שלה */
+const split = calls.length > 1;
+const long = joined(e.fire ?? []).length > MANY;
 const marks = markTexts(e);
 const bare = unmarked(e).length > 0;
 const red = isRed(e);
@@ -41,12 +45,24 @@ const any = !!(e.fire || e.shut || e.js || e.strip || bare || marks.length);
   {e.fire && (
     <Fragment>
       <p><strong>המסלול עובר בשטח אש. מותר לרוץ בו רק בתיאום עם הצבא, בתאריך ובשעות שאושרו.</strong></p>
-      <p>
+      {split ? (
+        <Fragment>
+          <p>לכל קטע מתאמים לפי האזור שלו:</p>
+          <ul>{calls.map((c) => <li>{long ? (joined(c.where).length === 1 ? "קטע אחד" : `${joined(c.where).length} קטעים`) : span(c.where)}: {c.fire ? <>מוקד {c.command}, <a class="tr-tel num" dir="ltr" href={telHref(c.fire)}>{c.fire}</a>.</> : <>אין לנו טלפון מאומת.</>}{!c.fire && <> אפשר להתחיל ב<a href={IDF} target="_blank" rel="noopener">עמוד שטחי האש של צה"ל</a>.</>}</li>)}</ul>
+          <p>מתקשרים לפחות 3 ימים מראש. עד שיש אישור לכל הקטעים, לא יוצאים.</p>
+        </Fragment>
+      ) : <p>
         {zone?.fire
           ? <>לתיאום: מוקד {zone.command}, <a class="tr-tel num" dir="ltr" href={telHref(zone.fire)}>{zone.fire}</a>. מתקשרים לפחות 3 ימים מראש. התקשרתם ועוד אין אישור? לא יוצאים.</>
           : <>אין לנו טלפון מאומת לתיאום באזור הזה. אפשר להתחיל ב<a href={IDF} target="_blank" rel="noopener">עמוד שטחי האש של צה"ל</a>. עד שיש אישור, לא יוצאים.</>}
-      </p>
+      </p>}
       <p>{fireText(e)}</p>
+      {long && (
+        <details class="tr-spans">
+          <summary>קטעי המסלול בשטח אש</summary>
+          {calls.map((c) => <p>{split && <strong>{c.command ?? "בלי טלפון מאומת"}: </strong>}{span(c.where)}.</p>)}
+        </details>
+      )}
     </Fragment>
   )}
   {bare && e.fire && <div class="tr-bare"><h3>בחלק מהדרך אין שביל מסומן</h3><Unmarked e={e} /></div>}

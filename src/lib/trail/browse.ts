@@ -50,7 +50,11 @@ function init(root: HTMLElement) {
     if (order.some((c, i) => list.children[i] !== c)) list.append(...order);
     const on = new Set(hits.slice(0, limit));
     for (const c of cards) if (c.hidden === on.has(c)) c.hidden = !on.has(c);
-    $("tl-count").textContent = hits.length === 1 ? "מסלול אחד" : `${hits.length} מסלולים`;
+    // כרטיס של אתר אחר נספר בנפרד, כדי שהמספר יתאים למספר המסלולים שבראש הדף
+    const own = hits.filter((c) => c.dataset.slug).length;
+    const out = hits.length - own;
+    const links = out === 1 ? "קישור אחד לאתר אחר" : `${out} קישורים לאתרים אחרים`;
+    $("tl-count").textContent = !own && out ? links : `${own === 1 ? "מסלול אחד" : `${own} מסלולים`}${out ? ` ו${out === 1 ? "" : "-"}${links}` : ""}`;
     $("tl-none").hidden = hits.length > 0;
     const rest = hits.length - limit;
     $("tl-next").hidden = rest <= 0;
@@ -187,7 +191,8 @@ function init(root: HTMLElement) {
     }
   });
 
-  for (const [n, v] of new URLSearchParams(location.search)) {
+  const asked = new URLSearchParams(location.search);
+  for (const [n, v] of asked) {
     if (!NAMES.includes(n)) continue;
     const f = field(n);
     if (f instanceof HTMLInputElement && f.type === "checkbox") f.checked = v === "1";
@@ -195,4 +200,9 @@ function init(root: HTMLElement) {
   }
   if (["q", "climb", "shape", "level", "source", "water", "spring"].some(get)) $<HTMLDetailsElement>("tl-more").open = true;
   apply();
+  // הגיעו מ"הצגה על המפה": פותחים אותה גם בטלפון, כי ביקשו אותה בלחיצה
+  if (asked.get("map") === "1") {
+    root.scrollIntoView({ behavior: "instant" });
+    void open();
+  }
 }

@@ -95,15 +95,28 @@ export function nomapText(e: Pick<Entry, "nomap">): string {
   const all = e.nomap.reduce((s, [a, b]) => s + b - a, 0);
   return `${e.nomap.length === 1 ? "הקטע הזה לא מופיע" : "הקטעים האלה לא מופיעים"} במפה שלנו: ק"מ ${e.nomap.map(([a, b]) => `${kmAt(a)} עד ${kmAt(b)}`).join(", ")}, ${all < 950 ? `${he(Math.max(10, Math.round(all / 10) * 10))} מטר` : `${he(all / 1000, 1)} ק"מ`}${e.nomap.length > 1 ? " בסך הכול" : ""}. אנחנו לא יודעים אם יש שם שביל, ואם מותר לעבור שם. הקו שם הוא של המסלול שפורסם.`;
 }
-const span = (list: [number, number, ...unknown[]][]) => `ק"מ ${list.map(([a, b]) => (kmAt(a) === kmAt(b) ? kmAt(a) : `${kmAt(a)} עד ${kmAt(b)}`)).join(", ")}`;
+/** קטעים שנוגעים זה בזה, אחרי עיגול לק"מ שכתוב בדף, הם קטע אחד */
+export const joined = (list: [number, number, ...unknown[]][]) =>
+  list.reduce<[number, number][]>((out, [a, b]) => {
+    const last = out[out.length - 1];
+    if (last && a >= last[0] && kmAt(a) === kmAt(last[1])) last[1] = Math.max(last[1], b);
+    else out.push([a, b]);
+    return out;
+  }, []);
+export const span = (list: [number, number, ...unknown[]][]) => `ק"מ ${[...new Set(joined(list).map(([a, b]) => (kmAt(a) === kmAt(b) ? kmAt(a) : `${kmAt(a)} עד ${kmAt(b)}`)))].join(", ")}`;
 const total = (list: [number, number, ...unknown[]][]) => list.reduce((s, [a, b]) => s + b - a, 0);
+/** יותר קטעים מזה: כותבים סיכום, והרשימה המלאה נפתחת בלחיצה */
+export const MANY = 6;
+const EDGES = "הגבולות במפה לא רשמיים, ולכן מתאמים את כל המסלול ולא רק את הקטעים האלה.";
 /** מסלול שמוצג עם אזהרה: איפה הוא בתוך שטח אש */
 export function fireText(e: Pick<Entry, "fire" | "km">): string {
   if (!e.fire) return "";
+  const parts = joined(e.fire).length;
+  if (parts > MANY) return `לפי המפה, ${he(total(e.fire) / 1000, e.km < 100 ? 1 : 0)} מתוך ${he(e.km, e.km < 100 ? 1 : 0)} ק"מ עוברים בשטח אש, ב-${parts} קטעים. ${EDGES}`;
   const m = total(e.fire);
   const all = m / 1000 > e.km - 0.25;
   const size = m < 950 ? `כ-${he(Math.max(50, Math.round(m / 50) * 50))} מטר` : `${he(m / 1000, 1)} ק"מ`;
-  return `${all ? "לפי המפה, כל המסלול בתוך שטח אש." : `לפי המפה, ${size} מתוך ${he(e.km, 1)} ק"מ עוברים בשטח אש: ${span(e.fire)}.`} הגבולות במפה לא רשמיים, ולכן מתאמים את כל המסלול ולא רק את הקטעים האלה.`;
+  return `${all ? "לפי המפה, כל המסלול בתוך שטח אש." : `לפי המפה, ${size} מתוך ${he(e.km, 1)} ק"מ עוברים בשטח אש: ${span(e.fire)}.`} ${EDGES}`;
 }
 export function jsText(e: Pick<Entry, "js" | "km">): string {
   if (!e.js) return "";
@@ -166,7 +179,7 @@ export function markTexts(e: Marked): string[] {
     const [why, ref] = key.split("|");
     const [what, act] = MARK[why] ?? ["קטע שחסר בו מידע במפה", "מבררים לפני שיוצאים"];
     const road = `כביש ראשי (${ref ? `כביש ${ref.split(";").join(" ו-")}` : "בלי מספר במפה"})`;
-    const where = `${size(total(list))}, ${list.length === 1 ? `מק"מ ${kmAt(list[0][0])} עד ${kmAt(list[0][1])}` : span(list)}`;
+    const where = `${size(total(list))}, ${list.length > 1 ? span(list) : kmAt(list[0][0]) === kmAt(list[0][1]) ? `בק"מ ${kmAt(list[0][0])}` : `מק"מ ${kmAt(list[0][0])} עד ${kmAt(list[0][1])}`}`;
     if (why === "highway" || why === "busy") return `יש ${road}, ${where}. ${act}.`;
     if (why === "side") return `המסלול צמוד ל${road}, ${where}. ${act}.`;
     // בחצייה כותבים מקום ולא אורך
@@ -192,8 +205,8 @@ export function warnedLabels(e: Pick<Entry, "fire" | "marks" | "nomap" | "js" | 
     ...(e.fire ? ["שטח אש: רק באישור הצבא"] : []),
     ...(has(e, "army", "guard") ? ["שטח צבאי: רק באישור"] : []),
     ...(e.shut ? [e.shut[1] ? "לפי המפה: סגור או מסוכן" : "יש הערה על מצב המסלול"] : []),
-    ...(e.js && !e.fire ? ["ביהודה ושומרון: בררו מראש"] : []),
-    ...(e.strip && !e.fire ? ["קרוב לגבול: בררו מראש"] : []),
+    ...(e.js ? ["ביהודה ושומרון: בררו מראש"] : []),
+    ...(e.strip ? ["קרוב לגבול: בררו מראש"] : []),
     ...(has(e, "highway") ? [`לאורך כביש ראשי מהיר, ${along("highway")}`] : has(e, "xhighway") ? ["חוצה כביש ראשי מהיר"] : []),
     ...(has(e, "rail") ? ["חוצה מסילה, אין מעבר במפה"] : []),
     ...(has(e, "access", "closed", "gate") ? ["דרך סגורה או פרטית"] : []),

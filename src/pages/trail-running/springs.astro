@@ -11,7 +11,7 @@ import { he, kmAt } from "../../lib/trail/notes";
 import "../../styles/trail.css";
 
 const list = routes.filter((e) => springsOf(e).length).sort((a, b) => a.km - b.km);
-const areas = REGIONS.map((name, i) => ({ name, i, list: list.filter((e) => e.regions[0] === name) })).filter((a) => a.list.length);
+const areas = REGIONS.map((name, i) => ({ name, i, list: list.filter((e) => e.regions.includes(name)) })).filter((a) => a.list.length);
 const MAX = 6;
 /** מעיין אחד יכול להופיע פעמיים, כשהמסלול חוזר אליו. כותבים אותו פעם אחת, עם כל המקומות */
 function along(e: Entry) {
@@ -50,16 +50,18 @@ const schema = [
         <h1>מסלולי מעיינות</h1>
         <OwnRisk />
         <p class="lead">{list.length} מסלולים שעוברים במרחק של עד {SPRING_NEAR} מטר ממעיין שמסומן במפה. בכל מסלול כתוב ליד איזה מעיין עוברים ובאיזה ק"מ. לא בדקנו את המסלולים ואת המעיינות בשטח.</p>
-        <p class="tr-hero-links"><a class="btn btn-primary" href="/trail-running/?spring=1#library">הצגה על המפה</a></p>
+        <p class="tr-hero-links"><a class="btn btn-primary" href="/trail-running/?spring=1&map=1#tl">הצגה על המפה</a></p>
       </div>
     </section>
 
     <section class="container section">
       <div class="tr-text">
         <p><strong>מעיין הוא לא מי שתייה.</strong> יוצאים עם מים לכל הדרך, גם כשעוברים ליד כמה מעיינות.</p>
+        <p><strong>חום ושיטפונות.</strong> ביום חם יוצאים מוקדם, ובחום כבד מוותרים על הריצה. לפני שיוצאים בודקים את <a href="https://ims.gov.il/he/imsWarnings" target="_blank" rel="noopener">האזהרות של השירות המטאורולוגי</a>. יש אזהרת שיטפונות? לא נכנסים לנחל, גם אם אצלכם לא יורד גשם.</p>
         <p>אנחנו לא יודעים אם יש היום מים במעיין, אם מותר להיכנס אליו או מה העומק שלו. המרחק בין המסלול למעיין נמדד בקו אווירי, ולא תמיד יש שביל שמגיע אליו.</p>
         <p>לפני שמורידים את הקובץ לשעון, קראו את האזהרות של המסלול.</p>
       </div>
+      <p class="tr-hint">מסלול שעובר בכמה אזורים מופיע בכל אחד מהם.</p>
       <ul class="tl-areas">{areas.map((a) => <li><a href={`#area-${a.i}`}>{a.name} <span class="num">({a.list.length})</span></a></li>)}</ul>
       {areas.map((a) => (
         <details class="tl-group" id={`area-${a.i}`}>
