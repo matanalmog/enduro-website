@@ -155,6 +155,13 @@ for (const e of all) {
     from = b;
   }
 }
+// ---------- שמות נוספים ----------
+const { names } = read(new URL("../../src/data/trail-names.json", import.meta.url)) as { names: Record<string, string[]> };
+for (const [slug, list] of Object.entries(names)) {
+  const e = all.find((x) => x.slug === slug);
+  n++;
+  if (!e || !list.length || list.some((t) => t.trim() !== t || !/[א-ת]/.test(t) || titles.has(t))) errors.push(`שם נוסף: ${slug} (${list.join(", ")}): אין מסלול כזה, או שהשם ריק או תפוס`);
+}
 // ---------- שביל ישראל: כל המקטעים, לפי הסדר, בלי חורים ובלי כפילות ----------
 const stages = all.filter((e) => e.stage).sort((a, b) => a.stage! - b.stage!);
 if (stages.length || all.some((e) => e.trail === "שביל ישראל")) {

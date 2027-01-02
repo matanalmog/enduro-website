@@ -199,6 +199,7 @@ div.tr-error .tr-nature-list:empty { display: none; }
 .tr-hero-links { margin: var(--space-2) 0 0; }
 .tr-crumb { margin: 0 0 0.4rem; color: var(--color-gray-300); font-size: 0.95rem; }
 .tr-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.9rem; margin: 0; font-size: 0.95rem; }
+.tr-also { margin: 0 0 0.7rem; color: var(--color-gray-100); }
 .tr-hero .tr-tags { margin-top: 0.7rem; color: var(--color-gray-100); }
 .tr-badge { display: inline-block; font-size: 0.85rem; font-weight: 700; line-height: 1.5; padding: 0.05rem 0.55rem; border-radius: 4px; background: var(--color-navy-950); color: #fff; }
 .tr-badge.is-marked { background: #a5411f; }

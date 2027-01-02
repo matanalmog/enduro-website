@@ -67,6 +67,7 @@ const schema = [
       <div class="container">
         <p class="tr-crumb"><a href="/trail-running/">מסלולי ריצת שטח</a> / {e.stage && <><a href="/trail-running/israel-trail/">שביל ישראל</a> / </>}{e.regions.join(", ")}</p>
         <h1>{e.title}</h1>
+        {e.also && <p class="tr-also">מוכר גם בשם {e.also.join(", ")}</p>}
         <OwnRisk />
         <p class="tr-tags"><Badge source={e.source} label={labelOf(e)} />{warned && warnedLabels(e).map((t) => <span class={`tr-badge ${warnClass(t)}`}>{t}</span>)}<span>{shapeOf(e)}</span><span>טיפוס {climbOf(e)}</span><span>רמה: {e.level}</span></p>
       </div>

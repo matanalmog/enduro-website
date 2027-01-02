@@ -45,6 +45,8 @@ export interface LinkCard {
 }
 
 export interface Entry {
+  /** שמות נוספים, מ-trail-names.json. הכותרת והכתובת לא משתנות */
+  also?: string[];
   /** חלק מהכתובת. לא משתנה אחרי שהמסלול עלה */
   slug: string;
   title: string;
