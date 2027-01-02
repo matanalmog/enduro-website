@@ -10,7 +10,7 @@ import { links, routes, UPLOADS, WARNED } from "../../data/trail-library";
 import { upcomingTrailRaces } from "../../data/trail-races";
 import regionIndex from "../../../public/trail-data/il/index.json";
 import { LEVELS, LEVEL_TEXT, REGIONS, SOURCE, type Source } from "../../lib/trail/library";
-import { almostLoop, climbOf, drinks, isPaved, isRed, labelOf, shapeOf, unmarked, warnClass, warnedLabels, waterShort } from "../../lib/trail/library-text";
+import { almostLoop, climbOf, drinks, isPaved, isRed, labelOf, shapeOf, SPRING_NEAR, springLead, springsOf, springText, unmarked, warnClass, warnedLabels, waterShort } from "../../lib/trail/library-text";
 import { he } from "../../lib/trail/notes";
 import "../../styles/trail.css";
 
@@ -31,12 +31,16 @@ const red = list.filter((e) => isRed(e) && !e.fire).length;
 const paved = list.filter(isPaved).length;
 const bikes = list.filter((e) => e.source === "bike").length;
 const stages = list.filter((e) => e.stage).length;
+/** מסלולי מעיינות: כמה יש בכל אזור. הרשימה המלאה בדף נפרד */
+const springs = list.filter((e) => springsOf(e).length);
+const springRegions = REGIONS.map((r, i) => ({ r, i, n: springs.filter((e) => e.regions[0] === r).length })).filter((x) => x.n);
 const count = (f: (e: (typeof list)[0]) => boolean) => list.filter(f).length;
 /** גם מסלולים שלנו וגם קישורים לאתרים אחרים, מהקצר לארוך: כך הרשימה מסודרת גם בלי JavaScript */
 const cards = [...list.map((e) => ({ e, l: undefined, km: e.km, regions: e.regions })), ...links.map((l) => ({ e: undefined, l, km: l.km, regions: l.regions }))].sort((a, b) => a.km - b.km);
 const many = (f: (c: (typeof cards)[0]) => boolean) => cards.filter(f).length;
-const BANDS = [["5-7", 0, 7], ["7-10", 7, 10], ["10-20", 10, 20], ["20-30", 20, 30], ["30-50", 30, 50], ["50-100", 50, 101]] as const;
-const band = (km: number) => (BANDS.find(([, a, b]) => km >= a && km < b) ?? BANDS[BANDS.length - 1])[0];
+const BANDS = [["5-7", 0, 7], ["7-10", 7, 10], ["10-20", 10, 20], ["20-30", 20, 30], ["30-50", 30, 50], ["50-100", 50, 100], ["100", 100, Infinity]] as const;
+const band = (km: number) => BANDS.find(([, a, b]) => km >= a && km < b)![0];
+const bandName = (b: string) => (b === "100" ? "מעל 100" : b);
 const sources = (Object.keys(SOURCE) as Source[]).filter((s) => count((e) => e.source === s));
 /** קו הגובה הקטן שבכרטיס */
 const spark = (z: number[]) => {
@@ -66,8 +70,8 @@ const gear = [
 ];---
 
 <BaseLayout
-  title="מסלולי ריצת שטח בישראל, 7 עד 100 ק״מ"
-  description="מסלולי ריצת שטח בישראל, 7 עד 100 ק״מ, וגם סינגלים מ-5 ק״מ: סינון לפי אזור, מרחק ומים, מפה, פרופיל גובה וקובץ GPX לשעון. חינם ובלי הרשמה."
+  title="מסלולי ריצת שטח בישראל, מ-5 ק״מ ומעלה"
+  description="מסלולי ריצת שטח בישראל, מ-5 ק״מ ומעלה, כולל סינגלים ומסלולי מעיינות. סינון לפי אזור ומרחק, מפה, פרופיל גובה וקובץ GPX לשעון. חינם ובלי הרשמה."
   canonicalPath="/trail-running/"
   ogImage="/images/og/og-trail-solo.jpg"
   schema={schema}
@@ -78,9 +82,9 @@ const gear = [
       <h1>מסלולי ריצת שטח בישראל</h1>
       <OwnRisk />
       <p class="lead">
-        {list.length} מסלולים, מ-7 עד {he(Math.floor(Math.max(...list.map((e) => e.km))))} ק"מ, עם מפה, פרופיל גובה, מידע על מים וקובץ לשעון. {bikes} מהם סינגלים ומסלולי אופניים, וסינגלים נכנסים כבר מ-5 ק"מ. יש גם {links.length} קישורים למסלולים באתרים אחרים. לא בדקנו את המסלולים בשטח.{army > 0 && ` ${army} מהם עוברים בשטח אש, ואליהם לא יוצאים בלי אישור מהצבא.`}
+        {list.length} מסלולים, מ-5 ק"מ ועד שביל ישראל לכל אורכו, עם מפה, פרופיל גובה, מידע על מים וקובץ לשעון. {bikes} מהם סינגלים ומסלולי אופניים. יש גם {links.length} קישורים למסלולים באתרים אחרים. לא בדקנו את המסלולים בשטח.{army > 0 && ` ${army} מהם עוברים בשטח אש, ואליהם לא יוצאים בלי אישור מהצבא.`}
       </p>
-      <p class="tr-hero-links"><a class="btn btn-primary" href="/trail-running/generator/">חישוב מסלול מנקודה שתבחרו</a>{stages > 0 && <> <a class="tr-hero-more" href="/trail-running/israel-trail/">שביל ישראל לפי מקטעים</a></>}</p>
+      <p class="tr-hero-links"><a class="btn btn-primary" href="/trail-running/generator/">חישוב מסלול מנקודה שתבחרו</a>{stages > 0 && <> <a class="tr-hero-more" href="/trail-running/israel-trail/">שביל ישראל לפי מקטעים</a></>} <a class="tr-hero-more" href="#springs">מסלולי מעיינות</a></p>
     </div>
   </section>
 
@@ -92,7 +96,7 @@ const gear = [
           <select name="region"><option value="">כל הארץ</option>{REGIONS.filter((r) => many((c) => c.regions.includes(r))).map((r) => <option value={r}>{r} ({many((c) => c.regions.includes(r))})</option>)}</select>
         </label>
         <label>מרחק
-          <select name="km"><option value="">כל המרחקים</option>{BANDS.map(([b]) => <option value={b}>{b} ק"מ{b === "5-7" && ", סינגלים"} ({many((c) => band(c.km) === b)})</option>)}</select>
+          <select name="km"><option value="">כל המרחקים</option>{BANDS.map(([b]) => <option value={b}>{bandName(b)} ק"מ ({many((c) => band(c.km) === b)})</option>)}</select>
         </label>
         <label>סדר
           <select name="sort">
@@ -113,6 +117,7 @@ const gear = [
           {army > 0 && <label>שטחי אש <select name="army"><option value="">הכול</option><option value="1">דורש תיאום עם הצבא ({army})</option><option value="0">בלי שטח אש לפי המפה ({list.length - army})</option></select></label>}
           {paved > 0 && <label>סוג הדרך <select name="paved"><option value="">הכול</option><option value="0">בלי מסלולים שרובם סלולים ({list.length - paved})</option><option value="1">רק מסלולים שרובם סלולים ({paved})</option></select></label>}
           <label class="tl-check"><input type="checkbox" name="water" value="1" /> יש מי שתייה לפי המפה</label>
+          <label class="tl-check"><input type="checkbox" name="spring" value="1" /> עוברים ליד מעיין ({springs.length})</label>
           <p class="tr-hint tl-wide">בקישורים לאתרים אחרים אין לנו נתונים על צורה, רמה, סוג הדרך, מים ושטחי אש. סינון לפי אחד מהם מסתיר אותם.</p>
         </div>
       </details>
@@ -153,13 +158,14 @@ const gear = [
           ) : e && (
             <li
               hidden={i >= 12} class="tl-card" data-slug={e.slug} data-region={e.regions.join("|")} data-km={e.km} data-band={band(e.km)} data-up={e.up} data-climb={climbOf(e)} data-shape={almostLoop(e) ? "loop" : e.shape}
-              data-level={e.level} data-source={e.source} data-stage={e.stage} data-water={drinks(e) ? "1" : ""} data-army={e.fire ? "1" : "0"} data-paved={isPaved(e) ? "1" : "0"} data-dry={e.dry[1] - e.dry[0]} data-q={[...new Set([e.trail, ...e.pois.map((p) => p.name)])].join("|")}
+              data-level={e.level} data-source={e.source} data-stage={e.stage} data-water={drinks(e) ? "1" : ""} data-spring={springsOf(e).length ? "1" : undefined} data-army={e.fire ? "1" : "0"} data-paved={isPaved(e) ? "1" : "0"} data-dry={e.dry[1] - e.dry[0]} data-q={[...new Set([e.trail, ...e.pois.map((p) => p.name)])].join("|")}
             >
               <h3><a href={`/trail-running/routes/${e.slug}/`}>{e.title}</a></h3>
               <p class="tl-figs"><span><b class="num">{he(e.km, 1)}</b> ק"מ</span><span><b class="num">{he(e.up)}</b> מ׳ עלייה</span><span><b class="num">{he(e.down)}</b> מ׳ ירידה</span></p>
               <svg class="tl-spark" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><polyline points={spark(e.spark)} /></svg>
               {warnedLabels(e).length > 0 && <p class="tl-army">{warnedLabels(e).map((t) => <span class={`tr-badge ${warnClass(t)}`}>{t}</span>)}</p>}
               <p class="tr-tags"><Badge source={e.source} label={labelOf(e)} /><span>{shapeOf(e)}</span><span>רמה: {e.level}</span><span>{waterShort(e)}</span></p>
+              {springsOf(e).length > 0 && <p class="tl-region">{springLead(e)}: {springText(e)}. מעיין, לא מי שתייה.</p>}
               <p class="tl-region">{e.regions.join(", ")}</p>
             </li>
           ))}
@@ -168,6 +174,14 @@ const gear = [
         <button type="button" class="tr-btn tl-next" id="tl-next" hidden>עוד מסלולים</button>
       </div>
     </div>
+  </section>
+
+  <section class="container section" id="springs" aria-labelledby="springs-title">
+    <h2 id="springs-title">מסלולי מעיינות</h2>
+    <p class="tr-text">{springs.length} מסלולים עוברים במרחק של עד {SPRING_NEAR} מטר, בקו אווירי, ממעיין שמסומן במפה. בחרו אזור ותראו ליד איזה מעיין עוברים ובאיזה ק"מ.</p>
+    <p class="tr-text"><strong>מעיין הוא לא מי שתייה.</strong> יוצאים עם מים לכל הדרך. אנחנו לא יודעים אם יש בו מים היום ואם מותר להיכנס אליו.</p>
+    <ul class="tl-areas">{springRegions.map(({ r, i, n }) => <li><a href={`/trail-running/springs/#area-${i}`}>{r} <span class="num">({n})</span></a></li>)}</ul>
+    <p><a href="/trail-running/springs/">כל מסלולי המעיינות</a></p>
   </section>
 
   <section class="section section-muted" aria-labelledby="trust-title">

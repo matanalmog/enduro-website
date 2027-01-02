@@ -2,6 +2,7 @@
 
 - `/trail-running/`: ספריית מסלולים מוכנים, עם סינון ומפה.
 - `/trail-running/routes/<מזהה>/`: דף לכל מסלול בספרייה.
+- `/trail-running/springs/`: מסלולי מעיינות, לפי אזור.
 - `/trail-running/generator/`: המחולל. מחשב מסלולים מנקודה שהגולש בוחר, בתוך הדפדפן. אין שרת, אין חשבון ואין מפתח. הוא קורא קבצים סטטיים מ-`public/trail-data/<אזור>/`, והסקריפטים כאן יוצרים אותם.
 
 | קובץ | תפקיד |
@@ -45,7 +46,7 @@ python scripts/trail-map/build.py write il WORK/il.pkl WORK/dem public/trail-dat
 WORK/venv/Scripts/python scripts/trail-map/places.py il WORK/il.osm.pbf WORK/il.pkl.net public/trail-data   # כדקה, לפני starts.ts
 WORK/venv/Scripts/python scripts/trail-map/training.py il WORK/il.pkl public/trail-data   # כעשר שניות, אחרי build.py
 node scripts/trail-map/starts.ts                                             # כדקה
-WORK/venv/Scripts/python scripts/trail-map/water.py il WORK/il.osm.pbf public/trail-data   # כדקה
+WORK/venv/Scripts/python scripts/trail-map/water.py il WORK/il.osm.pbf public/trail-data WORK/open/il-open   # כדקה. הפרמטר האחרון: מעיינות גם מחוץ לאזור של המחולל
 WORK/venv/Scripts/python scripts/trail-map/routes.py il WORK/il.osm.pbf WORK/il.pkl WORK/routes.json   # כמה דקות
 node scripts/trail-map/loops.ts WORK/loops.json                             # מועמדים למסלולים מעגליים, כרבע שעה עד חצי שעה
 node scripts/trail-map/library.ts WORK/routes.json WORK/library.md           # כ-4 דקות, כ-2GB זיכרון. אחרי starts.ts ו-water.py
@@ -85,7 +86,8 @@ WORK/venv/Scripts/python scripts/trail-map/verify.py WORK/il.osm.pbf WORK/test/l
 
 - מקור: `route=mtb` ב-OpenStreetMap. `singles.py` מחבר כל מסלול לקו אחד. ברשת עם קיצורי דרך הוא מוותר על הקטעים הקצרים ביותר, ומדפיס כשנשאר פחות מ-85% מהמסלול.
 - סגור, בבנייה, לשעבר, הרוס, לא רשמי, ירידות מהירות, ופחות מ-500 מטר משטח A: המסלול נכנס רק כמסלול שלם עם הערה (`shut`), לפי הרשימה `NOTE`. קצר מ-5 ק"מ לא נכנס. `ASK`: מסלולים שמחכים להחלטה של תומר. **אחרי כל רענון של המפה קוראים שוב:** תיאור חדש שנראה כמו סגירה מודפס עם "לקרוא:", והמסלול נשאר בחוץ עד שמוסיפים אותו ל-`NOTE` או ל-`READ`.
-- מתחת ל-7 ק"מ נכנסים רק סינגלים: לפחות חצי מהדרך שביל צר, או "סינגל" בשם. לכן הטווח 5 עד 7 בדף מציג סינגלים בלבד.
+- בסינון הרגיל, מתחת ל-7 ק"מ נכנסים רק סינגלים: לפחות חצי מהדרך שביל צר, או "סינגל" בשם. מ-2.1.2027 כל מסלול מ-5 ק"מ נכנס שלם, עם הערות (הסעיף "הוספה בלבד").
+- `BICYCLE`: מסלולי `route=bicycle` מהרשימה של 2.1.2027 שנכנסים יחד עם `route=mtb`.
 - אותם כללי בטיחות כמו לשביל מסומן. מסלול שנחתך נכנס גם שלם, עם הערות, מאחורי `WARNED`.
 - מסלול נפסל ככפול רק אם 80% ממנו זהים למסלול אופניים אחר, כדי שלולאות עם שם משלהן יישארו.
 - `ride` הוא כיוון הרכיבה, רק אם הוא כתוב במפה ואין סתירה בין התיאורים.
@@ -126,7 +128,7 @@ node scripts/trail-map/library-test.ts WORK/routes.json WORK/test WORK/tracks.js
 
 **הכלל (תומר, 24.12.2026): לא פוסלים מסלול שפורסם, כותבים הערה.** שטח אש, כביש ראשי, מסילה, מחצבה, דרך סגורה, גדר, קטע שלא במפה ויהודה ושומרון: המסלול נכנס שלם, על הקו שפורסם, ובראש הדף כתוב מה יש, באיזה ק"מ ולאורך כמה. המחולל והמסלולים המעגליים שחישבנו לא משתנים: שם אנחנו בוחרים את הדרך, והם ממשיכים לעקוף.
 
-- בחוץ נשארים רק: כפילות (`TWIN`, 90% לשני הכיוונים), קובץ ריק, ואורך מחוץ ל-7 עד 100 ק"מ (סינגלים מ-5). קו שנכנס לשדה מוקשים או לשטח A לפי המפה לא נכנס עד שתומר מחליט: `lines.py` ו-`annotate.py` מדפיסים אותו תחת `stop`.
+- בחוץ נשארים רק: כפילות (`TWIN`, 90% לשני הכיוונים), קובץ ריק, ואורך קצר מ-5 ק"מ. אין גבול עליון (תומר, 2.1.2027). קו שנכנס לשדה מוקשים או לשטח A לפי המפה לא נכנס עד שתומר מחליט: `lines.py` ו-`annotate.py` מדפיסים אותו תחת `stop`.
 - **`lines.py`** מכין את הקווים (קובצי GPX, `routes.json` ו-`singles.json` מאותה תיקייה) בלי שום סינון. `library.ts` מקבל אותם כפרמטר השישי, ואפשר לתת שמות ידניים בקובץ שביעי. מסלול שבספרייה הרגילה מופיע חתוך נכנס גם שלם (`-full`), ו-`of` מצביע על החלקים.
 - **`annotate.py`** כותב את ההערות (`marks`, `fire`, `strip`, `js`, `nomap`) ישירות מקובץ המפה הגולמי, לכל מסלול ב-`trail-warned.json`. מריצים אותו **אחרי כל הרצה של `library.ts`**, אחרת הדפים לא נבנים (`notes: false`). הרשימה של סוגי ההערות בראש הקובץ, והטקסטים ב-`MARK` שב-`library-text.ts`.
 - **`verify-notes.py`** בודק את ההערות מול המפה הגולמית בשני הכיוונים, בקוד נפרד: הערה חסרה והערה מיותרת. כולל כל קטע עד 10 מטר מ-motorway, trunk ו-primary, כל מפגש איתם (גם בגשר או מתחתיו) ואורך שטח האש. חייב לצאת 0 חסרות ו-0 מיותרות. מודדים על `route.p`, הקו שהרץ מקבל. `line` הוא קו מקוצר למפה הכללית שסוטה ממנו עד 65 מטר, ואסור למדוד עליו.
@@ -138,6 +140,22 @@ node scripts/trail-map/library.ts WORK/routes.json WORK/library.md WORK/sites.js
 WORK/venv/Scripts/python -X utf8 scripts/trail-map/annotate.py WORK/il.osm.pbf WORK/lines.json WORK/notes.pkl src/data/trail-warned.json WORK/notes.json      # אחרי רענון של המפה מוחקים קודם את notes.pkl
 WORK/venv/Scripts/python -X utf8 scripts/trail-map/verify-notes.py WORK/il.osm.pbf src/data/trail-warned.json WORK/verify-notes.json
 ```
+
+### הוספה בלבד (`--add`)
+
+`library.ts --add` קורא את שני קובצי הספרייה, כותב בחזרה כל מסלול קיים בלי שינוי, ומוסיף ל-`trail-warned.json` רק את הקווים שב-`lines.json`. ככה כתובת קיימת לא יכולה להשתנות או להיעלם. אחריו מריצים `annotate.py` ו-`verify-notes.py` כרגיל.
+
+- מינימום 5 ק"מ לכל סוג, בלי גבול עליון. שביל ארוך מ-100 ק"מ נכנס גם שלם, נוסף למקטעים שלו.
+- `add.json` ליד `lines.json`: לפי מספר הקובץ, `source` של מסלול שחושב מהמפה, או של שביל ומסלול אופניים שהקו שלהם נלקח מקובץ.
+- **הרצה מלאה** (בלי `--add`) נעצרת אם כתובת שכבר קיימת עומדת להיעלם. מסלול שנוסף ב---add נשאר רק אם הקו שלו נמצא ב-`lines.json`. מחיקה בכוונה: `DROP=1`.
+
+```
+node scripts/trail-map/library.ts --add WORK/routes.json WORK/library.md WORK/sites.json WORK/singles.json "" WORK/lines.json WORK/names.json
+```
+
+### מסלולי מעיינות
+
+`/trail-running/springs/`, האזור `#springs` בדף הספרייה והסינון `spring=1`: כל מסלול עם מעיין עד 100 מטר (`SPRING_NEAR`, `springsOf` ב-`library-text.ts`). הכול נגזר מ-`water` של המסלול, בלי רשימה ידנית. מעיין הוא תמיד "לא מי שתייה", גם אם במפה כתוב אחרת.
 
 - **המתג:** `WARNED` ב-`src/data/trail-library.ts`. ‏`false` מוריד את הדפים, הכרטיסים, הסינון, הקווים במפה והקבצים לשעון. הנתונים נשארים בקוד המקור, והריפו ציבורי.
 - הנתונים כולם ב-`src/data/trail-warned.json`, ולא ב-`public`. את הקבצים לדפדפן יוצר `src/pages/trail-running/warned/[name].json.ts`.

@@ -55,8 +55,10 @@ for (const e of all) {
     L += d;
     jump = Math.max(jump, d);
   }
-  must((e.source === "bike" ? e.km >= 5 : r.length >= 7000 && e.km >= 7) && e.km <= 100, `אורך ${e.km}`);
-  must(Math.abs(L / 1000 - e.km) / e.km < 0.01, `הקובץ לשעון ${(L / 1000).toFixed(2)} ק"מ, בדף ${e.km}`);
+  // שלם, עם הערות: מ-5 ק"מ ובלי גבול עליון (תומר, 2.1.2027). מה שהסינון בנה נשאר 7 עד 100
+  must(own ? r.length >= 4950 && e.km >= 5 : (e.source === "bike" ? e.km >= 5 : r.length >= 7000 && e.km >= 7) && e.km <= 100, `אורך ${e.km}`);
+  // המספר בדף מעוגל למאה מטר, ובמסלול של 5 ק"מ העיגול לבדו מגיע לאחוז
+  must(Math.abs(L / 1000 - e.km) < Math.max(0.01 * e.km, 0.05 + 0.005 * e.km), `הקובץ לשעון ${(L / 1000).toFixed(2)} ק"מ, בדף ${e.km}`);
   must(jump < 60, `קפיצה של ${Math.round(jump)} מטר`);
   const c = totalClimb(r.profile.map((p) => p[1]), 0, 3);
   // מסלול שמוצג שלם לא נפסל על סטייה קטנה: המספר מוצג כמחושב
@@ -78,7 +80,9 @@ for (const e of all) {
   must(e.water.every((s) => s.dist <= 150 && s.at <= r.length + 1), "נקודת מים רחוקה מדי");
   must((own ? own.line : (over[e.slug] ?? [])).length >= 4, "חסר במפה הכללית");
   // הקו מול השביל המקורי ב-OpenStreetMap, חוץ מהעקיפות
-  const original = e.osm ? raws.filter((q) => q.id === e.osm).map((q) => q.xy) : e.source === "site" ? [tracks.get(e.slug.split("-")[1]) ?? []].filter((q) => q.length) : [];
+  const own1 = tracks.get(e.slug.replace("route-", ""));
+  // שביל שהקו שלו נלקח מקובץ, כי במפה הוא מקוטע: משווים לקובץ
+  const original = e.osm && e.slug.startsWith("route-") && own1 ? [own1] : e.osm ? raws.filter((q) => q.id === e.osm).map((q) => q.xy) : e.source === "site" ? [own1 ?? tracks.get(e.slug.split("-")[1]) ?? []].filter((q) => q.length) : [];
   if (original.length) {
     // קובץ מאתר אחר זז מהמפה בעשרות מטרים, שביל מהמפה עצמה לא
     const W = e.osm ? 3000 : 5000;
@@ -140,7 +144,7 @@ const stages = all.filter((e) => e.stage).sort((a, b) => a.stage! - b.stage!);
 if (stages.length || all.some((e) => e.trail === "שביל ישראל")) {
   const must = (ok: boolean, what: string) => void (n++, ok || errors.push(`שביל ישראל: ${what}`));
   must(stages.length === STAGES && stages.every((e, i) => e.stage === i + 1), `${stages.length} מקטעים`);
-  must(all.every((e) => e.stage || e.trail !== "שביל ישראל"), "נשאר מסלול חלקי של השביל");
+  must(all.every((e) => e.stage || e.trail !== "שביל ישראל" || e.km > 1000), "נשאר מסלול חלקי של השביל");
   must(!stages[0]?.prev && !stages[stages.length - 1]?.next, "יש מקטע לפני הראשון או אחרי האחרון");
   for (const [i, e] of stages.entries()) {
     const next = stages[i + 1];

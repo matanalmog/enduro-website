@@ -1,8 +1,9 @@
 """נקודות מים מ-OpenStreetMap (water.json), לספריית המסלולים ולמחולל.
 
-python water.py <region> <region.osm.pbf> <public/trail-data>
+python water.py <region> <region.osm.pbf> <public/trail-data> [WORK/open/il-open]
 
 שורה: [lon, lat, סוג, שם]. סוג 0: מי שתייה לפי המפה. סוג 1: ברז שהמפה לא אומרת אם המים שלו לשתייה. סוג 2: מעיין, לא מי שתייה.
+il-open: המעיינות נלקחים מכל האזור שלה, גם ביהודה ושומרון וליד הגבול, כי יש בספרייה מסלולים שעוברים שם (תומר, 2.1.2027). הברזים נשארים באזור של המחולל.
 לא נכנסים: מים שמסומנים כפרטיים או ללקוחות, ברז בתוך בניין, ומים שכתוב עליהם שהם לא לשתייה (חוץ ממעיין).
 """
 import json
@@ -30,12 +31,18 @@ def water_kind(t):
     return 2 if t.get("natural") == "spring" else None
 
 
-def main(rid, pbf, out):
-    folder = os.path.join(out, rid)
+def area_of(folder):
     area = shapely.Polygon()
     for r in json.load(open(os.path.join(folder, "index.json"), encoding="utf8"))["area"]:
         area = area.symmetric_difference(shapely.make_valid(shapely.Polygon(np.array(r).reshape(-1, 2))))
     shapely.prepare(area)
+    return area
+
+
+def main(rid, pbf, out, wide=None):
+    folder = os.path.join(out, rid)
+    area = area_of(folder)
+    springs = area_of(wide) if wide else area
     rows = []
     for o in osmium.FileProcessor(pbf, NODE | WAY).with_locations().with_filter(osmium.filter.KeyFilter("amenity", "man_made", "natural")):
         t = dict(o.tags)
@@ -46,7 +53,7 @@ def main(rid, pbf, out):
         if not p:
             continue
         x, y = sum(q.lon for q in p) / len(p), sum(q.lat for q in p) / len(p)
-        if not shapely.contains_xy(area, x, y):
+        if not shapely.contains_xy(springs if k == 2 else area, x, y):
             continue
         name = next((t[n].strip() for n in ("name:he", "name") if HE.search(t.get(n, ""))), "")
         # שם של ברז הוא לרוב הקדשה או כתובת. שם של מעיין עוזר לזהות אותו
@@ -59,4 +66,4 @@ def main(rid, pbf, out):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4])
+    main(*sys.argv[1:5])

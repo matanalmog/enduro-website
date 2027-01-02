@@ -17,7 +17,7 @@ function init(root: HTMLElement) {
   const text = new Map(cards.map((c) => [c, key(`${c.querySelector("h3")!.textContent} ${c.dataset.region} ${c.dataset.q}`)]));
   // לכרטיס של אתר אחר אין מזהה: אין לו דף וקו אצלנו
   const bySlug = new Map(cards.filter((c) => c.dataset.slug).map((c) => [c.dataset.slug!, c]));
-  const NAMES = ["region", "km", "sort", "q", "climb", "shape", "level", "source", "army", "paved", "water"];
+  const NAMES = ["region", "km", "sort", "q", "climb", "shape", "level", "source", "army", "paved", "water", "spring"];
   const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement | HTMLSelectElement;
   const get = (n: string) => {
     const f = field(n);
@@ -36,7 +36,7 @@ function init(root: HTMLElement) {
       const d = c.dataset;
       return (
         (!v.region || d.region!.split("|").includes(v.region)) && (!v.km || d.band === v.km) && (!v.climb || d.climb === v.climb) && (!v.shape || d.shape === v.shape) &&
-        (!v.level || d.level === v.level) && (!v.source || (v.source === "own" ? d.source !== "link" : v.source === "israel" ? !!d.stage : d.source === v.source)) && (!v.army || d.army === v.army) && (!v.paved || d.paved === v.paved) && (!v.water || d.water === "1") && (!q || text.get(c)!.includes(q))
+        (!v.level || d.level === v.level) && (!v.source || (v.source === "own" ? d.source !== "link" : v.source === "israel" ? !!d.stage : d.source === v.source)) && (!v.army || d.army === v.army) && (!v.paved || d.paved === v.paved) && (!v.water || d.water === "1") && (!v.spring || d.spring === "1") && (!q || text.get(c)!.includes(q))
       );
     });
     // שביל ישראל: לפי הסדר מצפון לדרום, אלא אם בחרו סדר אחר
@@ -55,7 +55,7 @@ function init(root: HTMLElement) {
     const rest = hits.length - limit;
     $("tl-next").hidden = rest <= 0;
     $("tl-next").textContent = `עוד ${Math.min(PAGE, rest)} מסלולים (נשארו ${rest})`;
-    const extra = ["q", "climb", "shape", "level", "source", "army", "paved", "water"].filter((n) => v[n]).length;
+    const extra = ["q", "climb", "shape", "level", "source", "army", "paved", "water", "spring"].filter((n) => v[n]).length;
     $("tl-more-n").textContent = extra ? `(${extra})` : "";
     $("tl-reset").hidden = !NAMES.some((n) => n !== "sort" && v[n]);
     // הבחירה נשמרת בכתובת, כדי שאפשר יהיה לחזור אליה או לשלוח אותה
@@ -193,6 +193,6 @@ function init(root: HTMLElement) {
     if (f instanceof HTMLInputElement && f.type === "checkbox") f.checked = v === "1";
     else if (f instanceof HTMLInputElement || [...f.options].some((o) => o.value === v)) f.value = v;
   }
-  if (["q", "climb", "shape", "level", "source", "water"].some(get)) $<HTMLDetailsElement>("tl-more").open = true;
+  if (["q", "climb", "shape", "level", "source", "water", "spring"].some(get)) $<HTMLDetailsElement>("tl-more").open = true;
   apply();
 }

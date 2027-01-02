@@ -1,0 +1,96 @@
+---
+// מסלולי מעיינות (תומר, 2.1.2027): כל מסלול בספרייה שעובר ליד מעיין שמסומן במפה, לפי אזור. לכל מסלול יש דף רגיל בספרייה.
+// נקודות המעיין מגיעות מ-water של המסלול (water.py), ואף אחד לא בדק אותן בשטח.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import OwnRisk from "../../components/trail/OwnRisk.astro";
+import Credit from "../../components/trail/Credit.astro";
+import { routes } from "../../data/trail-library";
+import { REGIONS, type Entry } from "../../lib/trail/library";
+import { shapeOf, SPRING_NEAR, springsOf, warnClass, warnedLabels } from "../../lib/trail/library-text";
+import { he, kmAt } from "../../lib/trail/notes";
+import "../../styles/trail.css";
+
+const list = routes.filter((e) => springsOf(e).length).sort((a, b) => a.km - b.km);
+const areas = REGIONS.map((name, i) => ({ name, i, list: list.filter((e) => e.regions[0] === name) })).filter((a) => a.list.length);
+const MAX = 6;
+/** מעיין אחד יכול להופיע פעמיים, כשהמסלול חוזר אליו. כותבים אותו פעם אחת, עם כל המקומות */
+function along(e: Entry) {
+  const by = new Map<string, string[]>();
+  for (const w of springsOf(e)) {
+    const name = w.name ?? "מעיין בלי שם במפה";
+    by.set(name, [...new Set([...(by.get(name) ?? []), kmAt(w.at)])]);
+  }
+  const all = [...by].map(([name, at]) => `${name} (ק"מ ${at.slice(0, 3).join(", ").replace(/, ([^,]+)$/, at.length > 3 ? ", $1" : " ו-$1")}${at.length > 3 ? " ועוד" : ""})`);
+  return all.slice(0, MAX).join(", ") + (all.length > MAX ? ` ועוד ${all.length - MAX}` : "");
+}
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "דף הבית", item: "https://www.sport4you.co.il/" },
+      { "@type": "ListItem", position: 2, name: "ריצות שטח", item: "https://www.sport4you.co.il/trail-running/" },
+      { "@type": "ListItem", position: 3, name: "מסלולי מעיינות", item: "https://www.sport4you.co.il/trail-running/springs/" },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="מסלולי מעיינות לריצת שטח, לפי אזור"
+  description={`${list.length} מסלולי ריצת שטח ליד מעיינות, לפי אזור. בכל מסלול: שם המעיין ובאיזה ק״מ הוא, מרחק, עלייה, אזהרות, מפה וקובץ GPX לשעון.`}
+  canonicalPath="/trail-running/springs/"
+  ogImage="/images/og/og-trail-solo.jpg"
+  schema={schema}
+>
+  <div class="tr-page">
+    <section class="tr-hero">
+      <div class="container">
+        <p class="tr-crumb"><a href="/trail-running/">מסלולי ריצת שטח</a></p>
+        <h1>מסלולי מעיינות</h1>
+        <OwnRisk />
+        <p class="lead">{list.length} מסלולים שעוברים במרחק של עד {SPRING_NEAR} מטר ממעיין שמסומן במפה. בכל מסלול כתוב ליד איזה מעיין עוברים ובאיזה ק"מ. לא בדקנו את המסלולים ואת המעיינות בשטח.</p>
+        <p class="tr-hero-links"><a class="btn btn-primary" href="/trail-running/?spring=1#library">הצגה על המפה</a></p>
+      </div>
+    </section>
+
+    <section class="container section">
+      <div class="tr-text">
+        <p><strong>מעיין הוא לא מי שתייה.</strong> יוצאים עם מים לכל הדרך, גם כשעוברים ליד כמה מעיינות.</p>
+        <p>אנחנו לא יודעים אם יש היום מים במעיין, אם מותר להיכנס אליו או מה העומק שלו. המרחק בין המסלול למעיין נמדד בקו אווירי, ולא תמיד יש שביל שמגיע אליו.</p>
+        <p>לפני שמורידים את הקובץ לשעון, קראו את האזהרות של המסלול.</p>
+      </div>
+      <ul class="tl-areas">{areas.map((a) => <li><a href={`#area-${a.i}`}>{a.name} <span class="num">({a.list.length})</span></a></li>)}</ul>
+      {areas.map((a) => (
+        <details class="tl-group" id={`area-${a.i}`}>
+          <summary><h2>{a.name}</h2> <span class="num">({a.list.length})</span></summary>
+          <ul class="tl-list">
+            {a.list.map((e) => (
+              <li class="tl-card">
+                <h3><a href={`/trail-running/routes/${e.slug}/`}>{e.title}</a></h3>
+                {warnedLabels(e).length > 0 && <p class="tl-army">{warnedLabels(e).map((t) => <span class={`tr-badge ${warnClass(t)}`}>{t}</span>)}</p>}
+                <p>{he(e.km, 1)} ק"מ, {he(e.up)} מטר עלייה, {shapeOf(e)}</p>
+                <p class="tl-region">{along(e)}</p>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))}
+      <p><a href="/trail-running/">כל מסלולי ריצת השטח</a></p>
+      <Credit />
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  // קישור לאזור פותח אותו, גם כשמגיעים מדף אחר
+  const open = () => {
+    const box = document.getElementById(location.hash.slice(1));
+    if (!(box instanceof HTMLDetailsElement)) return;
+    box.open = true;
+    box.scrollIntoView();
+  };
+  addEventListener("hashchange", open);
+  for (const a of document.querySelectorAll<HTMLAnchorElement>(".tl-areas a")) a.addEventListener("click", () => setTimeout(open));
+  open();
+</script>

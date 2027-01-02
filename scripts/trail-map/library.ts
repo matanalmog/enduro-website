@@ -6,6 +6,8 @@
 // israel.json: שביל ישראל כולו, לפי המקטעים המקובלים (israel.py). בלי הקובץ הזה ההרצה נעצרת אם המקטעים כבר בספרייה.
 // lines.json (lines.py): מסלולים שפורסמו ולא עוברים את הסינון. לא פוסלים אותם (החלטה של תומר, 24.12.2026): הם נכנסים שלמים, על הקו שפורסם,
 // לקובץ של האזהרות, וההערות נכתבות אחר כך ב-annotate.py. בחוץ נשארים רק כפילות, ואורך מחוץ לטווח. names.json: שמות שנכתבו ידנית.
+// --add: הוספה בלבד. המסלולים שכבר בספרייה נקראים ונכתבים כמו שהם, ורק הקווים שב-lines.json נוספים, שלמים ועם הערות. ככה כתובת קיימת לא יכולה להשתנות.
+// add.json, ליד lines.json: לפי מספר הקובץ, source של מסלול שחושב מהמפה או של שביל מסומן שלא נמצא בה עדיין.
 // marked: מסלולים שמציגים שלמים, עם אזהרה, גם כשהם עוברים בשטח אש. הם נבנים על רשת העזר (open: התיקייה של il-open, מחוץ לריפו),
 // ונכתבים לקובץ נפרד, src/data/trail-warned.json, שמוצג רק כשהמתג WARNED ב-src/data/trail-library.ts פתוח.
 // מסלול שלא ב-show ולא ב-marked נכתב רק ל-hold, ולא נכנס לספרייה.
@@ -15,7 +17,7 @@ import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "nod
 import { Graph, M_LAT, mLon } from "../../src/lib/trail/graph.ts";
 import { pathToFileURL } from "node:url";
 import { describe, steepRuns, type Route, type Step } from "../../src/lib/trail/metrics.ts";
-import { pack } from "../../src/lib/trail/pack.ts";
+import { pack, unpack, type Packed } from "../../src/lib/trail/pack.ts";
 import { connect, edgeCosts, generate, radiusFor } from "../../src/lib/trail/router.ts";
 import { tilesAround } from "../../src/lib/trail/load.ts";
 import type { Entry } from "../../src/lib/trail/library.ts";
@@ -34,9 +36,14 @@ type Run = { steps: Step[]; from: number; to: number; detours: Detour[] };
 type Raw = { id: number; part: number; parts: number; tags: Record<string, string>; km: number; comp: number; odd: number; xy: Pt[]; why: number[] };
 type Place = [name: string, label: string, lon: number, lat: number, rank: number, also?: string];
 
+/** הוספה בלבד: כל מה שכבר בספרייה נשאר */
+const ADD = process.argv.includes("--add");
+if (ADD) process.argv.splice(process.argv.indexOf("--add"), 1);
 const MIN = 10_000;
 /** מטר, לפי המדידה שלנו ובלי עיגול. מסלולים של 7 עד 10 ק"מ נכנסים בסבב נפרד, אחרי כל השאר, ולכן לא דוחקים מסלול קיים */
 const LEAST = 7_000;
+/** הכלל מ-2.1.2027 (תומר): כל מסלול מ-5 ק"מ, ובלי גבול עליון. חל על מסלולים שלמים עם הערות */
+const LEAST_WHOLE = 5_000;
 const MIN_BIKE = 5_000;
 const SAME_BIKE = 0.8; // מתוך הארוך מבין השניים: לולאה קטנה של סינגל גדול נשארת
 const MAX = 100_000;
@@ -564,14 +571,14 @@ function marked(raw: Raw, short: boolean) {
     if (secs.length > 1 && len >= 45_000 && len <= MAX) add(g, run.steps, { ...opt, cut, whole: false, long: true });
   }
 }
-for (const raw of raws) marked(raw, false);
-for (const d of dropped) report.push({ name: clean(d.tags["name:he"] ?? d.tags.name ?? "") || `שביל ${d.id}`, id: d.id, km: d.km, why: "מקוטע במפה: אין חלק רציף של 7 ק\"מ" });
+if (!ADD) for (const raw of raws) marked(raw, false);
+if (!ADD) for (const d of dropped) report.push({ name: clean(d.tags["name:he"] ?? d.tags.name ?? "") || `שביל ${d.id}`, id: d.id, km: d.km, why: "מקוטע במפה: אין חלק רציף של 7 ק\"מ" });
 const markedCount = made.length;
 
 // ---------- מסלולים מעגליים שהמחולל חישב: כמעט אין שביל מסומן שחוזר להתחלה ----------
 // המועמדים מגיעים מ-loops.ts, באותה תיקייה של routes.json. כאן בוחרים, מחשבים שוב ומכניסים.
 const startPct = new Map(starts.map((s) => [`${s[1]},${s[2]}`, s[3]]));
-const cands = (JSON.parse(readFileSync(new URL("loops.json", pathToFileURL(process.argv[2])), "utf8")) as Cand[]).map((c) => ({ ...c, head: c.name.startsWith("תחילת שביל"), region: regionOf([[c.lon, c.lat, 0, 0], [c.lon, c.lat, 0, 1]])[0] })).filter((c) => !POOR.test(c.name.replace(/^תחילת שביל מסומן ליד /, "")));
+const cands = ADD ? [] : (JSON.parse(readFileSync(new URL("loops.json", pathToFileURL(process.argv[2])), "utf8")) as Cand[]).map((c) => ({ ...c, head: c.name.startsWith("תחילת שביל"), region: regionOf([[c.lon, c.lat, 0, 0], [c.lon, c.lat, 0, 1]])[0] })).filter((c) => !POOR.test(c.name.replace(/^תחילת שביל מסומן ליד /, "")));
 const rank = (c: Cand) => c.trail + c.marked - 2 * c.rep;
 const loopRuns = new Map<string, { g: Graph; routes: Route[] }>();
 function loopOf(c: Cand) {
@@ -629,7 +636,7 @@ BANDS.forEach(loops);
 
 // ---------- מסלולים שאתר אחר פרסם כקובץ ----------
 const siteReport: Record<string, unknown>[] = [];
-for (const site of sites) {
+for (const site of ADD ? [] : sites) {
   const { why: words, zones, tracks } = JSON.parse(readFileSync(site.tracks, "utf8")) as { why: string[]; zones: Record<"fire" | "strip" | "js", Rings>; tracks: Track[] };
   const mine = [tiles, has, water, places] as const;
   const dir = pathToFileURL(`${site.open}/`);
@@ -703,7 +710,7 @@ for (const site of sites) {
   }
 }
 [tiles, has, water, places] = [data, new Set<string>(index.tiles), json<WaterRow[]>("water.json"), json<Place[]>("places.json").filter((p) => p[4] < 8)];
-if (sites.length) writeFileSync(process.argv[4].replace(/\.json$/, "") + "-report.json", JSON.stringify(siteReport, null, 1));
+if (sites.length && !ADD) writeFileSync(process.argv[4].replace(/\.json$/, "") + "-report.json", JSON.stringify(siteReport, null, 1));
 
 const slugify = (s: string) => s.toLowerCase().replace(/['’`]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40).replace(/-$/, "");
 
@@ -713,10 +720,10 @@ interface Single { id: number; part: number; parts: number; name: string; tags: 
 const bikes = process.argv[5] ? (JSON.parse(readFileSync(process.argv[5], "utf8")) as { why: string[]; zones: Record<"fire" | "strip" | "js", Rings>; /** שטחי A ו-B: לא מציעים להתחיל או לסיים ליד יישוב שם */ ab: Rings; routes: Single[]; dropped: { id: number; name: string; km: number; why: string }[] }) : null;
 const bikeName = (s: Single) => {
   const n = clean(s.name.replace(/\(סינגל\)\s*/, "").replace(/\s*\(IBT\)/, ""));
-  return !/[א-ת]/.test(n) ? "" : /\(IBT\)/.test(s.name) && !n.startsWith("סינגל") ? `שביל ישראל לאופניים, ${n}` : /^(סינגל|שביל|סובב|מעלה|דרך|מסלול|טבעת)/.test(n) ? n : `סינגל ${n}`;
+  return !/[א-ת]/.test(n) ? "" : /\(IBT\)/.test(s.name) && !n.startsWith("סינגל") ? `שביל ישראל לאופניים, ${n}` : /^(סינגל|שביל|סובב|מעלה|דרך|מסלול|טבעת|טיילת)/.test(n) ? n : `סינגל ${n}`;
 };
 const bikeSlug = (s: Single) => `bike-${slugify((s.tags["name:en"] ?? "").replace(/single ?(track|trek|trail)?|trail/gi, "")) || s.id}`;
-if (bikes) {
+if (bikes && !ADD) {
   const mine = [tiles, has, water, places] as const;
   const dir = pathToFileURL(`${sites[0].open}/`);
   const other = <T>(f: string) => JSON.parse(readFileSync(new URL(f, dir), "utf8")) as T;
@@ -861,6 +868,20 @@ const share = (a: Fine, b: Fine[]) => a.at.filter((k) => b.some((x) => x.cells.h
 const owners = new Map<Made, Made[]>();
 let saveWhole = () => {};
 const wholeReport: { id: string; km: number; slug?: string; out?: string }[] = [];
+/** מה שכבר בספרייה, כמו שהוא. entry ו-line נכתבים בחזרה בלי שינוי */
+type Ready = { entry: Entry; line: number[]; route: Packed };
+const ready: { lib: string; warned: Ready[] } = { lib: "", warned: [] };
+const isReady = new Set<Made>();
+if (ADD) {
+  const at = (u: string) => readFileSync(new URL(`../../src/data/${u}`, import.meta.url), "utf8");
+  const as = (entry: Entry, route: Packed): Made => ({ ...structuredClone(entry), route: unpack(route) as Made["route"], cells: new Set(), group: "ready" });
+  ready.lib = at("trail-library.json");
+  ready.warned = (JSON.parse(at("trail-warned.json")) as { routes: Ready[] }).routes;
+  for (const e of (JSON.parse(ready.lib) as { routes: Entry[] }).routes) made.push(as(e, json<Packed>(`routes/${e.slug}.json`)));
+  for (const w of ready.warned) warned.push(as(w.entry, w.route));
+  for (const e of [...made, ...warned]) isReady.add(e);
+  console.log("already in:", made.length, "+", warned.length);
+}
 if (process.argv[7]) {
   const { tracks, stop } = JSON.parse(readFileSync(process.argv[7], "utf8")) as { tracks: Track[]; stop: { id: string; km: number }[] };
   const names = process.argv[8] ? (JSON.parse(readFileSync(process.argv[8], "utf8")) as Record<string, Partial<Entry>>) : {};
@@ -870,6 +891,8 @@ if (process.argv[7]) {
   cache.clear();
   [tiles, has, water, places] = [dir, new Set(other<{ tiles: string[] }>("index.json").tiles), other<WaterRow[]>("water.json"), other<Place[]>("places.json").filter((p) => p[4] < 8 && !holds(bikes!.ab, p[2], p[3]))];
   for (const x of stop) wholeReport.push({ id: x.id, km: x.km, out: "stop" });
+  const extra = ADD ? (JSON.parse(readFileSync(new URL("add.json", pathToFileURL(process.argv[7])), "utf8")) as Record<string, { source: Entry["source"]; osm?: number; name?: string; single?: number }>) : {};
+  const taken = new Set(ADD ? [...made, ...warned].map((e) => e.slug) : []);
   const kind = (t: Track) => (/^[a-z]+-/.test(t.id) ? 0 : /^\d/.test(t.id) ? 1 : t.id[0] === "m" ? 2 : 3);
   const ORDER = [0, 3, 2, 1]; // מסלול עם שם מהמפה לפני קובץ בלי שם
   const twins: [(typeof wholeReport)[number], Made][] = [];
@@ -877,7 +900,7 @@ if (process.argv[7]) {
   // מי שכבר יש לו דף קודם לחדשים: מסלול חדש שדומה לו הוא הכפילות, ולא להפך
   let pages = new Set<string>();
   try { pages = new Set((JSON.parse(readFileSync(new URL("../../src/data/trail-warned.json", import.meta.url), "utf8")) as { routes: { entry: Entry }[] }).routes.map((w) => w.entry.slug)); } catch { /* הרצה ראשונה */ }
-  const fresh = (t: Track) => +(kind(t) === 1 ? !pages.has(`route-${t.id}`) : kind(t) > 1 && t.km < MIN / 1000 && !(kind(t) === 3 && bikes!.routes.some((q) => `b${q.id}.${q.part}` === t.id && (q.single >= 50 || q.name.includes("סינגל")))));
+  const fresh = (t: Track) => +(ADD || kind(t) === 1 ? !pages.has(`route-${t.id}`) : kind(t) > 1 && t.km < MIN / 1000 && !(kind(t) === 3 && bikes!.routes.some((q) => `b${q.id}.${q.part}` === t.id && (q.single >= 50 || q.name.includes("סינגל")))));
   for (const t of tracks.sort((a, b) => fresh(a) - fresh(b) || ORDER[kind(a)] - ORDER[kind(b)] || a.km - b.km)) {
     const isNew = !!fresh(t);
     const k = kind(t);
@@ -885,18 +908,18 @@ if (process.argv[7]) {
     const raw = k === 2 ? raws.find((q) => q.id === id && q.part === part)! : undefined;
     const single = k === 3 ? bikes!.routes.find((q) => q.id === id && q.part === part)! : undefined;
     const group = raw ? `${id}` : single ? `bike ${id}` : `whole ${t.id}`;
-    const pieces = k ? made.filter((e) => e.group === group && !e.stage) : made.filter((e) => e.slug === t.id);
+    const pieces = ADD ? (raw || single ? [...made, ...warned].filter((e) => isReady.has(e) && e.osm === id) : []) : k ? made.filter((e) => e.group === group && !e.stage) : made.filter((e) => e.slug === t.id);
     const out = (km: number, why: string) => {
       wholeReport.push({ id: t.id, km: Math.round(km * 10) / 10, out: why });
       report.push({ name: (raw && named(raw)) || (single && bikeName(single)) || t.id, id: raw || single ? id : 0, km, why: `שלם, עם הערות: ${why}` });
     };
-    if (t.km < (single ? MIN_BIKE : LEAST) / 1000 - 0.3) {
+    if (t.km < LEAST_WHOLE / 1000 - 0.3) {
       out(t.km, "קצר מדי");
       continue;
     }
     const { g, runs: [run] } = lay(t, [""], true, t.id);
     const long = run.steps.reduce((s, x) => s + g.len[x.e], 0) > MAX;
-    const parts = long && raw ? sections(g, run.steps) : [run.steps];
+    const parts = long && raw && !ADD ? sections(g, run.steps) : [run.steps];
     const name = raw ? named(raw) : single ? bikeName(single) : "";
     parts.forEach((steps, i) => {
       const e = add(g, steps, {
@@ -904,14 +927,13 @@ if (process.argv[7]) {
         whole: parts.length === 1 && (raw ?? single)?.parts === 1, signed: raw ? !!(raw.tags["osmc:symbol"] || raw.tags.colour) : true, note: true,
       })!;
       const f = fine(e);
-      if ((single ? e.km < MIN_BIKE / 1000 : e.route.length < LEAST) || e.km > 100) return out(e.route.length / 1000, "אורך מחוץ לטווח");
-      if (single && e.route.length < LEAST && single.single < 50 && !e.trail.includes("סינגל")) return out(e.km, 'קצר מ-7 ק"מ, ורובו לא שביל צר');
+      if (single ? e.km < MIN_BIKE / 1000 : e.route.length < LEAST_WHOLE) return out(e.route.length / 1000, "קצר מדי");
       const mine = isNew ? pieces : pieces.filter((p) => !shorts.has(p));
-      if (mine.length && share(f, mine.map(fine)) >= COVER && !(parts.length === 1 && pieces.some((p) => p.cut.before || p.cut.after || p.detours.length))) return out(e.km, "כבר בספרייה, שלם");
+      if (!ADD && mine.length && share(f, mine.map(fine)) >= COVER && !(parts.length === 1 && pieces.some((p) => p.cut.before || p.cut.after || p.detours.length))) return out(e.km, "כבר בספרייה, שלם");
       const near = (o: Made) => { const q = fine(o).box; return q[0] <= f.box[2] && f.box[0] <= q[2] && q[1] <= f.box[3] && f.box[1] <= q[3]; };
-      const twin = [...made, ...warned].find((o) => !pieces.includes(o) && (isNew || !shorts.has(o)) && (!single || o.source === "bike") && near(o) && share(f, [fine(o)]) > TWIN && share(fine(o), [f]) > TWIN);
+      const twin = [...made, ...warned].find((o) => (ADD || !pieces.includes(o)) && (isNew || !shorts.has(o)) && (ADD || !single || o.source === "bike") && near(o) && share(f, [fine(o)]) > TWIN && share(fine(o), [f]) > TWIN);
       if (twin) return out(e.km, `כפילות של "${twin.title}"`), void twins.push([wholeReport.at(-1)!, twin]);
-      if (raw && share(f, stageFines) > TWIN) return out(e.km, "כפילות של שביל ישראל");
+      if (raw && id !== INT && e.km < 100 && share(f, stageFines) > TWIN) return out(e.km, "כפילות של שביל ישראל");
       const n = parts.length > 1 ? `-${i + 1}` : (raw ?? single) && (raw ?? single)!.parts > 1 ? `-${part + 1}` : "";
       e.slug = raw ? `${slugify(raw.tags["name:en"] ?? "") || `marked-${id}`}-full${n}` : single ? `${bikeSlug(single)}-full${n}` : k ? `route-${t.id}` : `${t.id}-full`;
       if (raw && parts.length > 1 && raw.parts > 1) e.slug = e.slug.replace(/-full.*/, `-full-${part + 1}-${i + 1}`);
@@ -919,7 +941,26 @@ if (process.argv[7]) {
       if ((raw || single) && warned.some((o) => o.slug === e.slug)) e.slug = e.slug.replace("-full", `-${id}-full`);
       if (!raw && !single) (e.trail = ""), (e.osm = undefined);
       Object.assign(e, names[t.id]);
-      if (pieces.length) {
+      // רק חלקים שהמסלול הזה באמת עובר בהם. לשביל ארוך יש במפה כמה קווים נפרדים
+      const inner = ADD ? pieces.filter((p) => near(p) && share(fine(p), [f]) > TWIN) : pieces;
+      if (ADD) {
+        // כתובת פנויה, שלא הייתה אף פעם של מסלול אחר
+        const base = raw ? slugify(raw.tags["name:en"] ?? "") || `marked-${id}` : single ? bikeSlug(single) : `route-${t.id}`;
+        const many = (raw ?? single) && (raw ?? single)!.parts > 1 ? `-${part + 1}` : "";
+        const full = pieces.length ? "-full" : "";
+        e.slug = [`${base}${full}${many}`, `${base}-whole${many}`, `${base}-${id}${many}`, `${base}-${id}-whole${many}`].find((s) => !taken.has(s))!;
+        taken.add(e.slug);
+        const x = extra[t.id];
+        if (x) {
+          e.source = x.source;
+          if (x.osm) e.osm = x.osm;
+          if (x.osm) e.trail = x.name || (x.source === "bike" ? "מסלול אופניים" : "שביל מסומן");
+          if (x.name) e.title = x.name;
+          if (x.source === "bike") Object.assign(e, { single: x.single, colours: [] }), (e.route.off = []);
+          if (x.source === "computed" && e.shape === "loop") e.title = `מסלול מעגלי מ${e.from}`;
+        }
+        if (e.title === name && inner.some((p) => p.km < e.km * 0.97)) e.title += ", המסלול המלא";
+      } else if (pieces.length) {
         e.of = pieces.map((p) => p.slug).filter(Boolean); // לשבילים ולסינגלים הכתובת נקבעת רק בהמשך
         e.title += parts.length > 1 ? ", כולל הקטעים שנחתכו" : ", המסלול המלא";
       }
@@ -932,7 +973,7 @@ if (process.argv[7]) {
       if (single?.shut) e.shut = single.shut;
       e.group = `${group} full`;
       warned.push(e);
-      owners.set(e, pieces);
+      owners.set(e, inner);
       wholeReport.push({ id: t.id, km: e.km, slug: e.slug });
     });
   }
@@ -951,7 +992,7 @@ const outFile = new URL("../../src/data/trail-library.json", import.meta.url);
 let old: Entry[] = [];
 try { old = (JSON.parse(readFileSync(outFile, "utf8")) as { routes: Entry[] }).routes; } catch { /* הרצה ראשונה */ }
 if (!bikes && old.some((e) => e.source === "bike")) throw new Error("בספרייה יש מסלולי אופניים, ובלי singles.json הם יימחקו");
-if (!process.argv[6] && old.some((e) => e.stage)) throw new Error("בספרייה יש את מקטעי שביל ישראל, ובלי israel.json הם יימחקו");
+if (!ADD && !process.argv[6] && old.some((e) => e.stage)) throw new Error("בספרייה יש את מקטעי שביל ישראל, ובלי israel.json הם יימחקו");
 if (!sites.length && old.some((e) => e.source === "site")) throw new Error("בספרייה יש מסלולים מאתרים אחרים, ובלי sites.json הם יימחקו");
 const used = new Set<string>([...made, ...warned].filter((e) => e.slug).map((e) => e.slug));
 // רענון של המפה לא משנה כתובת: מסלול מאותו שביל שמתחיל ונגמר באותו מקום שומר על המזהה שלו. קודם התאמה מדויקת, ואז קרובה
@@ -980,7 +1021,7 @@ const before = new Map(old.map((o) => [o.slug, o]));
 const kept = new Set<Made>();
 for (const e of [...made, ...warned]) {
   const o = before.get(e.slug);
-  if (o && o.source === e.source && Math.abs(o.km - e.km) < 0.3) (e.title = o.title), kept.add(e);
+  if (ADD ? isReady.has(e) : o && o.source === e.source && Math.abs(o.km - e.km) < 0.3) (e.title = o!.title), kept.add(e);
 }
 const titles = new Map<string, number>();
 for (const e of [...made, ...warned]) titles.set(e.title, (titles.get(e.title) ?? 0) + 1);
@@ -1007,7 +1048,7 @@ for (const e of [...made, ...warned]) {
 const stages = [...made, ...warned].filter((e) => e.stage).sort((a, b) => a.stage! - b.stage!);
 stages.forEach((e, i) => ([e.prev, e.next] = [stages[i - 1]?.slug, stages[i + 1]?.slug]));
 // מקטע שמתחיל איפה שמקטע אחר של אותו שביל נגמר
-for (const e of made) {
+for (const e of ADD ? [] : made) {
   if (e.long || e.stage || e.shape === "loop") continue;
   const next = made.find((o) => o !== e && o.osm === e.osm && !o.long && o.osm && KM(...o.start, ...e.end) < 0.05);
   if (next) {
@@ -1017,6 +1058,19 @@ for (const e of made) {
 }
 
 // ---------- כתיבה ----------
+if (ADD) {
+  const fresh = warned.filter((e) => !isReady.has(e));
+  const rows = fresh.map(({ route, cells: _c, group: _g, ...e }) => JSON.stringify({ entry: e, line: thin(route.line), route: pack(route) }));
+  writeFileSync(warnedFile, `{"notes":false,"routes":[\n${[...ready.warned.map((w) => JSON.stringify(w)), ...rows].join(",\n")}\n]}\n`);
+  console.log("added", fresh.length, tallyOf(fresh.map((e) => e.source)), tallyOf(fresh.map((e) => (e.km < 7 ? "5-7" : e.km < 10 ? "7-10" : e.km < 100 ? "10-100" : "100+"))), "| out", tallyOf(wholeReport.filter((x) => x.out).map((x) => x.out!.replace(/".*/, ""))));
+  process.exit(0);
+}
+// כתובת שכבר עלתה לאוויר לא נעלמת בשקט. מסלול שנוסף ב---add חוזר רק אם הקו שלו ב-lines.json
+{
+  const now = new Set([...made, ...warned].map((e) => e.slug));
+  const gone = old.filter((o) => !now.has(o.slug)).map((o) => o.slug);
+  if (gone.length && !process.env.DROP) throw new Error(`${gone.length} כתובות ייעלמו: ${gone.slice(0, 20).join(", ")}. אם זה בכוונה: DROP=1`);
+}
 const dir = new URL("routes/", data);
 mkdirSync(dir, { recursive: true });
 for (const f of readdirSync(dir)) if (f.endsWith(".json") && !made.some((e) => e.slug === f.slice(0, -5))) rmSync(new URL(f, dir));

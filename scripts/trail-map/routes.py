@@ -24,9 +24,9 @@ from regions import REGIONS
 
 sys.stdout.reconfigure(encoding="utf8")
 gc.disable()
-MIN_KM = 7
-# חלק ארוך מזה נספר קודם, ולכן מספרי החלקים שלו לא תלויים בחלקים הקצרים ממנו
-BIG_KM = 9
+MIN_KM = 5
+# חלק ארוך מזה נספר קודם, ולכן מספרי החלקים שלו לא תלויים בחלקים הקצרים ממנו. הגבול השני: מה שנכנס כשהמינימום היה 7 ק"מ
+TIERS = (9, 6.3)
 # חבר ביחס שהוא לא המסלול הראשי
 SIDE = {"connection", "excursion", "approach", "alternative", "link", "stop", "platform", "stop_position", "outer", "inner", "Old"}
 JOIN = 40.0  # מטר. שני קצוות קרובים מזה הם אותו שביל, עם טעות קטנה בשרטוט
@@ -193,7 +193,7 @@ def reasons(geo, d, allowed, zones, water):
 
     def why(pts, allowed=allowed, skip=()):
         xy = np.array([(p[1], p[2]) for p in pts]) / 1e7
-        seg = shapely.linestrings(np.stack([xy[:-1], xy[1:]], axis=1))
+        seg = np.atleast_1d(shapely.linestrings(np.stack([xy[:-1], xy[1:]], axis=1)))
         out = np.zeros(len(seg), dtype=int)
         for i, (a, b) in enumerate(zip(pts, pts[1:])):
             t = geo.get(b[3], ({},))[0]
@@ -267,10 +267,10 @@ def main(rid, pbf, pkl, dst):
         got, total = chain(ws)
         if not got:
             dropped.append(dict(id=i, tags=tags, km=round(ln, 1), why="broken"))
-        got.sort(key=lambda g: g[1] < BIG_KM * 1000)
-        big = sum(g[1] >= BIG_KM * 1000 for g in got)
+        tier = lambda g: sum(g[1] < k * 1000 for k in TIERS)
+        got.sort(key=tier)
         for n, (pts, comp, odd) in enumerate(got):
-            routes.append(dict(id=i, part=n, parts=big if n < big else len(got), child=i in parts, tags=tags, km=round(ln, 1), comp=round(comp / 1000, 1), odd=odd,
+            routes.append(dict(id=i, part=n, parts=sum(tier(g) <= tier(got[n]) for g in got), child=i in parts, tags=tags, km=round(ln, 1), comp=round(comp / 1000, 1), odd=odd,
                                xy=[[p[1], p[2]] for p in pts], why=why(pts)))
     with open(dst, "w", encoding="utf8") as f:
         json.dump(dict(why=WHY, routes=routes, dropped=dropped), f, ensure_ascii=False, separators=(",", ":"))

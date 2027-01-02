@@ -166,8 +166,8 @@ export function waterLead(stops: Pick<Stop, "at" | "kind">[], length: number): s
   if (!n) return "לפי המפה אין מי שתייה לאורך המסלול.";
   const d = longestDry(stops as Stop[], length);
   // ההפרש מהמספרים המעוגלים, כדי שהחשבון בדף יצא נכון
-  const [from, to] = [kmAt(d.from), kmAt(d.to)];
-  return `לפי המפה עוברים ליד מי שתייה ${n === 1 ? "פעם אחת" : `${n} פעמים`} לאורך המסלול. הקטע הארוך ביותר בלי מי שתייה במפה: ${he(Number(to) - Number(from), 1)} ק"מ, מק"מ ${from} עד ק"מ ${to}.`;
+  const [from, to] = [Math.round(d.from / 100), Math.round(d.to / 100)];
+  return `לפי המפה עוברים ליד מי שתייה ${n === 1 ? "פעם אחת" : `${n} פעמים`} לאורך המסלול. הקטע הארוך ביותר בלי מי שתייה במפה: ${he((to - from) / 10, 1)} ק"מ, מק"מ ${he(from / 10, 1)} עד ק"מ ${he(to / 10, 1)}.`;
 }
 
 // ---------- מקרא, פרופיל וטבלת קילומטרים ----------

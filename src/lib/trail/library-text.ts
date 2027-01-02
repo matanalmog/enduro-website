@@ -14,6 +14,23 @@ export const waterShort = (e: Pick<Entry, "water">) => {
   return n ? `עוברים ליד מי שתייה ${n === 1 ? "פעם אחת" : `${n} פעמים`} לפי המפה` : "אין מי שתייה לפי המפה";
 };
 
+/** מעיין שעוברים לידו: עד 100 מטר מהמסלול. מעיין הוא אף פעם לא מי שתייה */
+export const SPRING_NEAR = 100;
+export const springsOf = (e: Pick<Entry, "water">) => e.water.filter((w) => w.kind === WATER.SPRING && w.dist <= SPRING_NEAR);
+/** "מעיין בדרך" או "מעיינות בדרך", ואז השמות */
+export const springLead = (e: Pick<Entry, "water">) => (new Set(springsOf(e).map((w) => w.name ?? w.at)).size > 1 ? "מעיינות בדרך" : "מעיין בדרך");
+/** שמות המעיינות לפי הסדר בדרך, בלי חזרות. בלי שם במפה: כמה כאלה יש */
+export function springText(e: Pick<Entry, "water">, max = 3): string {
+  const list = springsOf(e);
+  if (!list.length) return "";
+  const names = [...new Set(list.flatMap((w) => (w.name ? [w.name] : [])))];
+  const plain = new Set(list.filter((w) => !w.name).map((w) => `${Math.round(w.at / 500)}`)).size;
+  const rest = Math.max(0, names.length - max) + plain;
+  const shown = names.slice(0, max).join(", ");
+  if (!shown) return rest === 1 ? "מעיין בלי שם במפה" : `${rest} מעיינות בלי שם במפה`;
+  return `${shown}${rest ? ` ועוד ${rest === 1 ? "אחד" : rest === 2 ? "שניים" : rest}` : ""}`;
+}
+
 /** התווית. מסלול אופניים שרובו דרכי עפר הוא לא סינגל */
 export const labelOf = (e: Pick<Entry, "source" | "single" | "trail">) => (e.source === "bike" && (e.single ?? 0) < 50 && !e.trail.includes("סינגל") ? "מסלול אופניים" : SOURCE[e.source].label);
 /** האזהרה הקצרה של מסלול אופניים */

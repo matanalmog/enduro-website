@@ -178,7 +178,8 @@ def main(pbf, zones_file, cache, warned_file, report=None):
         # ---------- כבישים ראשיים ----------
         # כביש על גשר, ושביל שעובר ממש מתחתיו: זה לא לאורך הכביש
         above = np.where(w_main >= 0, over[w_main], False)
-        on = (d_main <= ON_ROAD) & (d_main <= d_ok + 1.5) & ~(above & (d_ok <= 5))
+        # עד 3 מטר מהציר זה הכביש עצמו, גם כשבמפה מצויר לידו שביל
+        on = (d_main <= ON_ROAD) & ((d_main <= d_ok + 1.5) | (d_main <= 3)) & ~(above & (d_ok <= 5))
         name = np.array([ref[x] if x >= 0 else "" for x in w_main], dtype=object)
         cls = np.where(w_main >= 0, rank[w_main], 0)
         # קטע חיבור קצר בלי מספר שייך לכביש שלידו

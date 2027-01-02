@@ -33,6 +33,9 @@ const cut = cutText(e);
 const none = nomapText(e);
 const find = (slug?: string) => routes.find((x) => x.slug === slug);
 const whole = routes.find((x) => x.of?.includes(e.slug));
+/** החלקים של מסלול שלם. חלק יכול להיות בעצמו מסלול עם הערות */
+const parts = (e.of ?? []).flatMap((s) => find(s) ?? []);
+const byStage = parts.some((x) => x.stage);
 const [prev, next] = [find(e.prev), find(e.next)];
 // מסלולים קרובים: לפי המרחק בין נקודות ההתחלה, בלי מקטעים של אותו שביל
 const near = routes
@@ -111,7 +114,9 @@ const schema = [
               <ul>{cut.map((t) => <li>{t}</li>)}</ul>
             </div>
           )}
-          {e.of && <p>רוצים רק את הקטעים בלי שטח צבאי ובלי כביש ראשי ארוך? {e.of.map((s, i) => { const x = find(s); return x && <>{i > 0 && ", "}<a href={`/trail-running/routes/${s}/`}>{x.title}</a></>; })}.</p>}
+          {byStage && <p>אפשר לרוץ אותו גם בחלקים: <a href="/trail-running/israel-trail/">שביל ישראל לפי מקטעים</a>.</p>}
+          {e.of && !byStage && parts.some((x) => warnedFiles.has(x.slug)) && <p>אפשר לרוץ אותו גם בחלקים. לכל חלק יש דף עם ההערות שלו: {parts.map((x, i) => <>{i > 0 && ", "}<a href={`/trail-running/routes/${x.slug}/`}>{x.title}</a></>)}.</p>}
+          {e.of && !parts.some((x) => warnedFiles.has(x.slug)) && <p>רוצים רק את הקטעים בלי שטח צבאי ובלי כביש ראשי ארוך? {e.of.map((s, i) => { const x = find(s); return x && <>{i > 0 && ", "}<a href={`/trail-running/routes/${s}/`}>{x.title}</a></>; })}.</p>}
           {!warned && whole && <p>רוצים את כל המסלול? <a href={`/trail-running/routes/${whole.slug}/`}>{whole.title}</a>, עם ההערות על מה שיש בדרך.</p>}
           <h2>התחלה וסיום</h2>
           <ul class="tr-ends">

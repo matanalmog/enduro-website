@@ -88,8 +88,8 @@ check("מירכאות וסדר אחרים", readGpx(good.replace(/lat="([^"]+)" 
 check("מחוץ לישראל", why(() => clean(readGpx(gpx(eight.map(([x, y]) => [x - 20, y + 10]))), [], bounds)) === "area");
 check("קצר מדי", why(() => clean(readGpx(gpx(loop(500, 1))), [], bounds)) === "short");
 const ring = (km: number) => why(() => clean(readGpx(gpx(loop((km * 1000) / (2 * Math.PI), 1))), [], bounds));
-check("הטווח מתחיל ב-7", ring(6.8) === "short" && ring(7.2) === "ok" && ring(9) === "ok", `${ring(6.8)} ${ring(7.2)} ${ring(9)}`);
-check("ארוך מדי", why(() => clean(readGpx(gpx(loop(20_000, 1))), [], bounds)) === "long");
+check("הטווח מתחיל ב-5", ring(4.8) === "short" && ring(5.2) === "ok" && ring(9) === "ok", `${ring(4.8)} ${ring(5.2)} ${ring(9)}`);
+check("ארוך מדי", why(() => clean(readGpx(gpx([1, 2, 3].flatMap(() => loop(20_000, 1)))), [], bounds)) === "long");
 check("הכול מוסתר", why(() => clean(readGpx(gpx(Array.from({ length: 12 }, () => loop(150, 1)).flat())), ends([loop(150, 1)], 300), bounds)) === "hidden");
 // 100 ק"מ מתפתלים: הקו חייב להיכנס למגבלה
 const wild = Array.from({ length: 24_000 }, (_, i): Pt => at(i * 1.2 + 25 * Math.sin(i / 3), 6000 * Math.sin(i / 3000) + 25 * Math.cos(i / 4)));
